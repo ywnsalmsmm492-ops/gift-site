@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هدية لك 🎁</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6f2, #e6f0ff);
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      max-width: 420px;
+      width: 90%;
+    }
+
+    .gift {
+      font-size: 90px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      user-select: none;
+    }
+
+    .gift:hover {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+      line-height: 1.8;
+      color: #d63384;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: #d63384;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #b02a6b;
+    }
+
+    .confetti {
+      font-size: 28px;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎁 هدية خاصة لك</h1>
+    <div class="gift" id="gift" onclick="openGift()">🎁</div>
+    <p>اضغط على الهدية لفتحها</p>
+
+    <div class="message" id="message">
+      كل عام وأنت بخير ❤️<br>
+      هذه هدية بسيطة مني لك،<br>
+      أتمنى تكون سبب ابتسامة لك 😊
+    </div>
+
+    <div class="confetti" id="confetti">🎉 ✨ 🎊 ✨ 🎉</div>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById('gift').style.display = 'none';
+      document.getElementById('message').style.display = 'block';
+      document.getElementById('confetti').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
