@@ -1,93 +1,959 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>هدية لك 🎁</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #ffe6f2, #e6f0ff);
-      color: #333;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f2ea">
+<title>أول صفحة من 2027 — THE NEXT CHAPTER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f6f2ea; --ivory-deep:#ede7da; --pearl:#fbf9f5;
+  --navy:#1c2a3f; --navy-deep:#14202f; --navy-soft:#2a3a52;
+  --gold:#c9a86a; --gold-light:#e2caa0; --gold-soft:#d9c298;
+  --silver:#a9adb5; --sage:#9eae96;
+  --text:#2c3540; --text-soft:#5a6472; --text-faint:#8a919c;
+  --shadow-sm:0 2px 8px rgba(28,42,63,.06);
+  --shadow-md:0 8px 24px rgba(28,42,63,.08);
+  --shadow-lg:0 20px 50px rgba(28,42,63,.12);
+  --serif:'Amiri',serif; --sans:'Tajawal',sans-serif; --num:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);background:var(--ivory);color:var(--text);
+  line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;position:relative;min-height:100vh;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(201,168,106,.05),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(158,174,150,.05),transparent 40%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.3),transparent 60%);
+}
 
-    .card {
-      background: white;
-      padding: 35px 25px;
-      border-radius: 24px;
-      text-align: center;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-      max-width: 420px;
-      width: 90%;
-    }
+/* Progress */
+.progress-bar{position:fixed;top:0;right:0;left:0;height:3px;background:rgba(28,42,63,.06);z-index:1000}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .1s linear;box-shadow:0 0 8px rgba(201,168,106,.5)}
 
-    .gift {
-      font-size: 90px;
-      cursor: pointer;
-      transition: transform 0.3s;
-      user-select: none;
-    }
+/* Typography */
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 
-    .gift:hover {
-      transform: scale(1.1) rotate(-5deg);
-    }
+/* Buttons */
+.btn{
+  font-family:var(--sans);font-size:1rem;font-weight:500;
+  padding:.9rem 2rem;border-radius:999px;border:none;cursor:pointer;
+  transition:all .4s cubic-bezier(.4,0,.2,1);letter-spacing:.02em;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-primary{background:var(--navy);color:var(--pearl);box-shadow:0 6px 20px rgba(28,42,63,.25)}
+.btn-primary:hover{background:var(--navy-deep);transform:translateY(-2px);box-shadow:0 10px 28px rgba(28,42,63,.3)}
+.btn-primary:active{transform:translateY(0)}
+.btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn-outline:hover{background:var(--navy);color:var(--pearl);transform:translateY(-2px)}
 
-    .message {
-      display: none;
-      margin-top: 20px;
-      font-size: 20px;
-      line-height: 1.8;
-      color: #d63384;
-    }
+/* Opening */
+.opening{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:3rem 1.5rem;position:relative;
+  text-align:center;gap:2rem;
+}
+.cal-stage{perspective:1400px;width:min(320px,78vw);height:min(420px,55vh)}
+.cal-card{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.65,0,.35,1);
+}
+.cal-card.flipped{transform:rotateY(180deg)}
+.cal-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:24px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1rem;box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.cal-front{background:linear-gradient(160deg,var(--pearl) 0%,var(--ivory) 100%);border:1px solid rgba(201,168,106,.25)}
+.cal-back{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);color:var(--pearl);transform:rotateY(180deg);border:1px solid rgba(201,168,106,.4)}
+.cal-year{font-family:var(--num);font-size:clamp(4rem,16vw,7rem);font-weight:500;letter-spacing:.04em;line-height:1}
+.cal-front .cal-year{color:var(--navy)}
+.cal-back .cal-year{color:var(--gold-light)}
+.cal-sub{font-family:var(--sans);font-size:.95rem;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
+.cal-front .cal-sub{color:var(--text-soft)}
+.cal-back .cal-sub{color:var(--gold-light);opacity:.85}
+.cal-front::before,.cal-back::before{content:'';position:absolute;top:0;left:0;right:0;height:6px}
+.cal-front::before{background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.cal-back::before{background:linear-gradient(90deg,var(--gold-light),var(--gold))}
 
-    button {
-      margin-top: 20px;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 12px;
-      background: #d63384;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
+.opening-message{
+  max-width:560px;opacity:0;transform:translateY(20px);
+  transition:opacity .8s ease,transform .8s ease;pointer-events:none;
+}
+.opening-message.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.opening-message p{
+  font-family:var(--serif);font-size:clamp(1.15rem,3vw,1.5rem);
+  color:var(--navy);line-height:1.9;margin-bottom:1.5rem;
+}
+.opening-actions{transition:opacity .5s ease,transform .5s ease}
+.opening-actions.hidden{opacity:0;pointer-events:none;transform:translateY(10px)}
 
-    button:hover {
-      background: #b02a6b;
-    }
+/* Chapters */
+.chapter{
+  padding:5rem 1.5rem;max-width:760px;margin:0 auto;position:relative;
+  opacity:0;transform:translateY(40px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.chapter.visible{opacity:1;transform:translateY(0)}
+.chapter-header{text-align:center;margin-bottom:3rem}
+.chapter-label{
+  display:inline-block;font-family:var(--sans);font-size:.75rem;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:.75rem;font-weight:500;
+}
+.chapter-title{font-family:var(--serif);font-size:clamp(1.75rem,5vw,2.5rem);color:var(--navy);line-height:1.4}
+.chapter-divider{width:40px;height:1px;background:var(--gold);margin:1.25rem auto 0;opacity:.6}
 
-    .confetti {
-      font-size: 28px;
-      margin-top: 15px;
-      display: none;
-    }
-  </style>
+/* Counter */
+.counter-panel{
+  background:var(--pearl);border:1px solid rgba(201,168,106,.2);
+  border-radius:20px;padding:2rem 1.5rem;box-shadow:var(--shadow-md);
+  position:relative;overflow:hidden;
+}
+.counter-panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--navy),var(--navy-soft),var(--gold));
+}
+.counter-date{text-align:center;font-family:var(--num);font-size:clamp(1.5rem,5vw,2rem);letter-spacing:.15em;color:var(--navy);margin-bottom:.5rem}
+.counter-date-label{text-align:center;font-family:var(--serif);font-size:1.1rem;color:var(--text-soft);margin-bottom:2rem}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.counter-item{text-align:center;padding:.75rem .25rem;background:linear-gradient(180deg,var(--ivory) 0%,transparent 100%);border-radius:12px;border:1px solid rgba(28,42,63,.06)}
+.counter-num{font-family:var(--num);font-size:clamp(1.75rem,7vw,2.5rem);font-weight:500;color:var(--navy);line-height:1;display:block}
+.counter-unit{font-family:var(--sans);font-size:.75rem;color:var(--text-soft);letter-spacing:.05em;margin-top:.4rem;display:block}
+.counter-note{text-align:center;font-family:var(--serif);font-size:1.1rem;color:var(--text-soft);margin-top:2rem;line-height:1.9}
+
+/* Flip cards */
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(min-width:640px){.cards-grid{grid-template-columns:repeat(4,1fr)}}
+.flip-card{perspective:1000px;aspect-ratio:3/4;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:16px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:1rem;text-align:center;box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.flip-front{background:linear-gradient(160deg,var(--pearl),var(--ivory));border:1px solid rgba(201,168,106,.25);gap:.5rem}
+.flip-front .num{font-family:var(--num);font-size:1.5rem;color:var(--gold)}
+.flip-front .hint{font-family:var(--serif);font-size:.95rem;color:var(--navy)}
+.flip-front .tap{font-family:var(--sans);font-size:.7rem;color:var(--text-faint);letter-spacing:.1em;margin-top:.5rem}
+.flip-back{
+  background:linear-gradient(160deg,var(--navy),var(--navy-deep));color:var(--pearl);
+  transform:rotateY(180deg);border:1px solid rgba(201,168,106,.35);
+  font-family:var(--serif);font-size:.9rem;line-height:1.7;
+}
+
+/* Wish cards */
+.wish-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;max-width:520px;margin:0 auto}
+@media(min-width:640px){.wish-grid{grid-template-columns:repeat(3,1fr);max-width:none}}
+.wish-card{perspective:1000px;aspect-ratio:4/3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wish-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.wish-card.flipped .wish-inner{transform:rotateY(180deg)}
+.wish-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:18px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:1.25rem;text-align:center;box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.wish-front{
+  background:linear-gradient(160deg,var(--pearl),var(--ivory));
+  border:1px solid rgba(201,168,106,.35);gap:.5rem;
+  background-image:linear-gradient(160deg,var(--pearl),var(--ivory)),
+    repeating-linear-gradient(45deg,rgba(201,168,106,.03) 0 10px,transparent 10px 20px);
+  background-blend-mode:normal;
+}
+.wish-front .wish-icon{font-size:1.5rem;color:var(--gold)}
+.wish-front .wish-title{font-family:var(--serif);font-size:1.1rem;color:var(--navy);font-weight:700}
+.wish-front .tap{font-family:var(--sans);font-size:.7rem;color:var(--text-faint);letter-spacing:.1em;margin-top:.25rem}
+.wish-back{
+  background:linear-gradient(160deg,var(--gold-soft),var(--gold));color:var(--navy-deep);
+  transform:rotateY(180deg);border:1px solid rgba(201,168,106,.5);
+  font-family:var(--serif);font-size:.9rem;line-height:1.75;font-weight:400;
+}
+.wish-hidden{
+  margin-top:2rem;padding:0 1.5rem;
+  background:linear-gradient(160deg,rgba(201,168,106,.1),rgba(158,174,150,.08));
+  border:1px dashed rgba(201,168,106,.4);border-radius:16px;
+  text-align:center;font-family:var(--serif);font-size:1.1rem;
+  line-height:1.9;color:var(--navy);
+  opacity:0;max-height:0;overflow:hidden;
+  transition:all .7s cubic-bezier(.4,0,.2,1);
+}
+.wish-hidden.visible{opacity:1;max-height:500px;padding:1.5rem}
+
+/* Scratch */
+.scratch-section{margin-top:1rem}
+.scratch-wrap{
+  position:relative;width:100%;max-width:500px;margin:0 auto;
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow-md);
+  aspect-ratio:4/3;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);
+}
+.scratch-message{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:2rem;
+  text-align:center;color:var(--pearl);z-index:1;
+}
+.scratch-message p{font-family:var(--serif);font-size:clamp(1rem,3vw,1.2rem);line-height:1.8;margin-bottom:.75rem}
+.scratch-message p:last-child{margin-bottom:0}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:grab;touch-action:none}
+#scratchCanvas:active{cursor:grabbing}
+.scratch-extra{
+  margin-top:1.5rem;text-align:center;
+  opacity:0;max-height:0;overflow:hidden;
+  transition:all .7s cubic-bezier(.4,0,.2,1);
+}
+.scratch-extra.visible{opacity:1;max-height:300px}
+.scratch-extra p{
+  font-family:var(--serif);font-size:1.05rem;color:var(--navy);
+  line-height:1.9;padding:1.25rem;
+  background:rgba(255,255,255,.5);border-radius:14px;
+  border:1px solid rgba(201,168,106,.2);
+}
+
+/* Future letter */
+.future-panel{
+  background:linear-gradient(160deg,var(--pearl),var(--ivory-deep));
+  border:1px solid rgba(201,168,106,.25);border-radius:20px;
+  padding:2.5rem 1.5rem;box-shadow:var(--shadow-md);text-align:center;
+}
+.future-date{font-family:var(--num);font-size:clamp(1.25rem,4vw,1.75rem);letter-spacing:.15em;color:var(--navy);margin-bottom:1rem}
+.future-prompt{font-family:var(--serif);font-size:1.1rem;color:var(--text-soft);margin-bottom:1.5rem}
+.future-letter{
+  display:none;text-align:right;font-family:var(--serif);
+  font-size:clamp(1rem,2.8vw,1.15rem);line-height:2;
+  color:var(--navy);white-space:pre-line;min-height:220px;
+  padding:1.5rem;background:rgba(255,255,255,.5);border-radius:14px;
+  border:1px solid rgba(201,168,106,.15);
+}
+.future-letter.active{display:block}
+
+/* Final */
+.final{
+  padding:6rem 1.5rem 4rem;text-align:center;position:relative;
+  overflow:hidden;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2rem;
+  opacity:0;transform:translateY(40px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.final.visible{opacity:1;transform:translateY(0)}
+#fireworksCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.final-content{position:relative;z-index:1;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:1.75rem}
+.final-year{
+  font-family:var(--num);font-size:clamp(5rem,22vw,11rem);
+  font-weight:500;color:var(--navy);line-height:1;letter-spacing:.02em;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  transition:transform .3s ease;
+  text-shadow:0 10px 40px rgba(201,168,106,.15);
+}
+.final-year:active{transform:scale(.98)}
+.final-text{font-family:var(--serif);font-size:clamp(1.05rem,3vw,1.3rem);line-height:2;color:var(--navy);white-space:pre-line}
+.final-big{font-family:var(--serif);font-size:clamp(1.3rem,4vw,1.8rem);color:var(--navy);line-height:1.6;margin-top:.5rem}
+.gold{color:var(--gold);font-weight:700}
+.final-joke{
+  font-family:var(--sans);font-size:.95rem;color:var(--text-soft);
+  line-height:1.9;padding:1rem 1.25rem;background:rgba(255,255,255,.5);
+  border-radius:12px;border:1px solid rgba(201,168,106,.15);
+}
+.copy-btn{
+  font-family:var(--sans);font-size:.9rem;padding:.75rem 1.5rem;
+  border-radius:999px;background:var(--navy);color:var(--pearl);
+  border:none;cursor:pointer;transition:all .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.copy-btn:hover{background:var(--navy-deep);transform:translateY(-2px)}
+.copy-btn.copied{background:var(--gold);color:var(--navy-deep)}
+
+/* Secret note */
+.secret-note{
+  position:fixed;bottom:1.5rem;right:1.5rem;max-width:260px;
+  padding:1rem 1.25rem;background:var(--navy);color:var(--pearl);
+  border-radius:14px;font-family:var(--serif);font-size:.9rem;
+  line-height:1.7;box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateY(20px);pointer-events:none;
+  transition:all .5s cubic-bezier(.4,0,.2,1);z-index:500;
+  border:1px solid rgba(201,168,106,.4);
+}
+.secret-note.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+
+/* Reset */
+.reset-btn{
+  position:fixed;bottom:1.5rem;left:1.5rem;width:44px;height:44px;
+  border-radius:50%;background:var(--pearl);
+  border:1px solid rgba(201,168,106,.4);color:var(--navy);
+  font-size:1.2rem;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;box-shadow:var(--shadow-sm);
+  transition:all .3s ease;z-index:500;-webkit-tap-highlight-color:transparent;
+}
+.reset-btn:hover{transform:rotate(-180deg);background:var(--navy);color:var(--pearl)}
+
+/* Mobile */
+@media(max-width:480px){
+  .chapter{padding:3.5rem 1.25rem}
+  .counter-grid{gap:.5rem}
+  .counter-item{padding:.6rem .1rem}
+  .final{padding:4rem 1.25rem 3rem}
+  .scratch-message{padding:1.25rem}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>🎁 هدية خاصة لك</h1>
-    <div class="gift" id="gift" onclick="openGift()">🎁</div>
-    <p>اضغط على الهدية لفتحها</p>
 
-    <div class="message" id="message">
-      كل عام وأنت بخير ❤️<br>
-      هذه هدية بسيطة مني لك،<br>
-      أتمنى تكون سبب ابتسامة لك 😊
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- OPENING -->
+<section class="opening" id="opening">
+  <div class="cal-stage">
+    <div class="cal-card" id="calCard">
+      <div class="cal-face cal-front">
+        <div class="cal-year">2026</div>
+        <div class="cal-sub">آخر صفحة</div>
+      </div>
+      <div class="cal-face cal-back">
+        <div class="cal-year">2027</div>
+        <div class="cal-sub">أول صفحة</div>
+      </div>
     </div>
-
-    <div class="confetti" id="confetti">🎉 ✨ 🎊 ✨ 🎉</div>
   </div>
+  <div class="opening-actions" id="openingActions">
+    <button class="btn btn-primary" id="openBtn">افتحي أول صفحة</button>
+  </div>
+  <div class="opening-message" id="openingMessage">
+    <p>سنة جديدة تبدأ... وأمنيتي الأولى أن تبقي من أجمل تفاصيلها يا هجورتي.</p>
+    <button class="btn btn-outline" id="startBtn">لنبدأ حكاية 2027</button>
+  </div>
+</section>
 
-  <script>
-    function openGift() {
-      document.getElementById('gift').style.display = 'none';
-      document.getElementById('message').style.display = 'block';
-      document.getElementById('confetti').style.display = 'block';
+<!-- CHAPTER 1 -->
+<section class="chapter" id="chapter1">
+  <div class="chapter-header">
+    <span class="chapter-label">الفصل الأول</span>
+    <h2 class="chapter-title">من أين بدأت الحكاية؟</h2>
+    <div class="chapter-divider"></div>
+  </div>
+  <div class="counter-panel">
+    <div class="counter-date">17 AUGUST 2026</div>
+    <div class="counter-date-label">هنا بدأت معرفتنا...</div>
+    <div class="counter-grid">
+      <div class="counter-item"><span class="counter-num" id="counterDays">0</span><span class="counter-unit">يوم</span></div>
+      <div class="counter-item"><span class="counter-num" id="counterHours">0</span><span class="counter-unit">ساعة</span></div>
+      <div class="counter-item"><span class="counter-num" id="counterMinutes">0</span><span class="counter-unit">دقيقة</span></div>
+      <div class="counter-item"><span class="counter-num" id="counterSeconds">0</span><span class="counter-unit">ثانية</span></div>
+    </div>
+    <p class="counter-note">منذ ذلك اليوم، وكل يوم جديد يحمل فرصة لأعرف عنكِ شيئًا أجمل.</p>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="chapter" id="chapter2">
+  <div class="chapter-header">
+    <span class="chapter-label">الفصل الثاني</span>
+    <h2 class="chapter-title">تفاصيل صغيرة لا يعرفها إلا قلبي</h2>
+    <div class="chapter-divider"></div>
+  </div>
+  <div class="cards-grid">
+    <div class="flip-card" data-flip>
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="num">01</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div>
+        <div class="flip-face flip-back">أحب أن رسالة صغيرة منكِ قادرة على تغيير مزاج يوم كامل.</div>
+      </div>
+    </div>
+    <div class="flip-card" data-flip>
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="num">02</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div>
+        <div class="flip-face flip-back">أحب التفاصيل البسيطة التي تصبح جميلة لمجرد أنكِ جزء منها.</div>
+      </div>
+    </div>
+    <div class="flip-card" data-flip>
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="num">03</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div>
+        <div class="flip-face flip-back">أحب أننا ما زلنا في بداية التعارف، وما زال هناك الكثير الجميل لنكتشفه.</div>
+      </div>
+    </div>
+    <div class="flip-card" data-flip>
+      <div class="flip-inner">
+        <div class="flip-face flip-front"><span class="num">04</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div>
+        <div class="flip-face flip-back">أحب أن بعض الأشخاص يدخلون حياتنا بهدوء، ثم يصبح وجودهم من أجمل الأشياء فيها.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="chapter" id="chapter3">
+  <div class="chapter-header">
+    <span class="chapter-label">الفصل الثالث</span>
+    <h2 class="chapter-title">اختاري أمنية من 2027</h2>
+    <div class="chapter-divider"></div>
+  </div>
+  <div class="wish-grid">
+    <div class="wish-card" data-wish="1">
+      <div class="wish-inner">
+        <div class="wish-face wish-front"><span class="wish-icon">✦</span><span class="wish-title">أمنية</span><span class="tap">TAP</span></div>
+        <div class="wish-face wish-back">أتمنى أن تكون أيامكِ القادمة مليئة بالراحة والضحكات والأخبار التي تفرح قلبكِ.</div>
+      </div>
+    </div>
+    <div class="wish-card" data-wish="2">
+      <div class="wish-inner">
+        <div class="wish-face wish-front"><span class="wish-icon">✦</span><span class="wish-title">وعد صغير</span><span class="tap">TAP</span></div>
+        <div class="wish-face wish-back">أعدكِ أن أظل مهتمًا بالتفاصيل الصغيرة، وأن لا أعتبر وجودكِ في حياتي شيئًا عاديًا.</div>
+      </div>
+    </div>
+    <div class="wish-card" data-wish="3">
+      <div class="wish-inner">
+        <div class="wish-face wish-front"><span class="wish-icon">✦</span><span class="wish-title">دعوة من القلب</span><span class="tap">TAP</span></div>
+        <div class="wish-face wish-back">أسأل الله أن يكتب لكِ سنة جميلة تشبه نقاء قلبكِ، ويبعد عنكِ كل ما يحزنكِ.</div>
+      </div>
+    </div>
+  </div>
+  <div class="wish-hidden" id="wishHidden">
+    <p>وهناك أمنية رابعة لم تكن مكتوبة على أي بطاقة...<br>أمنيتي أن تبقى ابتسامتكِ كما هي، وأن تكوني بخير دائمًا يا هجورتي.</p>
+  </div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="chapter" id="chapter4">
+  <div class="chapter-header">
+    <span class="chapter-label">الفصل الرابع</span>
+    <h2 class="chapter-title">مفاجأة لم تكن في الحسبان</h2>
+    <div class="chapter-divider"></div>
+  </div>
+  <div class="scratch-wrap" id="scratchWrap">
+    <div class="scratch-message">
+      <p>المفاجأة الحقيقية ليست في هذه البطاقة...</p>
+      <p>بل أن هناك شخصًا يتمنى أن تكون أيامكِ القادمة جميلة بقدر جمالكِ.</p>
+      <p>وإذا سألتِ عن أمنيتي للسنة الجديدة، فهي أن تحمل لنا الأيام القادمة ذكريات أجمل من كل ما مضى.</p>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+  <div class="scratch-extra" id="scratchExtra">
+    <p>✦ وهذه ليست المفاجأة الأخيرة... أكمل القراءة ✦</p>
+  </div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="chapter" id="chapter5">
+  <div class="chapter-header">
+    <span class="chapter-label">الفصل الخامس</span>
+    <h2 class="chapter-title">رسالة من آخر يوم في 2027</h2>
+    <div class="chapter-divider"></div>
+  </div>
+  <div class="future-panel">
+    <div class="future-date">31 DECEMBER 2027</div>
+    <p class="future-prompt">هناك رسالة تنتظركِ من نهاية هذه السنة...</p>
+    <button class="btn btn-primary" id="futureBtn">افتحي رسالة المستقبل</button>
+    <div class="future-letter" id="futureLetter"></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="final">
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="final-content">
+    <div class="final-year" id="finalYear">2027</div>
+    <div class="final-text" id="finalText"></div>
+    <div class="final-big">2027... لنكتب فيها حكاية أجمل</div>
+    <div class="final-joke">وبالمناسبة... هذه السنة أيضًا ممنوع تختفي ابتسامتكِ، لأنها من الأشياء التي أحب رؤيتها كثيرًا 😂</div>
+    <button class="copy-btn" id="copyBtn">📋 نسخ العبارة</button>
+  </div>
+</section>
+
+<!-- Secret note -->
+<div class="secret-note" id="secretNote">
+  وإذا وصلتِ إلى هنا... فاعلمي أنني كتبت هذا كله وأنا أبتسم، لأنكِ تستحقين كل هذا وأكثر ✦
+</div>
+
+<!-- Reset -->
+<button class="reset-btn" id="resetBtn" title="إعادة التجربة" aria-label="إعادة التجربة">↺</button>
+
+<script>
+(function(){
+'use strict';
+
+/* ========== Helpers ========== */
+const $ = id => document.getElementById(id);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ========== Progress ========== */
+const progressFill = $('progressFill');
+function updateProgress(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  progressFill.style.width = Math.min(100, p) + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+window.addEventListener('resize', updateProgress);
+
+/* ========== Reveal on scroll ========== */
+const revealEls = document.querySelectorAll('.chapter, .final');
+if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if (e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+} else {
+  revealEls.forEach(el=>el.classList.add('visible'));
+}
+
+/* ========== Opening ========== */
+const calCard = $('calCard');
+const openBtn = $('openBtn');
+const openingActions = $('openingActions');
+const openingMessage = $('openingMessage');
+const startBtn = $('startBtn');
+let opened = false;
+
+openBtn.addEventListener('click', ()=>{
+  if (opened) return;
+  opened = true;
+  openingActions.classList.add('hidden');
+  calCard.classList.add('flipped');
+  const delay = reduced ? 100 : 950;
+  setTimeout(()=>{
+    openingMessage.classList.add('visible');
+  }, delay);
+});
+
+startBtn.addEventListener('click', ()=>{
+  $('chapter1').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+});
+
+/* ========== Counter ========== */
+const START = new Date('2026-08-17T00:00:00');
+const cDays = $('counterDays'), cHours = $('counterHours'),
+      cMinutes = $('counterMinutes'), cSeconds = $('counterSeconds');
+
+function pad(n, len){ return String(n).padStart(len, '0'); }
+
+function updateCounter(){
+  const now = new Date();
+  let diff = now - START;
+  if (diff < 0) diff = 0;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+  cDays.textContent = days;
+  cHours.textContent = pad(hours, 2);
+  cMinutes.textContent = pad(minutes, 2);
+  cSeconds.textContent = pad(seconds, 2);
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* ========== Flip cards (chapter 2) ========== */
+document.querySelectorAll('[data-flip]').forEach(card=>{
+  card.addEventListener('click', ()=>card.classList.toggle('flipped'));
+});
+
+/* ========== Wish cards (chapter 3) ========== */
+const seenWishes = new Set();
+const wishHidden = $('wishHidden');
+document.querySelectorAll('[data-wish]').forEach(card=>{
+  card.addEventListener('click', ()=>{
+    card.classList.toggle('flipped');
+    if (card.classList.contains('flipped')){
+      seenWishes.add(card.dataset.wish);
+      if (seenWishes.size === 3){
+        setTimeout(()=>wishHidden.classList.add('visible'), 800);
+      }
     }
-  </script>
+  });
+});
+
+/* ========== Scratch card (chapter 4) ========== */
+(function initScratch(){
+  const canvas = $('scratchCanvas');
+  const wrap = $('scratchWrap');
+  const extra = $('scratchExtra');
+  if (!canvas || !wrap) return;
+  const ctx = canvas.getContext('2d');
+  let isDrawing = false, lastX = 0, lastY = 0;
+  let checkCounter = 0, revealed = false;
+
+  function sizeCanvas(){
+    const rect = wrap.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawCover(rect.width, rect.height);
+  }
+
+  function drawCover(w, h){
+    ctx.globalCompositeOperation = 'source-over';
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#1c2a3f');
+    grad.addColorStop(1, '#14202f');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+    // decorative diagonal lines
+    ctx.strokeStyle = 'rgba(201,168,106,.18)';
+    ctx.lineWidth = 1.5;
+    for (let i = -h; i < w + h; i += 22){
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + h, h);
+      ctx.stroke();
+    }
+    // text
+    ctx.fillStyle = 'rgba(226,202,160,.95)';
+    ctx.font = '600 18px Tajawal, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('اخدشي للكشف ✦', w / 2, h / 2 - 10);
+    ctx.font = '400 13px Tajawal, sans-serif';
+    ctx.fillStyle = 'rgba(226,202,160,.6)';
+    ctx.fillText('SCRATCH TO REVEAL', w / 2, h / 2 + 20);
+  }
+
+  function eraseLine(x1, y1, x2, y2){
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineWidth = 56;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  function getPos(e){
+    const rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  function checkReveal(){
+    if (revealed) return;
+    const w = canvas.width, h = canvas.height;
+    if (w === 0 || h === 0) return;
+    let transparent = 0, total = 0;
+    try {
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const step = 4 * 32; // sample every 32 pixels
+      for (let i = 3; i < data.length; i += step){
+        total++;
+        if (data[i] < 128) transparent++;
+      }
+    } catch(err){ return; }
+    if (total > 0 && transparent / total > 0.55){
+      revealed = true;
+      canvas.style.transition = 'opacity .6s ease';
+      canvas.style.opacity = '0';
+      setTimeout(()=>{
+        canvas.style.display = 'none';
+        if (extra) extra.classList.add('visible');
+      }, 650);
+    }
+  }
+
+  canvas.addEventListener('pointerdown', (e)=>{
+    if (revealed) return;
+    isDrawing = true;
+    try { canvas.setPointerCapture(e.pointerId); } catch(err){}
+    const p = getPos(e);
+    lastX = p.x; lastY = p.y;
+    eraseLine(p.x, p.y, p.x, p.y);
+  });
+
+  canvas.addEventListener('pointermove', (e)=>{
+    if (!isDrawing || revealed) return;
+    const p = getPos(e);
+    eraseLine(lastX, lastY, p.x, p.y);
+    lastX = p.x; lastY = p.y;
+    checkCounter++;
+    if (checkCounter % 10 === 0) checkReveal();
+  });
+
+  function endDraw(e){
+    if (!isDrawing) return;
+    isDrawing = false;
+    checkReveal();
+  }
+  canvas.addEventListener('pointerup', endDraw);
+  canvas.addEventListener('pointercancel', endDraw);
+  canvas.addEventListener('pointerleave', endDraw);
+
+  window.addEventListener('resize', ()=>{
+    if (!revealed) sizeCanvas();
+  });
+
+  // Wait for layout
+  requestAnimationFrame(()=>{
+    sizeCanvas();
+    if (reduced){
+      canvas.style.display = 'none';
+      if (extra) extra.classList.add('visible');
+    }
+  });
+})();
+
+/* ========== Future letter (chapter 5) ========== */
+const futureBtn = $('futureBtn');
+const futureLetter = $('futureLetter');
+const FUTURE_TEXT =
+`إلى هجورتي...
+
+لا أعرف كيف ستكون تفاصيل هذه السنة، ولا كم ضحكة سنضحكها، ولا كم حكاية جديدة ستخبئها الأيام لنا...
+
+لكنني أعرف شيئًا واحدًا:
+
+أنني أتمنى أن تكون أيامكِ كلها بخير، وأن لا تنطفئ ابتسامتكِ، وأن تجدي في كل صباح سببًا جديدًا للسعادة.
+
+وإن عدتِ يومًا إلى هذه الرسالة، فتذكري أن هناك شخصًا بدأ تعارفه معكِ في أغسطس 2026، وكان يتمنى أن يرى عامًا جديدًا يبدأ وأنتِ جزء من حكايته.
+
+كل عام وأنتِ بخير يا هجورتي.`;
+
+let futureStarted = false;
+function startTypewriter(){
+  if (futureStarted) return;
+  futureStarted = true;
+  futureLetter.textContent = '';
+  futureLetter.classList.add('active');
+
+  const speed = reduced ? 0 : 18;
+  let i = 0;
+  function tick(){
+    if (i < FUTURE_TEXT.length){
+      futureLetter.textContent += FUTURE_TEXT[i];
+      i++;
+      if (!reduced) setTimeout(tick, speed);
+      else tick();
+    }
+  }
+  tick();
+}
+
+futureBtn.addEventListener('click', ()=>{
+  futureBtn.style.display = 'none';
+  startTypewriter();
+});
+
+/* ========== Final text ========== */
+const finalText = $('finalText');
+const FINAL_TEXT =
+`إلى هجورتي...
+
+عام جديد، وصفحة جديدة، وأمنيات كثيرة...
+
+لا أريد أن تكون هذه مجرد تهنئة تنتهي بقراءة آخر سطر.
+
+أريدها ذكرى جميلة كلما تذكرتِها ابتسمتِ.
+
+كل عام وأنتِ بخير، وكل عام وأنتِ أجمل صدفة بدأت في 17 أغسطس 2026`;
+
+let finalTyped = false;
+function typeFinal(){
+  if (finalTyped) return;
+  finalTyped = true;
+  finalText.textContent = '';
+  const speed = reduced ? 0 : 22;
+  let i = 0;
+  function tick(){
+    if (i < FINAL_TEXT.length){
+      finalText.textContent += FINAL_TEXT[i];
+      i++;
+      if (!reduced) setTimeout(tick, speed);
+      else tick();
+    }
+  }
+  tick();
+}
+
+/* Trigger final typing when final section becomes visible */
+const finalSection = $('final');
+if ('IntersectionObserver' in window){
+  const fio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if (e.isIntersecting){
+        typeFinal();
+        fio.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.25});
+  fio.observe(finalSection);
+} else {
+  typeFinal();
+}
+
+/* ========== Fireworks ========== */
+(function initFireworks(){
+  const canvas = $('fireworksCanvas');
+  if (!canvas || reduced) return;
+  const ctx = canvas.getContext('2d');
+  let running = false, lastSpawn = 0, frameCount = 0;
+  const particles = [];
+  const colors = ['#c9a86a', '#e2caa0', '#a9adb5', '#9eae96', '#fbf9f5', '#d9c298'];
+
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function spawnBurst(x, y){
+    const count = 26;
+    for (let i = 0; i < count; i++){
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+      const speed = 1.2 + Math.random() * 2.6;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.8,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.012,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 1.4 + Math.random() * 1.4
+      });
+    }
+  }
+
+  function frame(t){
+    if (!running) return;
+    requestAnimationFrame(frame);
+    frameCount++;
+    if (frameCount % 2 !== 0) return; // ~30fps
+
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    if (w === 0 || h === 0) return;
+
+    // fade trail with ivory color
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(246,242,234,0.22)';
+    ctx.fillRect(0, 0, w, h);
+
+    // spawn
+    if (t - lastSpawn > 1100 && particles.length < 80){
+      lastSpawn = t;
+      const x = w * (0.15 + Math.random() * 0.7);
+      const y = h * (0.12 + Math.random() * 0.35);
+      spawnBurst(x, y);
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = particles.length - 1; i >= 0; i--){
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.045;
+      p.vx *= 0.99;
+      p.vy *= 0.99;
+      p.life -= p.decay;
+      if (p.life <= 0){ particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  if ('IntersectionObserver' in window){
+    const fio = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if (e.isIntersecting){
+          if (!running){
+            running = true;
+            requestAnimationFrame(frame);
+          }
+        } else {
+          running = false;
+        }
+      });
+    }, {threshold:0.08});
+    fio.observe(finalSection);
+  }
+})();
+
+/* ========== Secret: triple-click on 2027 ========== */
+const finalYear = $('finalYear');
+const secretNote = $('secretNote');
+let yearClicks = 0, yearTimer = null;
+finalYear.addEventListener('click', ()=>{
+  yearClicks++;
+  clearTimeout(yearTimer);
+  yearTimer = setTimeout(()=>{ yearClicks = 0; }, 900);
+  if (yearClicks >= 3){
+    secretNote.classList.add('visible');
+    yearClicks = 0;
+    setTimeout(()=>secretNote.classList.remove('visible'), 9000);
+  }
+});
+
+/* ========== Copy button ========== */
+const copyBtn = $('copyBtn');
+const COPY_TEXT = 'وصلتني مفاجأتك يا يونس ❤️';
+copyBtn.addEventListener('click', async ()=>{
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(COPY_TEXT);
+      ok = true;
+    }
+  } catch(err){ ok = false; }
+  if (!ok){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = COPY_TEXT;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok = true;
+    } catch(err){ ok = false; }
+  }
+  copyBtn.textContent = ok ? '✓ تم النسخ' : '⚠ تعذّر النسخ';
+  copyBtn.classList.add('copied');
+  setTimeout(()=>{
+    copyBtn.textContent = '📋 نسخ العبارة';
+    copyBtn.classList.remove('copied');
+  }, 2200);
+});
+
+/* ========== Reset ========== */
+$('resetBtn').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'});
+  setTimeout(()=>location.reload(), 400);
+});
+
+})();
+</script>
 </body>
 </html>
