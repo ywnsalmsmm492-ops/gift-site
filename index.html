@@ -1,1003 +1,9 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F4F6FB">
-<title>أول صفحة من 2027 — THE NEXT CHAPTER</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#F4F6FB; --bg-deep:#E8ECF5; --pearl:#FBFCFE;
-  --primary:#1E2A44; --primary-deep:#141C30; --primary-soft:#2F3E5E;
-  --primary-darkest:#0A101C;
-  --secondary:#A8B8D8; --secondary-light:#D0D9EB;
-  --gold:#C9A082; --gold-light:#E0C4A8; --gold-soft:#D8B99A;
-  --rose:#D4A5B0; --silver:#C8CCD8;
-  --text:#1E2A44; --text-soft:#55637E; --text-faint:#8593AD;
-  --text-on-dark:#F4F6FB; --text-on-dark-soft:#B8C4DE;
-  --shadow-sm:0 2px 8px rgba(30,42,68,.08);
-  --shadow-md:0 8px 24px rgba(30,42,68,.10);
-  --shadow-lg:0 20px 50px rgba(30,42,68,.16);
-  --serif:'Amiri',serif; --sans:'Tajawal',sans-serif; --num:'Cormorant Garamond',serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;position:relative;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(168,184,216,.16),transparent 40%),radial-gradient(circle at 85% 80%,rgba(201,160,130,.10),transparent 40%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.35),transparent 60%)}
-
-/* Progress */
-.progress-bar{position:fixed;top:0;right:0;left:0;height:3px;background:rgba(30,42,68,.08);z-index:1000}
-.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--secondary));transition:width .1s linear;box-shadow:0 0 10px rgba(168,184,216,.8)}
-
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
-
-.btn{font-family:var(--sans);font-size:1rem;font-weight:500;padding:.9rem 2rem;border-radius:999px;border:none;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);letter-spacing:.02em;-webkit-tap-highlight-color:transparent}
-.btn:disabled{opacity:.75;cursor:default;transform:none!important;box-shadow:none!important}
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-deep));color:var(--pearl);box-shadow:0 6px 20px rgba(30,42,68,.30)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(30,42,68,.38),0 0 26px rgba(168,184,216,.55)}
-.btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
-.btn-outline:hover{background:var(--primary);color:var(--pearl);transform:translateY(-2px);box-shadow:0 0 22px rgba(168,184,216,.5)}
-
-/* Opening */
-.opening{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem;position:relative;text-align:center;gap:2rem}
-.cal-stage{perspective:1400px;width:min(320px,78vw);height:min(420px,55vh)}
-.cal-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,0,.35,1)}
-.cal-card.flipped{transform:rotateY(180deg)}
-.cal-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;box-shadow:var(--shadow-lg);overflow:hidden}
-.cal-front{background:linear-gradient(160deg,var(--pearl) 0%,var(--bg) 100%);border:1px solid rgba(201,160,130,.3)}
-.cal-back{background:linear-gradient(160deg,var(--primary) 0%,var(--primary-deep) 100%);color:var(--pearl);transform:rotateY(180deg);border:1px solid rgba(201,160,130,.5)}
-.cal-year{font-family:var(--num);font-size:clamp(4rem,16vw,7rem);font-weight:500;letter-spacing:.04em;line-height:1}
-.cal-front .cal-year{color:var(--primary)}
-.cal-back .cal-year{color:var(--gold-light);text-shadow:0 0 24px rgba(168,184,216,.5)}
-.cal-sub{font-family:var(--sans);font-size:.95rem;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
-.cal-front .cal-sub{color:var(--text-soft)}
-.cal-back .cal-sub{color:var(--secondary-light);opacity:.9}
-.cal-front::before,.cal-back::before{content:'';position:absolute;top:0;left:0;right:0;height:6px}
-.cal-front::before{background:linear-gradient(90deg,var(--gold),var(--secondary))}
-.cal-back::before{background:linear-gradient(90deg,var(--gold-light),var(--secondary))}
-.opening-message{max-width:560px;opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
-.opening-message.visible{opacity:1;transform:translateY(0);pointer-events:auto}
-.opening-message p{font-family:var(--serif);font-size:clamp(1.15rem,3vw,1.5rem);color:var(--primary);line-height:1.9;margin-bottom:1.5rem}
-.opening-actions{transition:opacity .5s ease,transform .5s ease}
-.opening-actions.hidden{opacity:0;pointer-events:none;transform:translateY(10px)}
-
-/* Chapters */
-.chapter{padding:5rem 1.5rem 3rem;max-width:760px;margin:0 auto;position:relative;opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
-.chapter.visible{opacity:1;transform:translateY(0)}
-.chapter-header{text-align:center;margin-bottom:3rem}
-.chapter-label{display:inline-block;font-family:var(--sans);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;font-weight:500}
-.chapter-title{font-family:var(--serif);font-size:clamp(1.75rem,5vw,2.5rem);color:var(--primary);line-height:1.4}
-.chapter-divider{width:40px;height:1px;background:var(--gold);margin:1.25rem auto 0;opacity:.7}
-
-.chapter-nav{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(201,160,130,.25)}
-.next-btn{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--sans);font-size:.95rem;font-weight:500;padding:.85rem 2rem;border-radius:999px;background:rgba(251,252,254,.7);color:var(--primary);border:1.5px solid rgba(30,42,68,.35);cursor:pointer;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);-webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.next-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--primary-deep));opacity:0;transition:opacity .4s ease;z-index:-1}
-.next-btn:hover{color:var(--pearl);border-color:var(--primary);transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,42,68,.3),0 0 22px rgba(168,184,216,.5)}
-.next-btn:hover::before{opacity:1}
-.next-btn:active{transform:translateY(0)}
-.next-btn .next-arrow{display:inline-block;font-size:1.05rem;transition:transform .35s cubic-bezier(.4,0,.2,1)}
-.next-btn:hover .next-arrow{transform:translateX(-6px)}
-.chapter-progress{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase}
-
-/* Counter */
-.counter-panel{background:var(--pearl);border:1px solid rgba(201,160,130,.3);border-radius:20px;padding:2rem 1.5rem;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
-.counter-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--gold))}
-.counter-date{text-align:center;font-family:var(--num);font-size:clamp(1.5rem,5vw,2rem);letter-spacing:.15em;color:var(--primary);margin-bottom:.5rem}
-.counter-date-label{text-align:center;font-family:var(--serif);font-size:1.1rem;color:var(--text-soft);margin-bottom:2rem}
-.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
-.counter-item{text-align:center;padding:.75rem .25rem;background:linear-gradient(180deg,var(--bg) 0%,transparent 100%);border-radius:12px;border:1px solid rgba(30,42,68,.07)}
-.counter-num{font-family:var(--num);font-size:clamp(1.75rem,7vw,2.5rem);font-weight:500;color:var(--primary);line-height:1;display:block}
-.counter-unit{font-family:var(--sans);font-size:.75rem;color:var(--text-soft);letter-spacing:.05em;margin-top:.4rem;display:block}
-.counter-note{text-align:center;font-family:var(--serif);font-size:1.1rem;color:var(--text-soft);margin-top:2rem;line-height:1.9}
-
-/* Next anniversary */
-.anniv-panel{margin-top:1.25rem;padding:1.5rem 1.25rem;border-radius:18px;background:linear-gradient(160deg,var(--pearl),var(--bg-deep));border:1px solid rgba(201,160,130,.35);box-shadow:var(--shadow-md);text-align:center;position:relative;overflow:hidden}
-.anniv-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--secondary),var(--gold))}
-.anniv-label{font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
-.anniv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem}
-.anniv-item{text-align:center;padding:.6rem .2rem;border-radius:12px;background:rgba(255,255,255,.6);border:1px solid rgba(30,42,68,.08)}
-.anniv-num{font-family:var(--num);font-size:clamp(1.4rem,5.5vw,2rem);color:var(--primary);line-height:1;display:block}
-.anniv-unit{font-family:var(--sans);font-size:.68rem;color:var(--text-soft);margin-top:.35rem;display:block}
-.anniv-note{font-family:var(--serif);font-size:1rem;color:var(--text-soft);line-height:1.9}
-
-/* Flip / Wish */
-.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-@media(min-width:640px){.cards-grid{grid-template-columns:repeat(4,1fr)}}
-.flip-card{perspective:1000px;aspect-ratio:3/4;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
-.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
-.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;text-align:center;box-shadow:var(--shadow-sm);overflow:hidden}
-.flip-front{background:linear-gradient(160deg,var(--pearl),var(--bg));border:1px solid rgba(201,160,130,.4);gap:.5rem}
-.flip-front .num{font-family:var(--num);font-size:1.5rem;color:var(--gold)}
-.flip-front .hint{font-family:var(--serif);font-size:.95rem;color:var(--primary)}
-.flip-front .tap{font-family:var(--sans);font-size:.7rem;color:var(--text-faint);letter-spacing:.1em;margin-top:.5rem}
-.flip-back{background:linear-gradient(160deg,var(--primary),var(--primary-deep));color:var(--text-on-dark);transform:rotateY(180deg);border:1px solid rgba(201,160,130,.5);font-family:var(--serif);font-size:.9rem;line-height:1.7}
-
-.wish-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;max-width:520px;margin:0 auto}
-@media(min-width:640px){.wish-grid{grid-template-columns:repeat(3,1fr);max-width:none}}
-.wish-card{perspective:1000px;aspect-ratio:4/3;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wish-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
-.wish-card.flipped .wish-inner{transform:rotateY(180deg)}
-.wish-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.25rem;text-align:center;box-shadow:var(--shadow-sm);overflow:hidden}
-.wish-front{background:linear-gradient(160deg,var(--pearl),var(--bg));border:1px solid rgba(201,160,130,.45);gap:.5rem}
-.wish-front .wish-icon{font-size:1.5rem;color:var(--gold)}
-.wish-front .wish-title{font-family:var(--serif);font-size:1.1rem;color:var(--primary);font-weight:700}
-.wish-front .tap{font-family:var(--sans);font-size:.7rem;color:var(--text-faint);letter-spacing:.1em;margin-top:.25rem}
-.wish-back{background:linear-gradient(160deg,var(--gold-soft),var(--gold));color:var(--primary-deep);transform:rotateY(180deg);border:1px solid rgba(201,160,130,.65);font-family:var(--serif);font-size:.9rem;line-height:1.75;font-weight:400}
-.wish-hidden{margin-top:2rem;padding:0 1.5rem;background:linear-gradient(160deg,rgba(168,184,216,.28),rgba(201,160,130,.16));border:1px dashed rgba(201,160,130,.55);border-radius:16px;text-align:center;font-family:var(--serif);font-size:1.1rem;line-height:1.9;color:var(--primary);opacity:0;max-height:0;overflow:hidden;transition:all .7s cubic-bezier(.4,0,.2,1)}
-.wish-hidden.visible{opacity:1;max-height:500px;padding:1.5rem}
-
-/* Scratch */
-.scratch-wrap{position:relative;width:100%;max-width:500px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-md);aspect-ratio:4/3;background:linear-gradient(160deg,var(--primary),var(--primary-deep));border:1px solid rgba(201,160,130,.45)}
-.scratch-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;color:var(--text-on-dark);z-index:1}
-.scratch-message p{font-family:var(--serif);font-size:clamp(1rem,3vw,1.2rem);line-height:1.8;margin-bottom:.75rem}
-.scratch-message p:last-child{margin-bottom:0}
-#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:grab;touch-action:none}
-.scratch-extra{margin-top:1.5rem;text-align:center;opacity:0;max-height:0;overflow:hidden;transition:all .7s cubic-bezier(.4,0,.2,1)}
-.scratch-extra.visible{opacity:1;max-height:300px}
-.scratch-extra p{font-family:var(--serif);font-size:1.05rem;color:var(--primary);line-height:1.9;padding:1.25rem;background:rgba(251,252,254,.75);border-radius:14px;border:1px solid rgba(201,160,130,.35)}
-
-/* Future */
-.future-panel{background:linear-gradient(160deg,var(--pearl),var(--bg-deep));border:1px solid rgba(201,160,130,.35);border-radius:20px;padding:2.5rem 1.5rem;box-shadow:var(--shadow-md);text-align:center}
-.future-date{font-family:var(--num);font-size:clamp(1.25rem,4vw,1.75rem);letter-spacing:.15em;color:var(--primary);margin-bottom:1rem}
-.future-prompt{font-family:var(--serif);font-size:1.1rem;color:var(--text-soft);margin-bottom:1.5rem}
-.future-letter{display:none;text-align:right;font-family:var(--serif);font-size:clamp(1rem,2.8vw,1.15rem);line-height:2;color:var(--primary);white-space:pre-line;min-height:220px;padding:1.5rem;background:rgba(255,255,255,.6);border-radius:14px;border:1px solid rgba(201,160,130,.25)}
-.future-letter.active{display:block}
-
-/* Final */
-.final{padding:6rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:linear-gradient(165deg,var(--primary) 0%,var(--primary-deep) 55%,var(--primary-darkest) 100%);color:var(--text-on-dark);opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
-.final.visible{opacity:1;transform:translateY(0)}
-.final::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 12% 18%,rgba(168,184,216,.6) 0 1.5px,transparent 2.6px),radial-gradient(circle at 30% 70%,rgba(201,160,130,.6) 0 1.5px,transparent 2.6px),radial-gradient(circle at 55% 12%,rgba(168,184,216,.5) 0 1.2px,transparent 2.3px),radial-gradient(circle at 75% 40%,rgba(201,160,130,.55) 0 1.5px,transparent 2.6px),radial-gradient(circle at 88% 82%,rgba(168,184,216,.55) 0 1.3px,transparent 2.4px),radial-gradient(circle at 42% 88%,rgba(201,160,130,.5) 0 1.2px,transparent 2.3px),radial-gradient(circle at 65% 62%,rgba(168,184,216,.45) 0 1px,transparent 2px),radial-gradient(circle at 8% 55%,rgba(201,160,130,.5) 0 1.2px,transparent 2.3px),radial-gradient(circle at 92% 22%,rgba(168,184,216,.45) 0 1px,transparent 2px),radial-gradient(circle at 22% 40%,rgba(168,184,216,.4) 0 1px,transparent 2px)}
-#fireworksCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.final-content{position:relative;z-index:1;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:1.75rem}
-.final-year{font-family:var(--num);font-size:clamp(5rem,22vw,11rem);font-weight:500;color:var(--gold-light);line-height:1;letter-spacing:.02em;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .3s ease;text-shadow:0 0 30px rgba(168,184,216,.5),0 0 70px rgba(201,160,130,.35)}
-.final-year:active{transform:scale(.98)}
-.final-text{font-family:var(--serif);font-size:clamp(1.05rem,3vw,1.3rem);line-height:2;color:var(--text-on-dark);white-space:pre-line}
-.final-big{font-family:var(--serif);font-size:clamp(1.3rem,4vw,1.8rem);color:var(--gold-light);line-height:1.6;margin-top:.5rem;text-shadow:0 0 22px rgba(168,184,216,.5)}
-.final-joke{font-family:var(--sans);font-size:.95rem;color:var(--text-on-dark-soft);line-height:1.9;padding:1rem 1.25rem;background:rgba(255,255,255,.06);border-radius:12px;border:1px solid rgba(201,160,130,.25)}
-.copy-btn{font-family:var(--sans);font-size:.9rem;padding:.75rem 1.5rem;border-radius:999px;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--primary-deep);border:none;cursor:pointer;transition:all .3s ease;box-shadow:0 6px 20px rgba(201,160,130,.35);-webkit-tap-highlight-color:transparent}
-.copy-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,160,130,.5)}
-.copy-btn.copied{background:var(--secondary-light);color:var(--primary-deep)}
-
-/* Secret note */
-.secret-note{position:fixed;bottom:1.5rem;right:1.5rem;max-width:260px;padding:1rem 1.25rem;background:var(--primary-deep);color:var(--text-on-dark);border-radius:14px;font-family:var(--serif);font-size:.9rem;line-height:1.7;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(20px);pointer-events:none;transition:all .5s cubic-bezier(.4,0,.2,1);z-index:500;border:1px solid rgba(201,160,130,.55)}
-.secret-note.visible{opacity:1;transform:translateY(0);pointer-events:auto}
-
-/* Reset */
-.reset-btn{position:fixed;bottom:1.5rem;left:1.5rem;width:44px;height:44px;border-radius:50%;background:var(--pearl);border:1px solid rgba(201,160,130,.55);color:var(--primary);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);transition:all .3s ease;z-index:500;-webkit-tap-highlight-color:transparent}
-.reset-btn:hover{transform:rotate(-180deg);background:var(--primary);color:var(--pearl)}
-
-/* Discovery chip & toast */
-.discovery-chip{position:fixed;top:14px;left:14px;z-index:1100;display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:999px;background:rgba(251,252,254,.94);border:1px solid rgba(201,160,130,.55);box-shadow:var(--shadow-sm);font-family:var(--sans);font-size:.78rem;color:var(--primary);letter-spacing:.02em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:all .35s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.discovery-chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
-.discovery-chip .chip-star{color:var(--gold)}
-.discovery-chip .chip-total{color:var(--text-faint)}
-.discovery-chip .chip-guide{font-size:.68rem;color:var(--primary-soft);margin-right:.15rem}
-.discovery-chip.complete{border-color:var(--gold);background:var(--primary);color:var(--pearl);box-shadow:0 6px 20px rgba(30,42,68,.35),0 0 24px rgba(168,184,216,.45)}
-.discovery-chip.complete .chip-total,.discovery-chip.complete .chip-star,.discovery-chip.complete .chip-guide{color:var(--gold-light)}
-
-.toast{position:fixed;left:50%;bottom:4.5rem;transform:translate(-50%,20px);max-width:min(360px,88vw);padding:.85rem 1.25rem;border-radius:999px;background:var(--primary);color:var(--text-on-dark);font-family:var(--serif);font-size:.95rem;line-height:1.6;text-align:center;box-shadow:var(--shadow-lg);border:1px solid rgba(201,160,130,.55);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:1200}
-.toast.visible{opacity:1;transform:translate(-50%,0)}
-
-/* Secret sparkles */
-.secret-spark{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(251,252,254,.5);border:1px solid rgba(201,160,130,.8);color:var(--primary);font-family:var(--serif);font-size:1rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;transition:all .35s ease;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 0 rgba(168,184,216,.7),0 2px 10px rgba(201,160,130,.3);animation:sparkPulse 2.4s ease-in-out infinite}
-@keyframes sparkPulse{0%,100%{box-shadow:0 0 0 0 rgba(168,184,216,.65),0 2px 10px rgba(201,160,130,.3);transform:scale(1)}50%{box-shadow:0 0 0 10px rgba(168,184,216,0),0 0 18px rgba(201,160,130,.75);transform:scale(1.06)}}
-.secret-spark::after{content:'اضغطي';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-family:var(--sans);font-size:.58rem;color:var(--primary-soft);white-space:nowrap;opacity:.85;pointer-events:none}
-.secret-spark:hover{transform:scale(1.12);background:rgba(168,184,216,.4)}
-.secret-spark.found{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--primary-deep);border-color:var(--gold);animation:none}
-.secret-spark.found::after{content:'✓';color:var(--primary-deep);font-size:.65rem}
-.spark-row{display:flex;justify-content:center;margin-top:2.25rem}
-.spark-float{position:absolute;top:12%;right:12%;z-index:5}
-
-/* Envelope */
-.envelope-panel{text-align:center;padding:1rem 0 0}
-.envelope-hint{font-family:var(--serif);font-size:1.05rem;color:var(--text-soft);line-height:1.9;max-width:520px;margin:0 auto 1.5rem}
-.envelope-stage{width:min(360px,86vw);aspect-ratio:16/10;margin:0 auto;position:relative;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.envelope{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.env-back{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,var(--primary) 0%,var(--primary-deep) 100%);border:1px solid rgba(201,160,130,.45);box-shadow:var(--shadow-lg)}
-.env-letter-peek{position:absolute;left:6%;right:6%;bottom:10%;height:78%;background:linear-gradient(180deg,var(--pearl),var(--bg));border-radius:8px;border:1px solid rgba(201,160,130,.4);z-index:2;display:flex;align-items:flex-start;justify-content:center;padding-top:18%;font-family:var(--serif);font-style:italic;color:var(--primary);font-size:1.05rem;transition:transform .9s cubic-bezier(.4,0,.2,1) .15s;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.env-front{position:absolute;inset:0;z-index:3;border-radius:14px;background:linear-gradient(160deg,var(--primary-soft) 0%,var(--primary-deep) 100%);clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 1px rgba(201,160,130,.5)}
-.env-flap{position:absolute;top:0;left:0;width:100%;height:55%;background:linear-gradient(180deg,var(--gold-light),var(--gold));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s cubic-bezier(.4,0,.2,1);z-index:4;border-radius:14px 14px 0 0}
-.env-seal{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e7c8,var(--gold));color:var(--primary-deep);display:flex;align-items:center;justify-content:center;font-size:1.2rem;z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.3),0 0 18px rgba(168,184,216,.6);transition:opacity .4s ease,transform .4s ease;border:1px solid rgba(255,255,255,.5)}
-.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
-.envelope.open .env-letter-peek{transform:translateY(-62%) rotate(-1.5deg)}
-.envelope-tap{font-family:var(--sans);font-size:.8rem;color:var(--text-faint);letter-spacing:.05em;margin-top:1rem;transition:opacity .3s ease}
-.envelope-letter{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s cubic-bezier(.4,0,.2,1),opacity .8s ease,margin-top .6s ease}
-.envelope-letter.visible{max-height:1600px;opacity:1;margin-top:2rem}
-.letter-paper{background:linear-gradient(180deg,var(--pearl),var(--bg));border:1px solid rgba(201,160,130,.4);border-radius:16px;padding:2rem 1.5rem;text-align:right;font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:2.15;color:var(--primary);box-shadow:var(--shadow-md);position:relative;overflow:hidden}
-.letter-paper::before{content:'';position:absolute;top:0;bottom:0;right:18px;width:1px;background:rgba(201,160,130,.35)}
-.letter-paper p{margin-bottom:1rem}
-.letter-paper p:last-child{margin-bottom:0}
-
-/* Sky */
-.sky-panel{position:relative;height:min(360px,60vw);min-height:300px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 20% 25%,rgba(168,184,216,.28),transparent 32%),radial-gradient(circle at 80% 70%,rgba(201,160,130,.20),transparent 35%),linear-gradient(160deg,var(--primary) 0%,var(--primary-deep) 100%);border:1px solid rgba(201,160,130,.45);box-shadow:var(--shadow-lg)}
-.sky-panel::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(circle,rgba(168,184,216,.85) 0 1px,transparent 1.4px),radial-gradient(circle,rgba(201,160,130,.7) 0 1px,transparent 1.4px),radial-gradient(circle,rgba(251,252,254,.55) 0 .8px,transparent 1.2px);background-size:90px 90px,140px 140px,60px 60px;background-position:12px 18px,50px 60px,30px 100px}
-.sky-moon{position:absolute;top:8%;left:8%;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3ee,var(--secondary) 55%,var(--gold));opacity:.9;pointer-events:none;filter:drop-shadow(0 0 16px rgba(168,184,216,.7))}
-.sky-heart{position:absolute;color:rgba(168,184,216,.7);font-size:14px;text-shadow:0 0 10px rgba(168,184,216,1),0 0 22px rgba(201,160,130,.7);pointer-events:none;animation:heartTwinkle 4s ease-in-out infinite alternate}
-.sky-heart.h2{animation-delay:-2s;font-size:11px}
-@keyframes heartTwinkle{from{opacity:.4}to{opacity:.95}}
-.wish-star{position:absolute;width:44px;height:44px;padding:5px;background:transparent;border:none;cursor:pointer;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
-.star-shape{width:100%;height:100%;background:linear-gradient(135deg,#fff,var(--secondary-light) 45%,var(--gold-light));clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 0 8px rgba(168,184,216,1));transition:transform .3s ease,filter .3s ease,background .3s ease;animation:twinkle 3.6s ease-in-out infinite alternate}
-.wish-star:nth-child(2n) .star-shape{animation-delay:-1.2s}
-.wish-star:nth-child(3n) .star-shape{animation-delay:-2.3s}
-.wish-star.found .star-shape{transform:scale(1.25) rotate(10deg);background:linear-gradient(135deg,#fff,var(--gold));filter:drop-shadow(0 0 14px rgba(201,160,130,1))}
-@keyframes twinkle{from{opacity:.72;transform:scale(.94)}to{opacity:1;transform:scale(1.04)}}
-.sky-message{margin-top:1.5rem;background:rgba(251,252,254,.78);border:1px solid rgba(201,160,130,.4);border-radius:16px;padding:1.5rem;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.sky-message.pop{animation:messagePop .45s ease}
-@keyframes messagePop{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.sky-message-label{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-.sky-message-text{font-family:var(--serif);font-size:1.08rem;color:var(--primary);line-height:1.9}
-.sky-progress{text-align:center;font-family:var(--sans);font-size:.75rem;color:var(--text-faint);margin-top:.5rem;letter-spacing:.05em}
-
-/* Secret panels */
-.secret-panel{background:var(--pearl);border:1px solid rgba(201,160,130,.3);border-radius:20px;padding:2rem 1.5rem;box-shadow:var(--shadow-md);margin-top:1.25rem;position:relative;overflow:hidden}
-.secret-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--primary-soft));opacity:.7}
-.panel-hint{font-family:var(--serif);font-size:1.05rem;color:var(--text-soft);text-align:center;line-height:1.9;margin-bottom:1.5rem}
-
-/* Hearts */
-.hearts-row{display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap}
-.heart-btn{background:none;border:none;padding:.25rem;cursor:pointer;width:76px;height:76px;display:flex;align-items:center;justify-content:center;transition:transform .3s ease;-webkit-tap-highlight-color:transparent}
-.heart-btn svg{width:100%;height:100%;transition:transform .3s ease,filter .3s ease;filter:drop-shadow(0 4px 10px rgba(30,42,68,.22))}
-.heart-btn[data-heart="message"] svg{fill:var(--primary)}
-.heart-btn[data-heart="memory"] svg{fill:var(--secondary)}
-.heart-btn[data-heart="promise"] svg{fill:var(--gold)}
-.heart-btn:hover svg{transform:scale(1.08);filter:drop-shadow(0 0 14px rgba(168,184,216,.9))}
-.heart-btn.chosen svg{transform:scale(1.12);filter:drop-shadow(0 0 16px rgba(168,184,216,1)) drop-shadow(0 0 10px rgba(201,160,130,.75))}
-.heart-reveal{margin-top:1.5rem;padding:1.25rem;border-radius:14px;background:rgba(255,255,255,.65);border:1px solid rgba(201,160,130,.3);text-align:center;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
-.heart-reveal.pop{animation:messagePop .45s ease}
-.heart-reveal-label{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-.heart-reveal-text{font-family:var(--serif);font-size:1.05rem;color:var(--primary);line-height:1.9}
-.mini-note{margin-top:1rem;text-align:center;font-family:var(--serif);font-size:1rem;color:var(--primary);opacity:0;max-height:0;overflow:hidden;transition:all .6s ease}
-.mini-note.visible{opacity:1;max-height:100px}
-
-/* No press */
-.nopress-panel{text-align:center}
-.nopress-btn{min-width:220px;font-size:.95rem}
-.nopress-message{margin-top:1.25rem;font-family:var(--serif);font-size:1.05rem;line-height:1.9;color:var(--primary);min-height:2.2em;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
-.nopress-message.visible{opacity:1;transform:translateY(0)}
-
-/* Heartbeat */
-.heartbeat-panel{text-align:center}
-.heartbeat-stage{max-height:0;opacity:0;overflow:hidden;transition:max-height .8s cubic-bezier(.4,0,.2,1),opacity .7s ease,margin-top .6s ease}
-.heartbeat-stage.visible{max-height:480px;opacity:1;margin-top:1.5rem}
-.heartbeat-visual{position:relative;width:130px;height:130px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center}
-.heartbeat-svg{width:68px;height:68px;fill:var(--primary);filter:drop-shadow(0 0 14px rgba(168,184,216,.9)) drop-shadow(0 0 6px rgba(201,160,130,.5))}
-.heartbeat-stage.visible .heartbeat-svg{animation:heartbeat 1.35s ease-in-out infinite}
-.pulse-ring{position:absolute;width:68px;height:68px;border-radius:50%;border:2px solid rgba(168,184,216,.7);opacity:0}
-.heartbeat-stage.visible .pulse-ring{animation:pulseRing 2.2s ease-out infinite}
-.heartbeat-stage.visible .pulse-ring.delay{animation-delay:1.1s}
-@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(.96)}45%{transform:scale(1.12)}60%{transform:scale(1)}}
-@keyframes pulseRing{0%{transform:scale(.8);opacity:.8}100%{transform:scale(2.4);opacity:0}}
-.heartbeat-text{font-family:var(--serif);font-size:1.1rem;color:var(--primary);line-height:1.9}
-.heartbeat-sub{font-family:var(--serif);font-size:1rem;color:var(--text-soft);line-height:1.9;margin-top:.5rem}
-
-/* Moments */
-.moments-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
-.moment-item{text-align:center;padding:1rem .25rem;border-radius:14px;background:linear-gradient(180deg,var(--bg),transparent);border:1px solid rgba(30,42,68,.08)}
-.moment-num{font-family:var(--num);font-size:clamp(1.6rem,6vw,2.3rem);color:var(--primary);line-height:1;display:block}
-.moment-label{font-family:var(--sans);font-size:.72rem;color:var(--text-soft);margin-top:.5rem;display:block}
-.moment-phrase{font-family:var(--serif);font-size:1.08rem;color:var(--primary);line-height:1.9;text-align:center;min-height:3.8em;transition:opacity .4s ease}
-
-/* Hold */
-.hold-panel{text-align:center}
-.hold-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
-.hold-ring{position:relative;width:130px;height:130px}
-.hold-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.hold-track{fill:none;stroke:rgba(30,42,68,.1);stroke-width:6}
-.hold-progress{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset .08s linear;filter:drop-shadow(0 0 6px rgba(168,184,216,.9))}
-.hold-percent{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:1.6rem;color:var(--primary)}
-.hold-btn{touch-action:none;user-select:none;-webkit-user-select:none}
-.hold-message{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s ease,opacity .7s ease,margin-top .5s ease;font-family:var(--serif);font-size:1.08rem;color:var(--primary);line-height:1.9}
-.hold-panel.complete .hold-message{max-height:200px;opacity:1;margin-top:1.25rem}
-
-/* Candle */
-.candle-panel{text-align:center}
-.candle-hint{font-family:var(--serif);font-size:1rem;color:var(--text-faint);margin-bottom:.5rem;transition:opacity .4s ease,color .4s ease}
-.candle-stage{position:relative;width:240px;height:235px;margin:0 auto;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
-.candle-glow{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(168,184,216,.5),rgba(201,160,130,.2) 42%,transparent 70%);opacity:0;transition:opacity .9s ease}
-.candle-stage.lit .candle-glow{opacity:1}
-.candle-body{position:relative;width:86px;height:140px;padding:0;border:1px solid rgba(201,160,130,.6);border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,#fdeee8 0%,#f0d6cf 55%,#e6bdb3 100%);box-shadow:inset -10px 0 14px rgba(30,42,68,.10),inset 10px 0 14px rgba(255,255,255,.5),0 10px 24px rgba(30,42,68,.2);cursor:pointer;z-index:2;overflow:visible;-webkit-tap-highlight-color:transparent;transition:transform .3s ease;font:inherit;appearance:none;-webkit-appearance:none}
-.candle-body:hover{transform:translateY(-2px)}
-.candle-body::before,.candle-body::after{content:'';position:absolute;top:-5px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#fdeee8,#f0d6cf);box-shadow:0 2px 4px rgba(30,42,68,.08)}
-.candle-body::before{left:16px;width:14px;height:26px}
-.candle-body::after{right:20px;width:12px;height:18px}
-.candle-wick{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:3px;height:14px;border-radius:2px;background:#4a2a2f;display:block}
-.candle-flame{position:absolute;bottom:calc(100% + 8px);left:50%;width:26px;height:44px;transform:translateX(-50%) scale(.2);opacity:0;background:radial-gradient(50% 55% at 50% 68%,#fff 0%,#ffe9b8 26%,var(--secondary) 58%,var(--gold) 82%,rgba(201,160,130,0) 100%);border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;filter:drop-shadow(0 0 12px rgba(168,184,216,1)) drop-shadow(0 0 26px rgba(201,160,130,.65));transition:opacity .6s ease,transform .6s cubic-bezier(.34,1.56,.64,1);pointer-events:none;display:block}
-.candle-stage.lit .candle-flame{opacity:1;transform:translateX(-50%) scale(1);animation:flameFlicker 1.5s ease-in-out infinite alternate}
-@keyframes flameFlicker{0%{transform:translateX(-50%) scale(.96) rotate(-2deg);opacity:.9}50%{transform:translateX(-50%) scale(1.05) rotate(1deg);opacity:1}100%{transform:translateX(-50%) scale(.98) rotate(2deg);opacity:.95}}
-.candle-message{max-height:0;opacity:0;overflow:hidden;transition:max-height .8s ease,opacity .8s ease,margin-top .6s ease;font-family:var(--serif);font-size:1.08rem;color:var(--primary);line-height:1.95;padding:0 .5rem}
-.candle-message.visible{max-height:260px;opacity:1;margin-top:1.25rem}
-
-/* ====== NEW FEATURES CSS ====== */
-
-/* Mood */
-.mood-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin-bottom:1.5rem}
-@media(min-width:520px){.mood-grid{grid-template-columns:repeat(5,1fr)}}
-.mood-btn{font-family:var(--sans);font-size:.85rem;padding:.75rem .5rem;border-radius:14px;border:1px solid rgba(201,160,130,.45);background:rgba(255,255,255,.65);color:var(--primary);cursor:pointer;transition:all .3s ease;-webkit-tap-highlight-color:transparent}
-.mood-btn:hover{transform:translateY(-2px);background:rgba(168,184,216,.3);box-shadow:0 6px 16px rgba(30,42,68,.14)}
-.mood-btn.active{background:linear-gradient(135deg,var(--primary),var(--primary-deep));color:var(--pearl);border-color:var(--primary);box-shadow:0 8px 20px rgba(30,42,68,.3)}
-.mood-reveal{padding:1.25rem;border-radius:14px;background:rgba(255,255,255,.65);border:1px solid rgba(201,160,130,.3);text-align:center;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
-.mood-reveal.pop{animation:messagePop .45s ease}
-.mood-reveal-label{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-.mood-reveal-text{font-family:var(--serif);font-size:1.05rem;color:var(--primary);line-height:1.9}
-
-/* Jar */
-.jar-panel{text-align:center}
-.jar-stage{position:relative;width:150px;height:175px;margin:0 auto 1.25rem}
-.jar-body{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:130px;height:120px;background:linear-gradient(160deg,rgba(168,184,216,.45),rgba(201,160,130,.3));border:1.5px solid rgba(201,160,130,.6);border-radius:10px 10px 50% 50% / 10px 10px 30% 30%;box-shadow:inset 0 -8px 16px rgba(30,42,68,.1),0 10px 24px rgba(30,42,68,.16);overflow:hidden}
-.jar-neck{position:absolute;bottom:116px;left:50%;transform:translateX(-50%);width:70px;height:16px;background:linear-gradient(180deg,var(--gold-light),var(--gold));border-radius:6px 6px 0 0;box-shadow:0 2px 6px rgba(30,42,68,.18)}
-.jar-paper{position:absolute;width:22px;height:14px;border-radius:3px;background:var(--pearl);border:1px solid rgba(201,160,130,.5);box-shadow:0 2px 4px rgba(0,0,0,.1)}
-.jar-paper.p1{top:22px;left:18px;transform:rotate(-14deg)}
-.jar-paper.p2{top:32px;right:20px;transform:rotate(12deg)}
-.jar-paper.p3{top:52px;left:44px;transform:rotate(8deg)}
-.jar-paper.p4{top:66px;right:44px;transform:rotate(-10deg)}
-.jar-stage.shake .jar-body{animation:jarShake .5s ease}
-@keyframes jarShake{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
-.jar-message{margin-top:1.25rem;padding:1.25rem;border-radius:14px;background:rgba(255,255,255,.65);border:1px solid rgba(201,160,130,.3);min-height:100px;display:flex;align-items:center;justify-content:center}
-.jar-message.pop{animation:messagePop .45s ease}
-.jar-message-text{font-family:var(--serif);font-size:1.08rem;color:var(--primary);line-height:1.9}
-
-/* Signature */
-.sign-panel{text-align:center}
-.sign-letter{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height 1s cubic-bezier(.4,0,.2,1),opacity .8s ease,margin-top .6s ease}
-.sign-letter.visible{max-height:600px;opacity:1;margin-top:1.5rem}
-.sign-body{font-family:var(--serif);font-size:1.05rem;line-height:2.1;color:var(--primary);text-align:right;background:rgba(255,255,255,.65);border:1px solid rgba(201,160,130,.3);border-radius:14px;padding:1.25rem}
-.sign-area{display:flex;align-items:center;justify-content:flex-start;gap:.75rem;padding:.75rem .25rem 0;color:var(--primary)}
-.sign-label{font-family:var(--sans);font-size:.75rem;color:var(--text-soft);letter-spacing:.1em}
-.sign-svg{width:130px;height:56px;color:var(--primary)}
-.sign-path{stroke-dasharray:400;stroke-dashoffset:400}
-.sign-letter.visible .sign-path{animation:signDraw 1.6s cubic-bezier(.4,0,.2,1) .3s forwards}
-@keyframes signDraw{to{stroke-dashoffset:0}}
-.sign-name{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--primary);opacity:0;transition:opacity .6s ease 1.7s}
-.sign-letter.visible .sign-name{opacity:1}
-
-/* Clock */
-.clock-panel{text-align:center}
-.clock-stage{display:flex;flex-direction:column;align-items:center;gap:1rem}
-.clock-face{width:160px;height:160px;position:relative}
-.clock-face svg{width:100%;height:100%}
-.clock-ring{fill:none;stroke:rgba(201,160,130,.5);stroke-width:2}
-.clock-tick{stroke:var(--primary);stroke-width:2;stroke-linecap:round}
-.clock-hand{stroke:var(--primary);stroke-width:3;stroke-linecap:round;transform-origin:100px 100px}
-.clock-hand.hour{stroke-width:5;transform:rotate(0deg)}
-.clock-hand.min{stroke-width:3}
-.clock-hand.sec{stroke:var(--gold);stroke-width:1.5}
-.clock-center{fill:var(--gold)}
-.clock-digital{font-family:var(--num);font-size:1.6rem;letter-spacing:.1em;color:var(--primary);line-height:1}
-.clock-message{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s ease,opacity .7s ease,margin-top .5s ease;font-family:var(--serif);font-size:1.05rem;color:var(--primary);line-height:1.9;padding:0 .5rem}
-.clock-panel.revealed .clock-message{max-height:220px;opacity:1;margin-top:1rem}
-
-/* 12 Doors */
-.doors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
-@media(min-width:520px){.doors-grid{grid-template-columns:repeat(4,1fr)}}
-.door{perspective:800px;aspect-ratio:3/4;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.door-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
-.door.flipped .door-inner{transform:rotateY(180deg)}
-.door-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:.5rem;text-align:center;overflow:hidden}
-.door-front{background:linear-gradient(160deg,var(--pearl),var(--bg));border:1px solid rgba(201,160,130,.5);flex-direction:column;gap:.15rem}
-.door-front .door-num{font-family:var(--num);font-size:1.8rem;color:var(--gold);line-height:1}
-.door-front .door-label{font-family:var(--sans);font-size:.62rem;color:var(--text-soft);letter-spacing:.05em}
-.door-back{background:linear-gradient(160deg,var(--primary),var(--primary-deep));color:var(--text-on-dark);transform:rotateY(180deg);border:1px solid rgba(201,160,130,.55);font-family:var(--serif);font-size:.78rem;line-height:1.6}
-.door.flipped .door-back{color:var(--gold-light)}
-
-/* Unsent */
-.unsent-grid{display:grid;gap:.75rem}
-@media(min-width:520px){.unsent-grid{grid-template-columns:repeat(2,1fr)}}
-.unsent-card{background:rgba(255,255,255,.65);border:1px solid rgba(201,160,130,.35);border-radius:14px;padding:1rem;cursor:pointer;transition:all .3s ease;-webkit-tap-highlight-color:transparent;text-align:right;font-family:var(--sans)}
-.unsent-card:hover{background:rgba(168,184,216,.25);transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,42,68,.14)}
-.unsent-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.unsent-title{font-family:var(--serif);font-size:1rem;color:var(--primary);font-weight:700}
-.unsent-icon{color:var(--gold);font-size:.85rem;transition:transform .3s ease}
-.unsent-card.open .unsent-icon{transform:rotate(180deg)}
-.unsent-body{max-height:0;opacity:0;overflow:hidden;transition:all .6s ease;font-family:var(--serif);font-size:.95rem;color:var(--primary);line-height:1.9;margin-top:0;text-align:right}
-.unsent-card.open .unsent-body{max-height:300px;opacity:1;margin-top:.75rem;padding-top:.75rem;border-top:1px dashed rgba(201,160,130,.4)}
-
-/* Compass */
-.compass-panel{text-align:center}
-.compass-stage{position:relative;width:180px;height:180px;margin:0 auto 1.25rem}
-.compass-stage svg{width:100%;height:100%}
-.compass-ring{fill:none;stroke:rgba(201,160,130,.6);stroke-width:2}
-.compass-inner-ring{fill:rgba(251,252,254,.6);stroke:rgba(30,42,68,.15);stroke-width:1}
-.compass-tick{stroke:var(--primary);stroke-width:2;stroke-linecap:round}
-.compass-needle{transform-origin:100px 100px;transition:transform .8s cubic-bezier(.4,0,.2,1)}
-.compass-needle-n{fill:var(--primary)}
-.compass-needle-s{fill:var(--secondary)}
-.compass-center{fill:var(--gold)}
-.compass-label{font-family:var(--serif);font-size:.85rem;fill:var(--primary)}
-.compass-name{font-family:var(--serif);font-weight:700;font-size:1rem;fill:var(--gold)}
-.compass-message{font-family:var(--serif);font-size:1.05rem;color:var(--primary);line-height:1.9;margin-top:.75rem;min-height:2em}
-
-/* Wheel */
-.wheel-panel{text-align:center}
-.wheel-stage{position:relative;width:230px;height:230px;margin:0 auto 1.25rem}
-.wheel-stage svg{width:100%;height:100%}
-.wheel-disc{transform-origin:100px 100px;transition:transform 3s cubic-bezier(.17,.67,.35,1.02)}
-.wheel-sector{stroke:rgba(30,42,68,.15);stroke-width:1}
-.wheel-sector.c1{fill:var(--pearl)}
-.wheel-sector.c2{fill:var(--bg-deep)}
-.wheel-sector.c3{fill:var(--secondary-light)}
-.wheel-sector.c4{fill:var(--gold-light)}
-.wheel-pointer{fill:var(--primary);stroke:var(--primary-deep);stroke-width:1}
-.wheel-hub{fill:var(--gold)}
-.wheel-message{font-family:var(--serif);font-size:1.08rem;color:var(--primary);line-height:1.9;min-height:3em;padding:.5rem}
-.wheel-message.pop{animation:messagePop .45s ease}
-
-/* Tree */
-.tree-panel{text-align:center}
-.tree-stage{position:relative;width:100%;max-width:340px;height:320px;margin:0 auto 1.25rem}
-.tree-stage svg{width:100%;height:100%;overflow:visible}
-.tree-trunk{fill:var(--gold-soft);stroke:var(--primary-soft);stroke-width:1.5}
-.tree-leaf{fill:var(--secondary);stroke:var(--gold);stroke-width:1;cursor:pointer;transition:fill .4s ease,transform .4s ease;transform-origin:center}
-.tree-leaf:hover{fill:var(--secondary-light)}
-.tree-leaf.grown{fill:var(--gold-light)}
-.tree-hint{font-family:var(--serif);font-size:.95rem;color:var(--text-soft);margin-bottom:.5rem}
-.tree-message{font-family:var(--serif);font-size:1.08rem;color:var(--primary);line-height:1.9;min-height:3em;padding:.5rem}
-.tree-message.pop{animation:messagePop .45s ease}
-
-/* Name Letters */
-.name-letters{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-bottom:1.25rem}
-.name-letter{width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,var(--pearl),var(--bg));border:1.5px solid rgba(201,160,130,.55);color:var(--primary);font-family:var(--serif);font-weight:700;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .35s ease;-webkit-tap-highlight-color:transparent;box-shadow:var(--shadow-sm)}
-.name-letter:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 20px rgba(30,42,68,.18);border-color:var(--gold)}
-.name-letter.open{background:linear-gradient(160deg,var(--primary),var(--primary-deep));color:var(--gold-light);border-color:var(--gold);box-shadow:0 8px 20px rgba(30,42,68,.3),0 0 20px rgba(168,184,216,.5)}
-.name-message{font-family:var(--serif);font-size:1.1rem;color:var(--primary);line-height:1.9;text-align:center;min-height:3em;padding:.5rem}
-.name-message.pop{animation:messagePop .45s ease}
-
-/* Heart trail canvas */
-.heart-trail-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:900}
-
-/* Final lock & grand finale */
-.final-lock{width:100%;font-family:var(--serif);font-size:1rem;color:var(--text-on-dark-soft);line-height:1.9;padding:1.25rem;border:1px dashed rgba(201,160,130,.55);border-radius:16px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;gap:.75rem}
-.final-lock.hidden{display:none}
-.final-lock-count{font-family:var(--sans);font-size:.85rem;color:var(--gold-light);letter-spacing:.02em}
-.lock-actions{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
-.lock-btn{font-family:var(--sans);font-size:.8rem;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer;transition:all .3s ease;-webkit-tap-highlight-color:transparent}
-.lock-btn-outline{background:transparent;color:var(--gold-light);border:1px solid rgba(201,160,130,.6)}
-.lock-btn-outline:hover{background:rgba(201,160,130,.2);color:var(--pearl)}
-.lock-btn-fill{background:linear-gradient(135deg,var(--secondary-light),var(--gold-light));color:var(--primary-deep);border:none;font-weight:500}
-.lock-btn-fill:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(168,184,216,.45)}
-
-.grand-finale{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s cubic-bezier(.4,0,.2,1),opacity .8s ease,margin-top .7s ease;text-align:center;width:100%}
-.grand-finale.visible{max-height:420px;opacity:1;margin-top:.5rem}
-.grand-divider{width:48px;height:1px;background:var(--gold);margin:0 auto 1.25rem;opacity:.85}
-.grand-phrase{font-family:var(--serif);font-size:clamp(1.2rem,3.8vw,1.55rem);color:var(--gold-light);line-height:1.9;font-weight:700;text-shadow:0 0 24px rgba(168,184,216,.5)}
-.grand-sub{font-family:var(--serif);font-size:1rem;color:var(--text-on-dark-soft);line-height:1.9;margin-top:.75rem}
-
-/* Drawer */
-.drawer-overlay{position:fixed;inset:0;background:rgba(10,16,28,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:2000}
-.drawer-overlay.visible{opacity:1;pointer-events:auto}
-.surprises-drawer{position:fixed;left:0;right:0;bottom:0;z-index:2001;max-height:82vh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--pearl),var(--bg));border-radius:24px 24px 0 0;border-top:1px solid rgba(201,160,130,.6);box-shadow:0 -18px 50px rgba(10,16,28,.4);transform:translateY(102%);transition:transform .45s cubic-bezier(.4,0,.2,1);max-width:720px;margin:0 auto}
-.surprises-drawer.open{transform:translateY(0)}
-.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.25rem .9rem;border-bottom:1px solid rgba(201,160,130,.3);flex-shrink:0}
-.drawer-title{font-family:var(--serif);font-size:1.15rem;color:var(--primary);font-weight:700}
-.drawer-sub{font-family:var(--sans);font-size:.75rem;color:var(--text-soft);margin-top:.15rem}
-.drawer-close{width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,160,130,.5);background:transparent;color:var(--primary);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.drawer-close:hover{background:rgba(168,184,216,.35)}
-.drawer-body{padding:1rem 1.25rem 1.75rem;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:.65rem}
-@media(min-width:560px){.drawer-body{grid-template-columns:repeat(2,1fr)}}
-.surprise-item{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .9rem;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(201,160,130,.3);transition:all .25s ease}
-.surprise-item.done{background:linear-gradient(135deg,rgba(201,160,130,.28),rgba(168,184,216,.22));border-color:rgba(201,160,130,.6)}
-.surprise-info{display:flex;align-items:center;gap:.6rem;min-width:0}
-.surprise-status{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;background:rgba(30,42,68,.1);color:var(--primary);border:1px solid rgba(30,42,68,.28)}
-.surprise-item.done .surprise-status{background:var(--primary);color:var(--gold-light);border-color:var(--primary)}
-.surprise-text{min-width:0}
-.surprise-name{font-family:var(--sans);font-size:.85rem;color:var(--primary);font-weight:500;line-height:1.4}
-.surprise-hint{font-family:var(--sans);font-size:.7rem;color:var(--text-soft);line-height:1.4}
-.go-btn{font-family:var(--sans);font-size:.72rem;padding:.4rem .75rem;border-radius:999px;border:1px solid var(--primary);background:transparent;color:var(--primary);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .25s ease}
-.go-btn:hover{background:var(--primary);color:var(--pearl)}
-.surprise-item.done .go-btn{display:none}
-
-.guide-pulse{animation:guidePulse 1.1s ease-in-out 3!important;outline:3px solid var(--gold)!important;outline-offset:6px;border-radius:18px}
-@keyframes guidePulse{0%,100%{box-shadow:0 0 0 0 rgba(168,184,216,.9)}50%{box-shadow:0 0 0 18px rgba(168,184,216,0),0 0 30px rgba(201,160,130,1)}}
-
-@media(max-width:480px){
-  .chapter{padding:3.5rem 1.25rem 2.5rem}
-  .counter-grid{gap:.5rem}
-  .counter-item{padding:.6rem .1rem}
-  .final{padding:4rem 1.25rem 3rem}
-  .scratch-message{padding:1.25rem}
-  .spark-float{top:9%;right:9%}
-  .heart-btn{width:68px;height:68px}
-  .hearts-row{gap:.75rem}
-  .secret-panel{padding:1.5rem 1.1rem}
-  .letter-paper{padding:1.5rem 1.1rem;font-size:1rem}
-  .moments-grid{gap:.5rem}
-  .moment-label{font-size:.65rem}
-  .discovery-chip{font-size:.72rem;padding:.35rem .6rem}
-  .toast{bottom:5rem;font-size:.9rem}
-  .sky-panel{min-height:300px}
-  .candle-stage{width:210px;height:220px}
-  .next-btn{width:100%;justify-content:center;padding:.85rem 1.25rem}
-  .name-letter{width:54px;height:54px;font-size:1.3rem}
-  .door-front .door-num{font-size:1.4rem}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .star-shape,.heartbeat-svg,.pulse-ring,.candle-flame,.sky-heart,.secret-spark,.guide-pulse,.tree-leaf,.wheel-disc,.compass-needle{animation:none!important}
-}
-</style>
-</head>
-<body>
-
-<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-
-<button class="discovery-chip" id="discoveryChip" type="button" aria-label="صندوق الأسرار ودليل المفاجآت" title="اضغطي لعرض دليل المفاجآت">
-  <span class="chip-star">✦</span>
-  <span id="discoveryCount">0</span>
-  <span class="chip-total" id="chipTotal">/ 58</span>
-  <span class="chip-guide">• الأسرار</span>
-</button>
-
-<!-- OPENING -->
-<section class="opening" id="opening">
-  <button class="secret-spark spark-float" data-secret="1" type="button" aria-label="مفاجأة صغيرة">✦</button>
-  <div class="cal-stage">
-    <div class="cal-card" id="calCard">
-      <div class="cal-face cal-front"><div class="cal-year">2026</div><div class="cal-sub">آخر صفحة</div></div>
-      <div class="cal-face cal-back"><div class="cal-year">2027</div><div class="cal-sub">أول صفحة</div></div>
-    </div>
-  </div>
-  <div class="opening-actions" id="openingActions"><button class="btn btn-primary" id="openBtn">افتحي أول صفحة</button></div>
-  <div class="opening-message" id="openingMessage">
-    <p>سنة جديدة تبدأ... وأمنيتي الأولى أن تبقي من أجمل تفاصيلها يا هجورتي.</p>
-    <button class="btn btn-outline" id="startBtn">لنبدأ حكاية 2027</button>
-  </div>
-</section>
-
-<!-- CHAPTER 1 -->
-<section class="chapter" id="chapter1">
-  <div class="chapter-header"><span class="chapter-label">الفصل الأول</span><h2 class="chapter-title">من أين بدأت الحكاية؟</h2><div class="chapter-divider"></div></div>
-  <div class="counter-panel">
-    <div class="counter-date">17 AUGUST 2026</div>
-    <div class="counter-date-label">هنا بدأت معرفتنا...</div>
-    <div class="counter-grid">
-      <div class="counter-item"><span class="counter-num" id="counterDays">0</span><span class="counter-unit">يوم</span></div>
-      <div class="counter-item"><span class="counter-num" id="counterHours">0</span><span class="counter-unit">ساعة</span></div>
-      <div class="counter-item"><span class="counter-num" id="counterMinutes">0</span><span class="counter-unit">دقيقة</span></div>
-      <div class="counter-item"><span class="counter-num" id="counterSeconds">0</span><span class="counter-unit">ثانية</span></div>
-    </div>
-    <p class="counter-note">منذ ذلك اليوم، وكل يوم جديد يحمل فرصة لأعرف عنكِ شيئًا أجمل.</p>
-  </div>
-  <div class="anniv-panel">
-    <p class="anniv-label">الذكرى القادمة — 17 أغسطس 2027</p>
-    <div class="anniv-grid">
-      <div class="anniv-item"><span class="anniv-num" id="annivDays">0</span><span class="anniv-unit">يوم</span></div>
-      <div class="anniv-item"><span class="anniv-num" id="annivHours">0</span><span class="anniv-unit">ساعة</span></div>
-      <div class="anniv-item"><span class="anniv-num" id="annivMinutes">0</span><span class="anniv-unit">دقيقة</span></div>
-      <div class="anniv-item"><span class="anniv-num" id="annivSeconds">0</span><span class="anniv-unit">ثانية</span></div>
-    </div>
-    <p class="anniv-note">كل يوم يمر يقربنا من ذكرى أول يوم عرفتِ فيه.</p>
-  </div>
-  <div class="spark-row"><button class="secret-spark" data-secret="2" type="button" aria-label="مفاجأة صغيرة">✦</button></div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 1 من 19</span><button class="next-btn" type="button" data-next="chapter2"><span>ننتقل للفصل الثاني</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 2 -->
-<section class="chapter" id="chapter2">
-  <div class="chapter-header"><span class="chapter-label">الفصل الثاني</span><h2 class="chapter-title">تفاصيل صغيرة لا يعرفها إلا قلبي</h2><div class="chapter-divider"></div></div>
-  <div class="cards-grid">
-    <div class="flip-card" data-flip="1"><div class="flip-inner"><div class="flip-face flip-front"><span class="num">01</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div><div class="flip-face flip-back">أحب أن رسالة صغيرة منكِ قادرة على تغيير مزاج يوم كامل.</div></div></div>
-    <div class="flip-card" data-flip="2"><div class="flip-inner"><div class="flip-face flip-front"><span class="num">02</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div><div class="flip-face flip-back">أحب التفاصيل البسيطة التي تصبح جميلة لمجرد أنكِ جزء منها.</div></div></div>
-    <div class="flip-card" data-flip="3"><div class="flip-inner"><div class="flip-face flip-front"><span class="num">03</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div><div class="flip-face flip-back">أحب أننا ما زلنا في بداية التعارف، وما زال هناك الكثير الجميل لنكتشفه.</div></div></div>
-    <div class="flip-card" data-flip="4"><div class="flip-inner"><div class="flip-face flip-front"><span class="num">04</span><span class="hint">اضغطي لتفتحي</span><span class="tap">TAP</span></div><div class="flip-face flip-back">أحب أن بعض الأشخاص يدخلون حياتنا بهدوء، ثم يصبح وجودهم من أجمل الأشياء فيها.</div></div></div>
-  </div>
-  <div class="spark-row"><button class="secret-spark" data-secret="3" type="button" aria-label="مفاجأة صغيرة">✦</button></div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 2 من 19</span><button class="next-btn" type="button" data-next="chapter3"><span>ننتقل للفصل الثالث</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 3 -->
-<section class="chapter" id="chapter3">
-  <div class="chapter-header"><span class="chapter-label">الفصل الثالث</span><h2 class="chapter-title">اختاري أمنية من 2027</h2><div class="chapter-divider"></div></div>
-  <div class="wish-grid">
-    <div class="wish-card" data-wish="1"><div class="wish-inner"><div class="wish-face wish-front"><span class="wish-icon">✦</span><span class="wish-title">أمنية</span><span class="tap">TAP</span></div><div class="wish-face wish-back">أتمنى أن تكون أيامكِ القادمة مليئة بالراحة والضحكات والأخبار التي تفرح قلبكِ.</div></div></div>
-    <div class="wish-card" data-wish="2"><div class="wish-inner"><div class="wish-face wish-front"><span class="wish-icon">✦</span><span class="wish-title">وعد صغير</span><span class="tap">TAP</span></div><div class="wish-face wish-back">أعدكِ أن أظل مهتمًا بالتفاصيل الصغيرة، وأن لا أعتبر وجودكِ في حياتي شيئًا عاديًا.</div></div></div>
-    <div class="wish-card" data-wish="3"><div class="wish-inner"><div class="wish-face wish-front"><span class="wish-icon">✦</span><span class="wish-title">دعوة من القلب</span><span class="tap">TAP</span></div><div class="wish-face wish-back">أسأل الله أن يكتب لكِ سنة جميلة تشبه نقاء قلبكِ، ويبعد عنكِ كل ما يحزنكِ.</div></div></div>
-  </div>
-  <div class="wish-hidden" id="wishHidden"><p>وهناك أمنية رابعة لم تكن مكتوبة على أي بطاقة...<br>أمنيتي أن تبقى ابتسامتكِ كما هي، وأن تكوني بخير دائمًا يا هجورتي.</p></div>
-  <div class="spark-row"><button class="secret-spark" data-secret="4" type="button" aria-label="مفاجأة صغيرة">✦</button></div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 3 من 19</span><button class="next-btn" type="button" data-next="chapter4"><span>ننتقل للفصل الرابع</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 4 -->
-<section class="chapter" id="chapter4">
-  <div class="chapter-header"><span class="chapter-label">الفصل الرابع</span><h2 class="chapter-title">مفاجأة لم تكن في الحسبان</h2><div class="chapter-divider"></div></div>
-  <div class="scratch-wrap" id="scratchWrap">
-    <div class="scratch-message"><p>المفاجأة الحقيقية ليست في هذه البطاقة...</p><p>بل أن هناك شخصًا يتمنى أن تكون أيامكِ القادمة جميلة بقدر جمالكِ.</p><p>وإذا سألتِ عن أمنيتي للسنة الجديدة، فهي أن تحمل لنا الأيام القادمة ذكريات أجمل من كل ما مضى.</p></div>
-    <canvas id="scratchCanvas"></canvas>
-  </div>
-  <div class="scratch-extra" id="scratchExtra"><p>✦ وهذه ليست المفاجأة الأخيرة... أكمل القراءة ✦</p></div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 4 من 19</span><button class="next-btn" type="button" data-next="chapter5"><span>ننتقل للفصل الخامس</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 5 -->
-<section class="chapter" id="chapter5">
-  <div class="chapter-header"><span class="chapter-label">الفصل الخامس</span><h2 class="chapter-title">رسالة من آخر يوم في 2027</h2><div class="chapter-divider"></div></div>
-  <div class="future-panel">
-    <div class="future-date">31 DECEMBER 2027</div>
-    <p class="future-prompt">هناك رسالة تنتظركِ من نهاية هذه السنة...</p>
-    <button class="btn btn-primary" id="futureBtn">افتحي رسالة المستقبل</button>
-    <div class="future-letter" id="futureLetter"></div>
-  </div>
-  <div class="spark-row"><button class="secret-spark" data-secret="5" type="button" aria-label="مفاجأة صغيرة">✦</button></div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 5 من 19</span><button class="next-btn" type="button" data-next="chapter6"><span>ننتقل للفصل السادس</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 6 -->
-<section class="chapter" id="chapter6">
-  <div class="chapter-header"><span class="chapter-label">الفصل السادس</span><h2 class="chapter-title">ظرف لم يُرسل بعد</h2><div class="chapter-divider"></div></div>
-  <div class="envelope-panel">
-    <p class="envelope-hint">هناك كلام كثير... اخترت أن يوصل بطريقة أهدأ.</p>
-    <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" aria-label="افتحي الظرف السري">
-      <div class="envelope" id="envelope">
-        <div class="env-back"></div>
-        <div class="env-letter-peek" id="envPeek"><span>إلى هجورتي</span></div>
-        <div class="env-front"></div>
-        <div class="env-flap"></div>
-        <div class="env-seal">❤</div>
-      </div>
-    </div>
-    <p class="envelope-tap" id="envelopeTap">اضغطي على الظرف لفتحه</p>
-    <div class="envelope-letter" id="envelopeLetter" aria-live="polite">
-      <div class="letter-paper">
-        <p>إلى هجورتي...</p>
-        <p>ما كنت أخطط أكتب لكِ هذا الكلام بهذا الترتيب، لكن في لحظة هدوء تذكرت أن بعض المشاعر لا تحتاج مناسبة عشان تنقال.</p>
-        <p>من 17 أغسطس 2026، صار يومي يحمل تفصيلاً صغيرًا اسمه أنتِ. صار عندي سبب ألاحظ فيه الأشياء الجميلة، وسبب أبتسم عشانه حتى لو كان اليوم عاديًا.</p>
-        <p>أحب فيكِ هدوءكِ، وطريقتكِ في رؤية الأشياء، وحتى التفاصيل اللي تحسبينها عادية وهي عندي جميلة. أحب أنكِ ما تحاولين تكونين غير نفسكِ، لأنكِ كذا أجمل.</p>
-        <p>لا أطلب من السنة الجديدة شيئًا كبيرًا. أطلب أن تبقي بخير، وأن نكمل هذه الحكاية بهدوء وصدق، وأن نكتشف عن بعضنا أشياء تجعلنا أقرب.</p>
-        <p>وإذا شعرتِ يومًا أنكِ تثقلين على أحد، فتذكري أن هناك شخصًا يرى وجودكِ نعمة لا ثقلًا، ويرى اهتمامكِ تفصيلًا يستحق أن يُحفظ.</p>
-        <p>كل عام وأنتِ أقرب إلى قلبي مما تتخيلين، يا هجورتي.</p>
-      </div>
-    </div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 6 من 19</span><button class="next-btn" type="button" data-next="chapter7"><span>ننتقل للفصل السابع</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 7 -->
-<section class="chapter" id="chapter7">
-  <div class="chapter-header"><span class="chapter-label">الفصل السابع</span><h2 class="chapter-title">سماء الأمنيات</h2><div class="chapter-divider"></div></div>
-  <div class="sky-panel" id="skyPanel" role="group" aria-label="سماء الأمنيات">
-    <div class="sky-moon" aria-hidden="true"></div>
-    <span class="sky-heart" style="top:24%;left:78%" aria-hidden="true">♥</span>
-    <span class="sky-heart h2" style="top:64%;left:14%" aria-hidden="true">♥</span>
-    <span class="sky-heart h2" style="top:44%;left:52%" aria-hidden="true">♥</span>
-    <button class="wish-star" data-star="1" style="top:32%;left:24%" type="button" aria-label="نجمة 1"><span class="star-shape"></span></button>
-    <button class="wish-star" data-star="2" style="top:16%;left:44%" type="button" aria-label="نجمة 2"><span class="star-shape"></span></button>
-    <button class="wish-star" data-star="3" style="top:30%;left:68%" type="button" aria-label="نجمة 3"><span class="star-shape"></span></button>
-    <button class="wish-star" data-star="4" style="top:58%;left:84%" type="button" aria-label="نجمة 4"><span class="star-shape"></span></button>
-    <button class="wish-star" data-star="5" style="top:74%;left:30%" type="button" aria-label="نجمة 5"><span class="star-shape"></span></button>
-    <button class="wish-star" data-star="6" style="top:70%;left:60%" type="button" aria-label="نجمة 6"><span class="star-shape"></span></button>
-  </div>
-  <div class="sky-message" id="skyMessage" aria-live="polite">
-    <span class="sky-message-label" id="skyMessageLabel">سماء الأمنيات</span>
-    <p class="sky-message-text" id="skyMessageText">اضغطي على نجمة... وكل نجمة عندها شيء تقوله لكِ.</p>
-  </div>
-  <p class="sky-progress" id="skyProgress">0 / 6 نجوم</p>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 7 من 19</span><button class="next-btn" type="button" data-next="chapter8"><span>ننتقل للفصل الثامن</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 8 -->
-<section class="chapter" id="chapter8">
-  <div class="chapter-header"><span class="chapter-label">الفصل الثامن</span><h2 class="chapter-title">قلوب صغيرة... ومفاجآت أكبر</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel">
-    <p class="panel-hint">ثلاثة قلوب... وكل قلب يخبّي شيئًا مختلفًا. اختاري واحدًا وابدئي.</p>
-    <div class="hearts-row">
-      <button class="heart-btn" data-heart="message" type="button" aria-label="قلب الرسالة"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 29S2 20.5 2 10.5C2 5.3 6 2 10.2 2c2.5 0 4.7 1.2 5.8 3 1.1-1.8 3.3-3 5.8-3C26 2 30 5.3 30 10.5 30 20.5 16 29 16 29z"/></svg></button>
-      <button class="heart-btn" data-heart="memory" type="button" aria-label="قلب الذكرى"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 29S2 20.5 2 10.5C2 5.3 6 2 10.2 2c2.5 0 4.7 1.2 5.8 3 1.1-1.8 3.3-3 5.8-3C26 2 30 5.3 30 10.5 30 20.5 16 29 16 29z"/></svg></button>
-      <button class="heart-btn" data-heart="promise" type="button" aria-label="قلب الوعد"><svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 29S2 20.5 2 10.5C2 5.3 6 2 10.2 2c2.5 0 4.7 1.2 5.8 3 1.1-1.8 3.3-3 5.8-3C26 2 30 5.3 30 10.5 30 20.5 16 29 16 29z"/></svg></button>
-    </div>
-    <div class="heart-reveal" id="heartReveal" aria-live="polite"><span class="heart-reveal-label" id="heartRevealLabel">قلب صغير</span><p class="heart-reveal-text" id="heartRevealText">اختاري قلبًا... ولا تخافي، كلها لكِ.</p></div>
-    <div class="mini-note" id="heartsComplete">وكل قلوبي لكِ ✦</div>
-  </div>
-  <div class="secret-panel nopress-panel">
-    <p class="panel-hint">فيه زر واحد بس... أنصحكِ ما تضغطينه 😂</p>
-    <button class="btn btn-outline nopress-btn" id="noPressBtn" type="button">لا تضغطي هنا 😂</button>
-    <div class="nopress-message" id="noPressMessage" aria-live="polite"></div>
-  </div>
-  <div class="secret-panel heartbeat-panel">
-    <p class="panel-hint">فيه صوت ما أقدر أرسله... لكن أقدر أوريكِ إياه.</p>
-    <button class="btn btn-primary" id="heartbeatBtn" type="button">اسمعي قلبي 💓</button>
-    <div class="heartbeat-stage" id="heartbeatStage" aria-live="polite">
-      <div class="heartbeat-visual" aria-hidden="true"><span class="pulse-ring"></span><span class="pulse-ring delay"></span><svg class="heartbeat-svg" viewBox="0 0 32 29"><path d="M16 29S2 20.5 2 10.5C2 5.3 6 2 10.2 2c2.5 0 4.7 1.2 5.8 3 1.1-1.8 3.3-3 5.8-3C26 2 30 5.3 30 10.5 30 20.5 16 29 16 29z"/></svg></div>
-      <p class="heartbeat-text">اسمعي... هذه ليست دقات قلب عادية، هذه كلها تقول اسمكِ بهدوء.</p>
-      <p class="heartbeat-sub">ولو سألتِني كم مرة؟ أقول: كل مرة أتذكر فيها أنكِ بخير.</p>
-    </div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 8 من 19</span><button class="next-btn" type="button" data-next="chapter9"><span>ننتقل للفصل التاسع</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 9 -->
-<section class="chapter" id="chapter9">
-  <div class="chapter-header"><span class="chapter-label">الفصل التاسع</span><h2 class="chapter-title">عداد اللحظات الجميلة</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel moments-panel">
-    <div class="moments-grid">
-      <div class="moment-item"><span class="moment-num" id="momentDays">0</span><span class="moment-label">يومًا من المعرفة</span></div>
-      <div class="moment-item"><span class="moment-num" id="momentWeeks">0</span><span class="moment-label">أسبوعًا تقريبًا</span></div>
-      <div class="moment-item"><span class="moment-num" id="momentHours">0</span><span class="moment-label">ساعة من التفاصيل</span></div>
-    </div>
-    <p class="moment-phrase" id="momentPhrase">كل يوم يمر يثبت أن 17 أغسطس كان بداية جميلة.</p>
-  </div>
-  <div class="secret-panel hold-panel" id="holdPanel">
-    <p class="panel-hint">مفاجأة صغيرة تحتاج شوية صبر... اضغطي واستمري.</p>
-    <div class="hold-wrap">
-      <div class="hold-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="hold-track" cx="50" cy="50" r="42"></circle><circle class="hold-progress" id="holdProgress" cx="50" cy="50" r="42"></circle></svg><span class="hold-percent" id="holdPercent">0%</span></div>
-      <button class="btn btn-outline hold-btn" id="holdBtn" type="button">اضغطي واستمري</button>
-    </div>
-    <div class="hold-message" id="holdMessage" aria-live="polite"><p>كل شيء جميل يحتاج وقتًا... وأنا مستعد أعطيكِ وقتي كله.</p></div>
-  </div>
-  <div class="secret-panel candle-panel" id="candlePanel">
-    <p class="panel-hint">فيه أمنية ما تنقال إلا مع ضوء خفيف... أشعلي الشمعة.</p>
-    <p class="candle-hint" id="candleHint">اضغطي على الشمعة</p>
-    <div class="candle-stage" id="candleStage">
-      <div class="candle-glow" aria-hidden="true"></div>
-      <button class="candle-body" id="candleBody" type="button" aria-label="أشعلي الشمعة"><span class="candle-flame" aria-hidden="true"></span><span class="candle-wick" aria-hidden="true"></span></button>
-    </div>
-    <div class="candle-message" id="candleMessage" aria-live="polite"><p>شمعة صغيرة... وأمنية كبيرة: أتمنى أن تكون أيامكِ القادمة أهدأ، وقلبكِ مطمئنًا، وأن يبقى لكِ في كل يوم سبب صغير للابتسام يا هجورتي.</p></div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 9 من 19</span><button class="next-btn" type="button" data-next="chapter10"><span>ننتقل للفصل العاشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 10: Mood -->
-<section class="chapter" id="chapter10">
-  <div class="chapter-header"><span class="chapter-label">الفصل العاشر</span><h2 class="chapter-title">كيف حالكِ اليوم؟</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel">
-    <p class="panel-hint">اختاري مزاجكِ... ولكل مزاج كلام يليق فيه.</p>
-    <div class="mood-grid" id="moodGrid">
-      <button class="mood-btn" data-mood="happy" type="button">😊 مبسوطة</button>
-      <button class="mood-btn" data-mood="tired" type="button">😴 تعبانة</button>
-      <button class="mood-btn" data-mood="sad" type="button">🥺 زعلانة</button>
-      <button class="mood-btn" data-mood="thinking" type="button">🤍 سرحانة</button>
-      <button class="mood-btn" data-mood="excited" type="button">✨ متحمسة</button>
-    </div>
-    <div class="mood-reveal" id="moodReveal" aria-live="polite">
-      <span class="mood-reveal-label" id="moodRevealLabel">مزاج اليوم</span>
-      <p class="mood-reveal-text" id="moodRevealText">اختاري مزاجًا... وأنا أقول لكِ شيء يليق فيه.</p>
-    </div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 10 من 19</span><button class="next-btn" type="button" data-next="chapter11"><span>ننتقل للفصل الحادي عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 11: Jar -->
-<section class="chapter" id="chapter11">
-  <div class="chapter-header"><span class="chapter-label">الفصل الحادي عشر</span><h2 class="chapter-title">صندوق الكلمات</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel jar-panel">
-    <p class="panel-hint">فيه كلمات كثيرة... اسحبي كلمة في كل مرة، ولا تملّين.</p>
-    <div class="jar-stage" id="jarStage" aria-hidden="true">
-      <div class="jar-body"><span class="jar-paper p1"></span><span class="jar-paper p2"></span><span class="jar-paper p3"></span><span class="jar-paper p4"></span></div>
-      <div class="jar-neck"></div>
-    </div>
-    <button class="btn btn-primary" id="jarBtn" type="button">اسحبي كلمة ✦</button>
-    <div class="jar-message" id="jarMessage" aria-live="polite"><p class="jar-message-text" id="jarMessageText">أول كلمة تنتظر... اضغطي الزر.</p></div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 11 من 19</span><button class="next-btn" type="button" data-next="chapter12"><span>ننتقل للفصل الثاني عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 12: Signature -->
-<section class="chapter" id="chapter12">
-  <div class="chapter-header"><span class="chapter-label">الفصل الثاني عشر</span><h2 class="chapter-title">رسالة بتوقيع</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel sign-panel">
-    <p class="panel-hint">بعض الكلام يحتاج توقيع... اضغطي لتوقّع الرسالة.</p>
-    <button class="btn btn-primary" id="signBtn" type="button">وقّعي رسالتكِ ✦</button>
-    <div class="sign-letter" id="signLetter" aria-live="polite">
-      <p class="sign-body">إلى هجورتي...<br>كل كلمة كتبتها لكِ هنا، كتبتها بقلب صادق. أتمنى أن تصل لكِ كما أحسستُ بها وقت كتابتها، وأن تكون بداية 2027 أجمل بداية حكاية لكِ.</p>
-      <div class="sign-area">
-        <span class="sign-label">بتوقيع</span>
-        <svg class="sign-svg" viewBox="0 0 160 70" aria-hidden="true"><path class="sign-path" d="M10 45 C 25 20, 40 55, 55 35 S 80 15, 95 40 C 105 55, 115 30, 130 38 C 138 42, 145 45, 155 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <span class="sign-name">يونس</span>
-      </div>
-    </div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 12 من 19</span><button class="next-btn" type="button" data-next="chapter13"><span>ننتقل للفصل الثالث عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 13: Clock -->
-<section class="chapter" id="chapter13">
-  <div class="chapter-header"><span class="chapter-label">الفصل الثالث عشر</span><h2 class="chapter-title">ساعة قلبكِ</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel clock-panel" id="clockPanel">
-    <p class="panel-hint">هذه الساعة الآن... اضغطي عليها وأقول لكِ شيئًا.</p>
-    <div class="clock-stage">
-      <div class="clock-face">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle class="clock-ring" cx="100" cy="100" r="92"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(0 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(30 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(60 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(90 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(120 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(150 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(180 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(210 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(240 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(270 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(300 100 100)"/>
-          <line class="clock-tick" x1="100" y1="20" x2="100" y2="30" transform="rotate(330 100 100)"/>
-          <line class="clock-hand hour" id="clockHour" x1="100" y1="100" x2="100" y2="55"/>
-          <line class="clock-hand min" id="clockMin" x1="100" y1="100" x2="100" y2="40"/>
-          <line class="clock-hand sec" id="clockSec" x1="100" y1="100" x2="100" y2="32"/>
-          <circle class="clock-center" cx="100" cy="100" r="4"/>
-        </svg>
-      </div>
-      <div class="clock-digital" id="clockDigital">--:--:--</div>
-      <div class="clock-message" id="clockMessage" aria-live="polite"><p>هذه الساعة الآن... وأنا أفكر فيكِ، مهما كان الوقت.</p></div>
-    </div>
-    <button class="btn btn-primary" id="clockBtn" type="button" style="margin-top:1.25rem">اضغطي هنا ✦</button>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 13 من 19</span><button class="next-btn" type="button" data-next="chapter14"><span>ننتقل للفصل الرابع عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 14: 12 Doors -->
-<section class="chapter" id="chapter14">
-  <div class="chapter-header"><span class="chapter-label">الفصل الرابع عشر</span><h2 class="chapter-title">12 بابًا للسنة</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel">
-    <p class="panel-hint">كل باب هو شهر من 2027... وكل باب يخبّي أمنية.</p>
-    <div class="doors-grid" id="doorsGrid"></div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 14 من 19</span><button class="next-btn" type="button" data-next="chapter15"><span>ننتقل للفصل الخامس عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 15: Unsent messages -->
-<section class="chapter" id="chapter15">
-  <div class="chapter-header"><span class="chapter-label">الفصل الخامس عشر</span><h2 class="chapter-title">رسائل لم تُرسل</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel">
-    <p class="panel-hint">فيه رسائل كتبتها وما أرسلتها... اضغطي على كل واحدة.</p>
-    <div class="unsent-grid" id="unsentGrid">
-      <div class="unsent-card" data-unsent="1"><div class="unsent-header"><span class="unsent-title">رسالة 1</span><span class="unsent-icon">▾</span></div><div class="unsent-body">أحيانًا أكتب لكِ في بالي كلامًا كثيرًا... ثم أنساه. لكن الشيء الذي لا أنساه أبدًا: أنكِ صرتِ جزءًا من يومي.</div></div>
-      <div class="unsent-card" data-unsent="2"><div class="unsent-header"><span class="unsent-title">رسالة 2</span><span class="unsent-icon">▾</span></div><div class="unsent-body">كل مرة أقول لنفسي "لازم أقولها لكِ"، ثم أستحي... واليوم قررت أكتبها بدل ما أقولها.</div></div>
-      <div class="unsent-card" data-unsent="3"><div class="unsent-header"><span class="unsent-title">رسالة 3</span><span class="unsent-icon">▾</span></div><div class="unsent-body">أحب أنكِ لا تحتاجين أن تكوني شيئًا غير نفسكِ... وهذا أندر شيء في الناس، وأجمل شيء فيكِ.</div></div>
-      <div class="unsent-card" data-unsent="4"><div class="unsent-header"><span class="unsent-title">رسالة 4</span><span class="unsent-icon">▾</span></div><div class="unsent-body">أتمنى لو تعرفين كم مرة تذكرتكِ في أشياء صغيرة... أغنية، طريق، أو حتى كلمة عابرة.</div></div>
-      <div class="unsent-card" data-unsent="5"><div class="unsent-header"><span class="unsent-title">رسالة 5</span><span class="unsent-icon">▾</span></div><div class="unsent-body">إذا وصلتِ إلى هنا، اعلمي أن هذه السنة كلها بدأت بكلمة... وهذه الكلمة أنتِ.</div></div>
-    </div>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 15 من 19</span><button class="next-btn" type="button" data-next="chapter16"><span>ننتقل للفصل السادس عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 16: Compass -->
-<section class="chapter" id="chapter16">
-  <div class="chapter-header"><span class="chapter-label">الفصل السادس عشر</span><h2 class="chapter-title">بوصلة القلب</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel compass-panel">
-    <p class="panel-hint">بوصلة تشير دائمًا لشيء واحد... اضغطي عليها.</p>
-    <div class="compass-stage">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <circle class="compass-ring" cx="100" cy="100" r="92"/>
-        <circle class="compass-inner-ring" cx="100" cy="100" r="70"/>
-        <line class="compass-tick" x1="100" y1="18" x2="100" y2="26"/>
-        <line class="compass-tick" x1="100" y1="174" x2="100" y2="182"/>
-        <line class="compass-tick" x1="18" y1="100" x2="26" y2="100"/>
-        <line class="compass-tick" x1="174" y1="100" x2="182" y2="100"/>
-        <text class="compass-label" x="100" y="40" text-anchor="middle">ش</text>
-        <text class="compass-label" x="100" y="172" text-anchor="middle">ج</text>
-        <text class="compass-label" x="34" y="105" text-anchor="middle">غ</text>
-        <text class="compass-label" x="166" y="105" text-anchor="middle">ق</text>
-        <g class="compass-needle" id="compassNeedle">
-          <polygon class="compass-needle-n" points="100,32 110,100 90,100"/>
-          <polygon class="compass-needle-s" points="100,168 110,100 90,100"/>
-        </g>
-        <circle class="compass-center" cx="100" cy="100" r="5"/>
-        <text class="compass-name" x="100" y="120" text-anchor="middle">هجورتي</text>
-      </svg>
-    </div>
-    <p class="compass-message" id="compassMessage">اضغطي... وشوفي وين تشير البوصلة.</p>
-    <button class="btn btn-primary" id="compassBtn" type="button" style="margin-top:.75rem">دوّري البوصلة ✦</button>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 16 من 19</span><button class="next-btn" type="button" data-next="chapter17"><span>ننتقل للفصل السابع عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 17: Wheel -->
-<section class="chapter" id="chapter17">
-  <div class="chapter-header"><span class="chapter-label">الفصل السابع عشر</span><h2 class="chapter-title">عجلة الحظ</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel wheel-panel">
-    <p class="panel-hint">دوّري العجلة... وكل مرة توقف على رسالة مختلفة.</p>
-    <div class="wheel-stage">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <g class="wheel-disc" id="wheelDisc">
-          <path class="wheel-sector c1" d="M100,100 L100,10 A90,90 0 0,1 163.6,36.4 Z"/>
-          <path class="wheel-sector c2" d="M100,100 L163.6,36.4 A90,90 0 0,1 190,100 Z"/>
-          <path class="wheel-sector c3" d="M100,100 L190,100 A90,90 0 0,1 163.6,163.6 Z"/>
-          <path class="wheel-sector c4" d="M100,100 L163.6,163.6 A90,90 0 0,1 100,190 Z"/>
-          <path class="wheel-sector c1" d="M100,100 L100,190 A90,90 0 0,1 36.4,163.6 Z"/>
-          <path class="wheel-sector c2" d="M100,100 L36.4,163.6 A90,90 0 0,1 10,100 Z"/>
-          <path class="wheel-sector c3" d="M100,100 L10,100 A90,90 0 0,1 36.4,36.4 Z"/>
-          <path class="wheel-sector c4" d="M100,100 L36.4,36.4 A90,90 0 0,1 100,10 Z"/>
-        </g>
-        <circle class="wheel-hub" cx="100" cy="100" r="10"/>
-        <polygon class="wheel-pointer" points="100,0 108,22 92,22"/>
-      </svg>
-    </div>
-    <p class="wheel-message" id="wheelMessage">دوّري العجلة... وشوفي وش تجيب لكِ.</p>
-    <button class="btn btn-primary" id="wheelBtn" type="button" style="margin-top:.75rem">دوّري العجلة ✦</button>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 17 من 19</span><button class="next-btn" type="button" data-next="chapter18"><span>ننتقل للفصل الثامن عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 18: Tree -->
-<section class="chapter" id="chapter18">
-  <div class="chapter-header"><span class="chapter-label">الفصل الثامن عشر</span><h2 class="chapter-title">شجرة الأمنيات</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel tree-panel">
-    <p class="panel-hint">كل ورقة على الشجرة فيها أمنية... اضغطي على ورقة.</p>
-    <div class="tree-stage">
-      <svg viewBox="0 0 300 300" aria-hidden="true">
-        <rect class="tree-trunk" x="135" y="180" width="30" height="110" rx="4"/>
-        <circle class="tree-leaf" data-leaf="1" cx="80" cy="90" r="28"/>
-        <circle class="tree-leaf" data-leaf="2" cx="150" cy="60" r="30"/>
-        <circle class="tree-leaf" data-leaf="3" cx="220" cy="90" r="28"/>
-        <circle class="tree-leaf" data-leaf="4" cx="100" cy="150" r="26"/>
-        <circle class="tree-leaf" data-leaf="5" cx="200" cy="150" r="26"/>
-        <circle class="tree-leaf" data-leaf="6" cx="150" cy="120" r="32"/>
-      </svg>
-    </div>
-    <p class="tree-message" id="treeMessage">اضغطي على أي ورقة... تشوفي وش تقول.</p>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 18 من 19</span><button class="next-btn" type="button" data-next="chapter19"><span>ننتقل للفصل التاسع عشر</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- CHAPTER 19: Name letters -->
-<section class="chapter" id="chapter19">
-  <div class="chapter-header"><span class="chapter-label">الفصل التاسع عشر</span><h2 class="chapter-title">حروف اسمها</h2><div class="chapter-divider"></div></div>
-  <div class="secret-panel" style="text-align:center">
-    <p class="panel-hint">اضغطي على كل حرف... تشوفي وش يقول.</p>
-    <div class="name-letters" id="nameLetters">
-      <button class="name-letter" data-letter="1" type="button">هـ</button>
-      <button class="name-letter" data-letter="2" type="button">ج</button>
-      <button class="name-letter" data-letter="3" type="button">و</button>
-      <button class="name-letter" data-letter="4" type="button">ر</button>
-      <button class="name-letter" data-letter="5" type="button">ت</button>
-      <button class="name-letter" data-letter="6" type="button">ي</button>
-    </div>
-    <p class="name-message" id="nameMessage">اضغطي على أي حرف... وشوفي وش يقول.</p>
-  </div>
-  <div class="chapter-nav"><span class="chapter-progress">الفصل 19 من 19</span><button class="next-btn" type="button" data-next="final"><span>ننتقل للمشهد الأخير</span><span class="next-arrow">←</span></button></div>
-</section>
-
-<!-- FINAL -->
-<section class="final" id="final">
-  <canvas id="fireworksCanvas"></canvas>
-  <div class="final-content">
-    <div class="final-year" id="finalYear">2027</div>
-    <div class="final-text" id="finalText"></div>
-    <div class="final-big">2027... لنكتب فيها حكاية أجمل</div>
-    <div class="final-joke">وبالمناسبة... هذه السنة أيضًا ممنوع تختفي ابتسامتكِ، لأنها من الأشياء التي أحب رؤيتها كثيرًا 😂</div>
-    <div class="final-lock" id="finalLock">
-      <p>المفاجأة الأخيرة تنتظر اكتمال التفاصيل الصغيرة...</p>
-      <p class="final-lock-count">باقي <span id="finalLockCount">58</span> مفاجأة صغيرة ✦</p>
-      <div class="lock-actions">
-        <button class="lock-btn lock-btn-outline" id="openGuideBtn" type="button">أين المفاجآت المتبقية؟</button>
-        <button class="lock-btn lock-btn-fill" id="unlockFinalBtn" type="button">فتح المفاجأة الأخيرة الآن ✦</button>
-      </div>
-    </div>
-    <div class="grand-finale" id="grandFinale" aria-live="polite">
-      <div class="grand-divider"></div>
-      <p class="grand-phrase">كل سنة وأنتِ أجمل حكاية بدأت، وأجمل حكاية أتمنى ما تنتهي ❤️</p>
-      <p class="grand-sub">هذه ليست نهاية الصفحة... هذه بداية سنة كاملة أتمنى أن تكوني فيها بخير.</p>
-    </div>
-    <button class="copy-btn" id="copyBtn">📋 نسخ العبارة</button>
-  </div>
-</section>
-
-<div class="secret-note" id="secretNote">وإذا وصلتِ إلى هنا... فاعلمي أنني كتبت هذا كله وأنا أبتسم، لأنكِ تستحقين كل هذا وأكثر ✦</div>
-
-<button class="reset-btn" id="resetBtn" title="إعادة التجربة" aria-label="إعادة التجربة">↺</button>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<div class="drawer-overlay" id="drawerOverlay"></div>
-<aside class="surprises-drawer" id="surprisesDrawer" aria-label="دليل المفاجآت" aria-hidden="true">
-  <div class="drawer-header">
-    <div>
-      <div class="drawer-title">صندوق أسرار هجورتي ✦</div>
-      <div class="drawer-sub" id="drawerSub">اكتشفتِ 0 من 58 مفاجأة</div>
-    </div>
-    <button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق">✕</button>
-  </div>
-  <div class="drawer-body" id="drawerBody"></div>
-</aside>
-
 <script>
 (function(){
 'use strict';
 const $ = id => document.getElementById(id);
+const qs = (s, r=document) => r.querySelector(s);
+const qsa = (s, r=document) => Array.from(r.querySelectorAll(s));
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ===== Surprises Master List ===== */
@@ -1024,7 +30,7 @@ const SURPRISES = [
   { id:'star5', name:'نجمة السماء 5', hint:'الفصل السابع', target:'#chapter7 [data-star="5"]' },
   { id:'star6', name:'نجمة السماء 6', hint:'الفصل السابع', target:'#chapter7 [data-star="6"]' },
   { id:'heart_message', name:'القلب العنابي (رسالة)', hint:'الفصل الثامن — أول قلب', target:'[data-heart="message"]' },
-  { id:'heart_memory', name:'القلب السماوي (ذكرى)', hint:'الفصل الثامن — القلب الأوسط', target:'[data-heart="memory"]' },
+  { id:'heart_memory', name:'القلب الوردي (ذكرى)', hint:'الفصل الثامن — القلب الأوسط', target:'[data-heart="memory"]' },
   { id:'heart_promise', name:'القلب الذهبي (وعد)', hint:'الفصل الثامن — آخر قلب', target:'[data-heart="promise"]' },
   { id:'nopress', name:'زر «لا تضغطي هنا»', hint:'الفصل الثامن', target:'#noPressBtn' },
   { id:'heartbeat', name:'زر «اسمعي قلبي»', hint:'الفصل الثامن', target:'#heartbeatBtn' },
@@ -1046,1130 +52,817 @@ const SURPRISES = [
   { id:'door10', name:'باب أكتوبر', hint:'الفصل الرابع عشر', target:'#doorsGrid .door:nth-child(10)' },
   { id:'door11', name:'باب نوفمبر', hint:'الفصل الرابع عشر', target:'#doorsGrid .door:nth-child(11)' },
   { id:'door12', name:'باب ديسمبر', hint:'الفصل الرابع عشر', target:'#doorsGrid .door:nth-child(12)' },
-  { id:'unsent1', name:'رسالة لم تُرسل 1', hint:'الفصل الخامس عشر', target:'.unsent-card[data-unsent="1"]' },
-  { id:'unsent2', name:'رسالة لم تُرسل 2', hint:'الفصل الخامس عشر', target:'.unsent-card[data-unsent="2"]' },
-  { id:'unsent3', name:'رسالة لم تُرسل 3', hint:'الفصل الخامس عشر', target:'.unsent-card[data-unsent="3"]' },
-  { id:'unsent4', name:'رسالة لم تُرسل 4', hint:'الفصل الخامس عشر', target:'.unsent-card[data-unsent="4"]' },
-  { id:'unsent5', name:'رسالة لم تُرسل 5', hint:'الفصل الخامس عشر', target:'.unsent-card[data-unsent="5"]' },
+  { id:'unsent1', name:'رسالة لم تُرسل 1', hint:'الفصل الخامس عشر', target:'#chapter15 [data-unsent="1"]' },
+  { id:'unsent2', name:'رسالة لم تُرسل 2', hint:'الفصل الخامس عشر', target:'#chapter15 [data-unsent="2"]' },
+  { id:'unsent3', name:'رسالة لم تُرسل 3', hint:'الفصل الخامس عشر', target:'#chapter15 [data-unsent="3"]' },
+  { id:'unsent4', name:'رسالة لم تُرسل 4', hint:'الفصل الخامس عشر', target:'#chapter15 [data-unsent="4"]' },
+  { id:'unsent5', name:'رسالة لم تُرسل 5', hint:'الفصل الخامس عشر', target:'#chapter15 [data-unsent="5"]' },
   { id:'compass', name:'بوصلة القلب', hint:'الفصل السادس عشر', target:'#compassBtn' },
   { id:'wheel', name:'عجلة الحظ', hint:'الفصل السابع عشر', target:'#wheelBtn' },
-  { id:'tree', name:'شجرة الأمنيات', hint:'الفصل الثامن عشر', target:'#treeMessage' },
-  { id:'letter1', name:'حرف الهاء', hint:'الفصل التاسع عشر', target:'.name-letter[data-letter="1"]' },
-  { id:'letter2', name:'حرف الجيم', hint:'الفصل التاسع عشر', target:'.name-letter[data-letter="2"]' },
-  { id:'letter3', name:'حرف الواو', hint:'الفصل التاسع عشر', target:'.name-letter[data-letter="3"]' },
-  { id:'letter4', name:'حرف الراء', hint:'الفصل التاسع عشر', target:'.name-letter[data-letter="4"]' },
-  { id:'letter5', name:'حرف التاء', hint:'الفصل التاسع عشر', target:'.name-letter[data-letter="5"]' },
-  { id:'letter6', name:'حرف الياء', hint:'الفصل التاسع عشر', target:'.name-letter[data-letter="6"]' }
+  { id:'leaf1', name:'ورقة أمنية 1', hint:'الفصل الثامن عشر — شجرة الأمنيات', target:'#chapter18 [data-leaf="1"]' },
+  { id:'leaf2', name:'ورقة أمنية 2', hint:'الفصل الثامن عشر — شجرة الأمنيات', target:'#chapter18 [data-leaf="2"]' },
+  { id:'leaf3', name:'ورقة أمنية 3', hint:'الفصل الثامن عشر — شجرة الأمنيات', target:'#chapter18 [data-leaf="3"]' },
+  { id:'leaf4', name:'ورقة أمنية 4', hint:'الفصل الثامن عشر — شجرة الأمنيات', target:'#chapter18 [data-leaf="4"]' },
+  { id:'leaf5', name:'ورقة أمنية 5', hint:'الفصل الثامن عشر — شجرة الأمنيات', target:'#chapter18 [data-leaf="5"]' },
+  { id:'leaf6', name:'ورقة أمنية 6', hint:'الفصل الثامن عشر — شجرة الأمنيات', target:'#chapter18 [data-leaf="6"]' },
+  { id:'letter1', name:'حرف الهاء', hint:'الفصل التاسع عشر', target:'#nameLetters [data-letter="1"]' },
+  { id:'letter2', name:'حرف الجيم', hint:'الفصل التاسع عشر', target:'#nameLetters [data-letter="2"]' },
+  { id:'letter3', name:'حرف الواو', hint:'الفصل التاسع عشر', target:'#nameLetters [data-letter="3"]' },
+  { id:'letter4', name:'حرف الراء', hint:'الفصل التاسع عشر', target:'#nameLetters [data-letter="4"]' },
+  { id:'letter5', name:'حرف التاء', hint:'الفصل التاسع عشر', target:'#nameLetters [data-letter="5"]' },
+  { id:'letter6', name:'حرف الياء', hint:'الفصل التاسع عشر', target:'#nameLetters [data-letter="6"]' }
 ];
-const TOTAL = SURPRISES.length;
+
+/* ===== Discovery System ===== */
 const discovered = new Set();
-let grandUnlocked = false, heartMode = false;
+try {
+  const saved = JSON.parse(localStorage.getItem('discovered_surprises') || '[]');
+  saved.forEach(id => discovered.add(id));
+} catch(e){}
 
-const discoveryChip = $('discoveryChip');
-const discoveryCount = $('discoveryCount');
-const finalLock = $('finalLock');
-const finalLockCount = $('finalLockCount');
-const grandFinale = $('grandFinale');
-const toastEl = $('toast');
-let toastTimer = null;
-
-if ($('chipTotal')) $('chipTotal').textContent = '/ ' + TOTAL;
-if (finalLockCount) finalLockCount.textContent = TOTAL;
-if ($('drawerSub')) $('drawerSub').textContent = 'اكتشفتِ 0 من ' + TOTAL + ' مفاجأة';
-
-function showToast(text){
-  if (!toastEl) return;
-  toastEl.textContent = text;
-  toastEl.classList.add('visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>toastEl.classList.remove('visible'), 3200);
+function discover(id){
+  if (!id || discovered.has(id)) return;
+  discovered.add(id);
+  try { localStorage.setItem('discovered_surprises', JSON.stringify([...discovered])); } catch(e){}
+  updateDiscoveryUI();
+  if (discovered.size === SURPRISES.length){
+    showToast('اكتشفتِ كل المفاجآت ✦');
+    $('discoveryChip').classList.add('complete');
+  }
 }
-function unlockGrandFinale(manual){
-  if (grandUnlocked) return;
-  grandUnlocked = true;
-  heartMode = true;
-  if (grandFinale) grandFinale.classList.add('visible');
-  if (finalLock) finalLock.classList.add('hidden');
-  showToast(manual ? 'فتحنا لكِ المفاجأة الأخيرة ✦' : 'اكتملت كل المفاجآت... انزلي إلى المشهد الأخير ✦');
-}
-function updateDiscovery(){
-  if (discoveryCount) discoveryCount.textContent = discovered.size;
-  if (finalLockCount) finalLockCount.textContent = Math.max(0, TOTAL - discovered.size);
-  if (discoveryChip && discovered.size >= TOTAL) discoveryChip.classList.add('complete');
-  if (discovered.size >= TOTAL) unlockGrandFinale(false);
+
+function updateDiscoveryUI(){
+  if (!$('discoveryCount')) return;
+  $('discoveryCount').textContent = discovered.size;
+  $('chipTotal').textContent = '/ ' + SURPRISES.length;
+  $('drawerSub').textContent = `اكتشفتِ ${discovered.size} من ${SURPRISES.length} مفاجأة`;
+  if (discovered.size === SURPRISES.length) $('discoveryChip').classList.add('complete');
   renderDrawer();
-}
-function discover(key){
-  if (discovered.has(key)) return false;
-  discovered.add(key);
-  updateDiscovery();
-  return true;
+  updateFinalLock();
 }
 
-/* Drawer */
-const drawer = $('surprisesDrawer'), drawerOverlay = $('drawerOverlay'),
-      drawerBody = $('drawerBody'), drawerSub = $('drawerSub'),
-      drawerClose = $('drawerClose'), openGuideBtn = $('openGuideBtn');
+/* ===== Toast ===== */
+let toastTimeout;
+function showToast(msg){
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('visible');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('visible'), 3000);
+}
 
+/* ===== Drawer ===== */
 function renderDrawer(){
-  if (!drawerBody) return;
-  if (drawerSub) drawerSub.textContent = 'اكتشفتِ ' + discovered.size + ' من ' + TOTAL + ' مفاجأة';
-  let html = '';
-  SURPRISES.forEach((item, index)=>{
+  const body = $('drawerBody');
+  if (!body) return;
+  body.innerHTML = '';
+  SURPRISES.forEach(item => {
     const done = discovered.has(item.id);
-    html += `<div class="surprise-item ${done?'done':''}">
+    const div = document.createElement('div');
+    div.className = 'surprise-item' + (done ? ' done' : '');
+    div.innerHTML = `
       <div class="surprise-info">
-        <span class="surprise-status">${done?'✓':(index+1)}</span>
+        <div class="surprise-status">${done ? '✓' : ''}</div>
         <div class="surprise-text">
           <div class="surprise-name">${item.name}</div>
-          <div class="surprise-hint">${done?'تم اكتشافها ✦':item.hint}</div>
+          <div class="surprise-hint">${item.hint}</div>
         </div>
       </div>
-      ${done?'':`<button class="go-btn" type="button" data-go="${item.id}">خذيني لهناك ✦</button>`}
-    </div>`;
-  });
-  drawerBody.innerHTML = html;
-  drawerBody.querySelectorAll('.go-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      closeDrawer();
-      setTimeout(()=>goToSurprise(btn.dataset.go), 320);
-    });
+      ${done ? '' : '<button class="go-btn" type="button">اذهبي</button>'}
+    `;
+    if (!done){
+      div.querySelector('.go-btn').addEventListener('click', () => {
+        const target = document.querySelector(item.target);
+        if (target){
+          target.scrollIntoView({behavior:'smooth', block:'center'});
+          target.classList.add('guide-pulse');
+          setTimeout(() => target.classList.remove('guide-pulse'), 3500);
+          closeDrawer();
+        }
+      });
+    }
+    body.appendChild(div);
   });
 }
 function openDrawer(){
-  if (!drawer || !drawerOverlay) return;
-  renderDrawer();
-  drawer.classList.add('open');
-  drawerOverlay.classList.add('visible');
-  drawer.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  $('surprisesDrawer').classList.add('open');
+  $('drawerOverlay').classList.add('visible');
+  $('surprisesDrawer').setAttribute('aria-hidden', 'false');
 }
 function closeDrawer(){
-  if (!drawer || !drawerOverlay) return;
-  drawer.classList.remove('open');
-  drawerOverlay.classList.remove('visible');
-  drawer.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  $('surprisesDrawer').classList.remove('open');
+  $('drawerOverlay').classList.remove('visible');
+  $('surprisesDrawer').setAttribute('aria-hidden', 'true');
 }
-if (discoveryChip) discoveryChip.addEventListener('click', openDrawer);
-if (openGuideBtn) openGuideBtn.addEventListener('click', openDrawer);
-if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
-document.addEventListener('keydown', e=>{
-  if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) closeDrawer();
-});
-if ($('unlockFinalBtn')){
-  $('unlockFinalBtn').addEventListener('click', ()=>{
-    unlockGrandFinale(true);
-    $('final').scrollIntoView({behavior: reduced?'auto':'smooth', block:'center'});
+if ($('discoveryChip')) $('discoveryChip').addEventListener('click', openDrawer);
+if ($('drawerClose')) $('drawerClose').addEventListener('click', closeDrawer);
+if ($('drawerOverlay')) $('drawerOverlay').addEventListener('click', closeDrawer);
+
+/* ===== Opening ===== */
+if ($('openBtn')){
+  $('openBtn').addEventListener('click', () => {
+    $('calCard').classList.add('flipped');
+    setTimeout(() => {
+      $('openingActions').classList.add('hidden');
+      $('openingMessage').classList.add('visible');
+    }, 900);
   });
 }
-function goToSurprise(id){
-  const item = SURPRISES.find(s => s.id === id);
-  if (!item) return;
-  const el = document.querySelector(item.target);
-  if (!el) return;
-  const section = el.closest('.chapter, .final, .opening');
-  if (section){ section.classList.add('visible'); if (section._io) section._io.unobserve(section); }
-  el.scrollIntoView({behavior: reduced?'auto':'smooth', block:'center'});
-  setTimeout(()=>{
-    el.classList.add('guide-pulse');
-    setTimeout(()=>el.classList.remove('guide-pulse'), 3600);
-  }, reduced?50:550);
+if ($('startBtn')){
+  $('startBtn').addEventListener('click', () => {
+    $('chapter1').scrollIntoView({behavior:'smooth'});
+  });
 }
-updateDiscovery();
 
-/* Progress */
-const progressFill = $('progressFill');
+/* ===== Chapter Visibility ===== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, {threshold: 0.12});
+qsa('.chapter, .final').forEach(el => observer.observe(el));
+
+/* ===== Navigation ===== */
+qsa('.next-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.next;
+    if (target === 'final'){
+      $('final').scrollIntoView({behavior:'smooth'});
+    } else {
+      const el = $(target);
+      if (el) el.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+
+/* ===== Progress Bar ===== */
 function updateProgress(){
   const h = document.documentElement.scrollHeight - window.innerHeight;
-  progressFill.style.width = Math.min(100, (h>0?(window.scrollY/h)*100:0)) + '%';
+  const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  if ($('progressFill')) $('progressFill').style.width = p + '%';
 }
 window.addEventListener('scroll', updateProgress, {passive:true});
-window.addEventListener('resize', updateProgress);
+updateProgress();
 
-/* Reveal */
-const revealEls = document.querySelectorAll('.chapter, .final');
-if ('IntersectionObserver' in window){
-  const io = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, {threshold:0.12});
-  revealEls.forEach(el=>{ el._io = io; io.observe(el); });
-} else {
-  revealEls.forEach(el=>el.classList.add('visible'));
-}
-
-/* Next navigation */
-document.querySelectorAll('[data-next]').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const targetId = btn.dataset.next;
-    const target = $(targetId);
-    if (!target) return;
-    target.classList.add('visible');
-    if (target._io) target._io.unobserve(target);
-    target.scrollIntoView({behavior: reduced?'auto':'smooth', block:'start'});
-    if (targetId === 'final') typeFinal();
-  });
-});
-
-/* Secret sparkles */
-const SECRET_MESSAGES = {
-  '1':'حتى قبل أن تبدأ السنة، كان قلبي يعرف أنكِ أجمل ما فيها.',
-  '2':'كل يوم يمر... وأنا ممتن لأنكِ جزء منه.',
-  '3':'بعض الأشخاص يدخلون حياتنا بهدوء، ثم يصبحون أجمل تفاصيلها.',
-  '4':'أمنياتي كلها تشبه شيئًا واحدًا: أن تكوني بخير.',
-  '5':'المستقبل لا يخيفني إذا كان فيه اسمكِ.'
-};
-document.querySelectorAll('.secret-spark').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const n = btn.dataset.secret;
-    btn.classList.add('found');
-    discover('spark' + n);
-    showToast(SECRET_MESSAGES[n] || 'مفاجأة صغيرة ✦');
-  });
-});
-
-/* Opening */
-const calCard = $('calCard'), openBtn = $('openBtn'),
-      openingActions = $('openingActions'), openingMessage = $('openingMessage'),
-      startBtn = $('startBtn');
-let opened = false;
-openBtn.addEventListener('click', ()=>{
-  if (opened) return;
-  opened = true;
-  openingActions.classList.add('hidden');
-  calCard.classList.add('flipped');
-  setTimeout(()=>openingMessage.classList.add('visible'), reduced?100:950);
-});
-startBtn.addEventListener('click', ()=>{
-  $('chapter1').scrollIntoView({behavior: reduced?'auto':'smooth', block:'start'});
-});
-
-/* Main counter */
-const START = new Date('2026-08-17T00:00:00');
-const cDays = $('counterDays'), cHours = $('counterHours'),
-      cMinutes = $('counterMinutes'), cSeconds = $('counterSeconds');
-const pad = (n,l) => String(n).padStart(l,'0');
-function updateCounter(){
+/* ===== Counters ===== */
+const startDate = new Date('2026-08-17T00:00:00');
+const annivDate = new Date('2027-08-17T00:00:00');
+function updateCounters(){
   const now = new Date();
-  let diff = now - START;
-  if (diff < 0) diff = 0;
-  cDays.textContent = Math.floor(diff / 86400000);
-  cHours.textContent = pad(Math.floor((diff % 86400000) / 3600000), 2);
-  cMinutes.textContent = pad(Math.floor((diff % 3600000) / 60000), 2);
-  cSeconds.textContent = pad(Math.floor((diff % 60000) / 1000), 2);
+  const diff = now - startDate;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  if ($('counterDays')) $('counterDays').textContent = d;
+  if ($('counterHours')) $('counterHours').textContent = h;
+  if ($('counterMinutes')) $('counterMinutes').textContent = m;
+  if ($('counterSeconds')) $('counterSeconds').textContent = s;
+  const diff2 = annivDate - now;
+  if (diff2 > 0){
+    const ad = Math.floor(diff2 / 86400000);
+    const ah = Math.floor((diff2 % 86400000) / 3600000);
+    const am = Math.floor((diff2 % 3600000) / 60000);
+    const as = Math.floor((diff2 % 60000) / 1000);
+    if ($('annivDays')) $('annivDays').textContent = ad;
+    if ($('annivHours')) $('annivHours').textContent = ah;
+    if ($('annivMinutes')) $('annivMinutes').textContent = am;
+    if ($('annivSeconds')) $('annivSeconds').textContent = as;
+  } else {
+    ['annivDays','annivHours','annivMinutes','annivSeconds'].forEach(id => { if ($(id)) $(id).textContent = '0'; });
+  }
+  const days = Math.floor(diff / 86400000);
+  if ($('momentDays')) $('momentDays').textContent = days;
+  if ($('momentWeeks')) $('momentWeeks').textContent = Math.floor(days / 7);
+  if ($('momentHours')) $('momentHours').textContent = days * 24;
 }
-updateCounter();
-setInterval(updateCounter, 1000);
+updateCounters();
+setInterval(updateCounters, 1000);
 
-/* Next anniversary */
-(function initAnniv(){
-  const dEl = $('annivDays'), hEl = $('annivHours'),
-        mEl = $('annivMinutes'), sEl = $('annivSeconds');
-  if (!dEl) return;
-  function nextAnniv(){
-    const now = new Date();
-    let t = new Date(now.getFullYear(), 7, 17, 0, 0, 0);
-    if (t <= now) t = new Date(now.getFullYear()+1, 7, 17, 0, 0, 0);
-    return t;
-  }
-  function tick(){
-    const now = new Date();
-    let diff = nextAnniv() - now;
-    if (diff < 0) diff = 0;
-    dEl.textContent = Math.floor(diff / 86400000);
-    hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000), 2);
-    mEl.textContent = pad(Math.floor((diff % 3600000) / 60000), 2);
-    sEl.textContent = pad(Math.floor((diff % 60000) / 1000), 2);
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
-
-/* Flip cards */
-document.querySelectorAll('[data-flip]').forEach(card=>{
-  card.addEventListener('click', ()=>{
+/* ===== Flip Cards ===== */
+qsa('.flip-card').forEach(card => {
+  card.addEventListener('click', () => {
     card.classList.toggle('flipped');
-    if (card.classList.contains('flipped')) discover('flip' + card.dataset.flip);
+    discover('flip' + card.dataset.flip);
   });
 });
 
-/* Wish cards */
-const seenWishes = new Set();
-const wishHidden = $('wishHidden');
-document.querySelectorAll('[data-wish]').forEach(card=>{
-  card.addEventListener('click', ()=>{
+/* ===== Wish Cards ===== */
+let wishOpened = 0;
+const wishOpenedSet = new Set();
+qsa('.wish-card').forEach(card => {
+  card.addEventListener('click', () => {
     card.classList.toggle('flipped');
+    discover('wish' + card.dataset.wish);
     if (card.classList.contains('flipped')){
-      seenWishes.add(card.dataset.wish);
-      discover('wish' + card.dataset.wish);
-      if (seenWishes.size === 3) setTimeout(()=>wishHidden.classList.add('visible'), 800);
+      wishOpenedSet.add(card.dataset.wish);
+      if (wishOpenedSet.size >= 3) $('wishHidden').classList.add('visible');
     }
   });
 });
 
-/* Scratch */
+/* ===== Scratch Canvas ===== */
 (function initScratch(){
-  const canvas = $('scratchCanvas'), wrap = $('scratchWrap'), extra = $('scratchExtra');
+  const canvas = $('scratchCanvas');
+  const wrap = $('scratchWrap');
   if (!canvas || !wrap) return;
   const ctx = canvas.getContext('2d');
-  let isDrawing = false, lastX = 0, lastY = 0, checkCounter = 0, revealed = false;
-
-  function sizeCanvas(){
-    const rect = wrap.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawCover(rect.width, rect.height);
+  function resize(){
+    const r = wrap.getBoundingClientRect();
+    canvas.width = r.width;
+    canvas.height = r.height;
+    paint();
   }
-  function drawCover(w, h){
+  function paint(){
     ctx.globalCompositeOperation = 'source-over';
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#1E2A44'); grad.addColorStop(1, '#141C30');
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(201,160,130,.25)'; ctx.lineWidth = 1.5;
-    for (let i = -h; i < w + h; i += 22){
-      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke();
+    const g = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    g.addColorStop(0, '#8E1838');
+    g.addColorStop(1, '#6E1029');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(212,175,117,.28)';
+    for (let i = 0; i < 40; i++){
+      ctx.beginPath();
+      ctx.arc(Math.random()*canvas.width, Math.random()*canvas.height, 1+Math.random()*1.5, 0, Math.PI*2);
+      ctx.fill();
     }
-    ctx.fillStyle = 'rgba(168,184,216,.95)';
-    ctx.font = '600 18px Tajawal, sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('اخدشي للكشف ✦', w/2, h/2 - 10);
-    ctx.font = '400 13px Tajawal, sans-serif';
-    ctx.fillStyle = 'rgba(168,184,216,.65)';
-    ctx.fillText('SCRATCH TO REVEAL', w/2, h/2 + 20);
+    ctx.fillStyle = 'rgba(244,182,194,.85)';
+    ctx.font = 'bold 18px Tajawal, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('اخدشي هنا ✦', canvas.width/2, canvas.height/2);
   }
-  function eraseLine(x1,y1,x2,y2){
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.lineWidth = 56; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-  }
+  resize();
+  window.addEventListener('resize', resize);
+  let drawing = false, count = 0;
   function getPos(e){
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    const r = canvas.getBoundingClientRect();
+    const p = e.touches ? e.touches[0] : e;
+    return { x: p.clientX - r.left, y: p.clientY - r.top };
   }
-  function checkReveal(){
-    if (revealed) return;
-    const w = canvas.width, h = canvas.height;
-    if (!w || !h) return;
-    let t = 0, tot = 0;
-    try {
-      const data = ctx.getImageData(0,0,w,h).data;
-      const step = 4*32;
-      for (let i = 3; i < data.length; i += step){ tot++; if (data[i] < 128) t++; }
-    } catch(err){ return; }
-    if (tot > 0 && t / tot > 0.55){
-      revealed = true;
+  function scratch(e){
+    if (!drawing) return;
+    const {x, y} = getPos(e);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 26, 0, Math.PI*2);
+    ctx.fill();
+    count++;
+    if (count > 50){
+      $('scratchExtra').classList.add('visible');
       discover('scratch');
-      canvas.style.transition = 'opacity .6s ease';
-      canvas.style.opacity = '0';
-      setTimeout(()=>{ canvas.style.display = 'none'; if (extra) extra.classList.add('visible'); }, 650);
     }
   }
-  canvas.addEventListener('pointerdown', e=>{
-    if (revealed) return;
-    isDrawing = true;
-    try { canvas.setPointerCapture(e.pointerId); } catch(err){}
-    const p = getPos(e); lastX = p.x; lastY = p.y;
-    eraseLine(p.x, p.y, p.x, p.y);
-  });
-  canvas.addEventListener('pointermove', e=>{
-    if (!isDrawing || revealed) return;
-    const p = getPos(e);
-    eraseLine(lastX, lastY, p.x, p.y);
-    lastX = p.x; lastY = p.y;
-    if (++checkCounter % 10 === 0) checkReveal();
-  });
-  function endDraw(){ if (!isDrawing) return; isDrawing = false; checkReveal(); }
-  canvas.addEventListener('pointerup', endDraw);
-  canvas.addEventListener('pointercancel', endDraw);
-  canvas.addEventListener('pointerleave', endDraw);
-  window.addEventListener('resize', ()=>{ if (!revealed) sizeCanvas(); });
-  requestAnimationFrame(()=>{
-    sizeCanvas();
-    if (reduced){ canvas.style.display = 'none'; if (extra) extra.classList.add('visible'); discover('scratch'); }
-  });
+  canvas.addEventListener('mousedown', e => { drawing = true; scratch(e); });
+  canvas.addEventListener('mousemove', scratch);
+  canvas.addEventListener('mouseup', () => { drawing = false; });
+  canvas.addEventListener('mouseleave', () => { drawing = false; });
+  canvas.addEventListener('touchstart', e => { drawing = true; scratch(e); e.preventDefault(); }, {passive:false});
+  canvas.addEventListener('touchmove', e => { scratch(e); e.preventDefault(); }, {passive:false});
+  canvas.addEventListener('touchend', () => { drawing = false; });
 })();
 
-/* Future letter */
-const futureBtn = $('futureBtn'), futureLetter = $('futureLetter');
-const FUTURE_TEXT = `إلى هجورتي...
-
-لا أعرف كيف ستكون تفاصيل هذه السنة، ولا كم ضحكة سنضحكها، ولا كم حكاية جديدة ستخبئها الأيام لنا...
-
-لكنني أعرف شيئًا واحدًا:
-
-أنني أتمنى أن تكون أيامكِ كلها بخير، وأن لا تنطفئ ابتسامتكِ، وأن تجدي في كل صباح سببًا جديدًا للسعادة.
-
-وإن عدتِ يومًا إلى هذه الرسالة، فتذكري أن هناك شخصًا بدأ تعارفه معكِ في أغسطس 2026، وكان يتمنى أن يرى عامًا جديدًا يبدأ وأنتِ جزء من حكايته.
-
-كل عام وأنتِ بخير يا هجورتي.`;
-let futureStarted = false;
-function startTypewriter(){
-  if (futureStarted) return;
-  futureStarted = true;
-  futureLetter.textContent = '';
-  futureLetter.classList.add('active');
-  let i = 0;
-  function tick(){
-    if (i < FUTURE_TEXT.length){
-      futureLetter.textContent += FUTURE_TEXT[i];
-      i++;
-      if (!reduced) setTimeout(tick, 18);
-      else tick();
-    }
-  }
-  tick();
+/* ===== Future Letter ===== */
+if ($('futureBtn')){
+  $('futureBtn').addEventListener('click', () => {
+    const l = $('futureLetter');
+    if (l.classList.contains('active')) return;
+    l.textContent = 'إلى هجورتي...\n\nفي آخر يوم من 2027، أتمنى أن تكوني قرأتِ هذا الكلام وأنتِ أفضل حالًا مما كنتِ في بدايته.\n\nأتمنى أن تكون السنة قد حملت لكِ فرحًا لم تتوقعيه، وراحة لم تكوني تعرفين أنكِ تحتاجينها.\n\nوإذا كانت قد حملت شيئًا صعبًا، فأتمنى أنكِ تجاوزتِه، وأنكِ تعرفين أن هناك من كان يتمنى لكِ الخير في كل يوم.\n\nكل عام وأنتِ الأجمل في حكايتي.';
+    l.classList.add('active');
+    discover('future');
+  });
 }
-futureBtn.addEventListener('click', ()=>{
-  futureBtn.style.display = 'none';
-  startTypewriter();
-  discover('future');
+
+/* ===== Envelope ===== */
+if ($('envelopeStage')){
+  $('envelopeStage').addEventListener('click', () => {
+    $('envelope').classList.toggle('open');
+    $('envelopeLetter').classList.toggle('visible');
+    $('envelopeTap').style.opacity = '0';
+    discover('envelope');
+  });
+  $('envelopeStage').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      $('envelopeStage').click();
+    }
+  });
+}
+
+/* ===== Sky Stars ===== */
+const skyMessages = {
+  '1':'أتمنى أن يكون قلبكِ دائمًا في أمان.',
+  '2':'أتمنى أن تتحقق كل أمنية جميلة في بالكِ.',
+  '3':'أتمنى أن تكوني سعيدة دائمًا يا هجورتي.',
+  '4':'أتمنى أن يبقى لكِ في كل يوم سبب صغير للابتسام.',
+  '5':'أتمنى أن تكون أيامكِ القادمة أجمل من كل ما مضى.',
+  '6':'أتمنى أن تعرفي أن هناك من يتمنى لكِ الخير بصدق.'
+};
+const starsFound = new Set();
+qsa('.wish-star').forEach(star => {
+  star.addEventListener('click', () => {
+    const id = star.dataset.star;
+    star.classList.add('found');
+    $('skyMessageText').textContent = skyMessages[id];
+    $('skyMessageLabel').textContent = 'نجمة ' + id;
+    $('skyMessage').classList.add('pop');
+    setTimeout(() => $('skyMessage').classList.remove('pop'), 500);
+    starsFound.add(id);
+    $('skyProgress').textContent = `${starsFound.size} / 6 نجوم`;
+    discover('star' + id);
+  });
 });
 
-/* Envelope */
-(function initEnvelope(){
-  const stage = $('envelopeStage'), envelope = $('envelope'),
-        letter = $('envelopeLetter'), tap = $('envelopeTap');
-  if (!stage || !envelope || !letter) return;
-  let opened = false;
-  function openEnvelope(){
-    if (opened) return;
-    opened = true;
-    envelope.classList.add('open');
-    if (tap) tap.textContent = 'كتبت هذا الكلام وأنا أعرف أنكِ ستقرأينه بقلبكِ ✦';
-    discover('envelope');
-    setTimeout(()=>letter.classList.add('visible'), reduced?80:900);
-  }
-  stage.addEventListener('click', openEnvelope);
-  stage.addEventListener('keydown', e=>{
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEnvelope(); }
+/* ===== Hearts ===== */
+const heartMessages = {
+  message: {label:'رسالة صغيرة', text:'أحب أن رسالة صغيرة منكِ قادرة على تغيير مزاج يوم كامل.'},
+  memory: {label:'ذكرى', text:'أحب أن بعض الأشخاص يدخلون حياتنا بهدوء، ثم يصبح وجودهم من أجمل الأشياء فيها.'},
+  promise: {label:'وعد', text:'أعدكِ أن أظل مهتمًا بالتفاصيل الصغيرة، وأن لا أعتبر وجودكِ في حياتي شيئًا عاديًا.'}
+};
+const heartsClicked = new Set();
+qsa('.heart-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.heart;
+    const d = heartMessages[id];
+    btn.classList.add('chosen');
+    $('heartRevealLabel').textContent = d.label;
+    $('heartRevealText').textContent = d.text;
+    $('heartReveal').classList.add('pop');
+    setTimeout(() => $('heartReveal').classList.remove('pop'), 500);
+    heartsClicked.add(id);
+    if (heartsClicked.size >= 3) $('heartsComplete').classList.add('visible');
+    discover('heart_' + id);
   });
-})();
+});
 
-/* Wish stars */
-(function initStars(){
-  const starButtons = document.querySelectorAll('.wish-star');
-  const message = $('skyMessage'), msgLabel = $('skyMessageLabel'),
-        msgText = $('skyMessageText'), progress = $('skyProgress');
-  if (!starButtons.length) return;
-  const MESSAGES = [
-    'أتمنى أن تبقى ضحكتكِ من أجمل أصوات أيامي.',
-    'أتمنى أن لا تحتاجي يومًا للبحث عن سبب يجعلكِ بخير.',
-    'أتمنى أن نكتشف عن بعضنا تفاصيل لم نتوقعها، وأن تعجبنا.',
-    'أتمنى لكِ راحة القلب في كل يوم مزدحم.',
-    'أتمنى أن تكون 2027 ألطف من كل ما سبق، وأن تكوني فيها مطمئنة.',
-    'أتمنى أن نصل إلى نهاية السنة ونحن أقرب مما بدأنا.'
-  ];
-  function updateProgress(){
-    const found = document.querySelectorAll('.wish-star.found').length;
-    if (progress) progress.textContent = found + ' / ' + starButtons.length + ' نجوم';
-  }
-  starButtons.forEach((btn, idx)=>{
-    btn.addEventListener('click', ()=>{
-      const n = parseInt(btn.dataset.star, 10) || (idx+1);
-      btn.classList.add('found');
-      discover('star' + n);
-      if (msgLabel) msgLabel.textContent = 'نجمة الأمنية';
-      if (msgText) msgText.textContent = MESSAGES[(n-1) % MESSAGES.length];
-      if (message){
-        message.classList.remove('pop');
-        void message.offsetWidth;
-        message.classList.add('pop');
-      }
-      updateProgress();
-    });
-  });
-  updateProgress();
-})();
-
-/* Hearts */
-(function initHearts(){
-  const DATA = {
-    message: { label:'رسالة', text:'أحب أنكِ تجعلين الأشياء العادية تبدو أجمل، فقط لأنكِ موجودة.' },
-    memory: { label:'ذكرى', text:'أول مرة شعرت أن الحديث معكِ يشبه الراحة... عرفت أن هذه البداية تستحق أن تُحفظ.' },
-    promise: { label:'وعد', text:'أعدكِ أن أسمعكِ قبل أن أحاول أن أشرح، وأن أهتم بالتفاصيل التي قد تبدو صغيرة.' }
-  };
-  const buttons = document.querySelectorAll('.heart-btn');
-  const reveal = $('heartReveal'), label = $('heartRevealLabel'),
-        text = $('heartRevealText'), completeNote = $('heartsComplete');
-  if (!buttons.length) return;
-  const chosen = new Set();
-  buttons.forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const key = btn.dataset.heart;
-      const d = DATA[key];
-      if (!d) return;
-      btn.classList.add('chosen');
-      discover('heart_' + key);
-      chosen.add(key);
-      if (label) label.textContent = d.label;
-      if (text) text.textContent = d.text;
-      if (reveal){
-        reveal.classList.remove('pop');
-        void reveal.offsetWidth;
-        reveal.classList.add('pop');
-      }
-      if (chosen.size === 3 && completeNote) completeNote.classList.add('visible');
-    });
-  });
-})();
-
-/* No press */
-(function initNoPress(){
-  const btn = $('noPressBtn'), msg = $('noPressMessage');
-  if (!btn || !msg) return;
-  const STEPS = [
-    { btn:'قلت لا تضغطي! 🙈', msg:'طيب... أول ضغطة أعذرها لكِ.' },
-    { btn:'طيب مرة ثانية... بس آخر مرة 😌', msg:'شكلكِ عنيدة شوي... وأحب هالشي فيكِ.' },
-    { btn:'خلاص! زعلت 😤', msg:'أمزح... ما أقدر أزعل منكِ.' },
-    { btn:'حسنًا... اضغطي براحتك ❤️', msg:'الحقيقة؟ زرعت هذا الزر لأنني كنت أعرف إنكِ راح تضغطين.' },
-    { btn:'شكرًا لأنكِ فضولية 😂', msg:'وهذا بالضبط سبب كتابتي لهذا كله... لأنكِ تستحقين أن تعرفي.' },
-    { btn:'لا تضغطي مرة ثانية... 😂', msg:'بس تعرفين؟ كل مرة تضغطين فيها أتأكد إنكِ بتقرأين كل شيء.' }
-  ];
-  let idx = 0;
-  btn.addEventListener('click', ()=>{
-    const step = STEPS[idx % STEPS.length];
-    idx++;
-    btn.textContent = step.btn;
-    msg.textContent = step.msg;
-    msg.classList.add('visible');
+/* ===== No Press ===== */
+const noPressMessages = ['قلت لكِ لا تضغطي 😂','طيب... وشفتِ؟ لا شيء 😌','حسنًا حسنًا... أحبكِ، هذا السر.'];
+let noPressCount = 0;
+if ($('noPressBtn')){
+  $('noPressBtn').addEventListener('click', () => {
+    $('noPressMessage').textContent = noPressMessages[Math.min(noPressCount, noPressMessages.length-1)];
+    $('noPressMessage').classList.add('visible');
+    noPressCount++;
     discover('nopress');
   });
-})();
+}
 
-/* Heartbeat */
-(function initHeartbeat(){
-  const btn = $('heartbeatBtn'), stage = $('heartbeatStage');
-  if (!btn || !stage) return;
-  btn.addEventListener('click', ()=>{
-    stage.classList.add('visible');
-    btn.textContent = 'قلبي معكِ 💓';
-    btn.disabled = true;
+/* ===== Heartbeat ===== */
+if ($('heartbeatBtn')){
+  $('heartbeatBtn').addEventListener('click', () => {
+    $('heartbeatStage').classList.add('visible');
     discover('heartbeat');
   });
-})();
+}
 
-/* Moments */
-(function initMoments(){
-  const daysEl = $('momentDays'), weeksEl = $('momentWeeks'),
-        hoursEl = $('momentHours'), phraseEl = $('momentPhrase');
-  if (!daysEl || !weeksEl || !hoursEl) return;
-  const START_DATE = new Date('2026-08-17T00:00:00');
-  function update(){
-    const now = new Date();
-    let diff = now - START_DATE;
-    if (diff < 0) diff = 0;
-    const days = Math.floor(diff / 86400000);
-    daysEl.textContent = days;
-    weeksEl.textContent = Math.floor(days / 7);
-    hoursEl.textContent = Math.floor(diff / 3600000);
-  }
-  const PHRASES = [
-    'كل يوم يمر يثبت أن 17 أغسطس كان بداية جميلة.',
-    'الأرقام لا تقيس المشاعر... لكنها تذكرني كم صار لكِ مكان.',
-    'لو كانت الأيام رسائل، لكانت كلها باسمكِ.',
-    'ما زلت أعتبر أن معرفتكِ من أجمل ما حدث في 2026.',
-    'السنة تغيرت... والشيء الجميل فيها ما زال موجودًا.'
-  ];
-  let phraseIndex = 0;
-  function rotate(){
-    if (!phraseEl) return;
-    phraseIndex = (phraseIndex + 1) % PHRASES.length;
-    phraseEl.style.opacity = '0';
-    setTimeout(()=>{ phraseEl.textContent = PHRASES[phraseIndex]; phraseEl.style.opacity = '1'; }, reduced?0:220);
-  }
-  update();
-  if (phraseEl) phraseEl.textContent = PHRASES[0];
-  setInterval(update, 30000);
-  setInterval(rotate, 5000);
-})();
-
-/* Hold */
+/* ===== Hold Button ===== */
 (function initHold(){
-  const btn = $('holdBtn'), panel = $('holdPanel'),
-        progress = $('holdProgress'), percent = $('holdPercent');
-  if (!btn || !panel || !progress || !percent) return;
-  const DURATION = 2400, CIRC = 2 * Math.PI * 42;
-  progress.style.strokeDasharray = CIRC;
-  let holding = false, startTime = 0, rafId = 0, completed = false, hintTimer = null;
-  function setP(p){
-    const c = Math.max(0, Math.min(1, p));
-    progress.style.strokeDashoffset = String(CIRC * (1 - c));
-    percent.textContent = Math.round(c * 100) + '%';
-  }
-  function complete(){
-    holding = false; completed = true;
-    cancelAnimationFrame(rafId);
-    setP(1);
-    panel.classList.add('complete');
-    btn.textContent = 'وصلتِ إلى 100% ❤️';
-    btn.disabled = true;
-    discover('hold');
-  }
-  function step(t){
-    if (!holding || completed) return;
-    const p = (t - startTime) / DURATION;
-    if (p >= 1){ complete(); return; }
-    setP(p);
-    rafId = requestAnimationFrame(step);
+  const btn = $('holdBtn');
+  const panel = $('holdPanel');
+  const progress = $('holdProgress');
+  const percent = $('holdPercent');
+  if (!btn) return;
+  let holding = false, completed = false, holdStart = 0, rafId = null;
+  const DURATION = 2000;
+  function update(){
+    if (!holding) return;
+    const elapsed = performance.now() - holdStart;
+    const p = Math.min(elapsed / DURATION, 1);
+    progress.style.strokeDashoffset = 264 * (1 - p);
+    percent.textContent = Math.round(p*100) + '%';
+    if (p >= 1 && !completed){
+      completed = true; holding = false;
+      panel.classList.add('complete');
+      discover('hold');
+      return;
+    }
+    if (holding) rafId = requestAnimationFrame(update);
   }
   function start(e){
+    e.preventDefault();
     if (completed) return;
-    if (e && e.cancelable) e.preventDefault();
-    holding = true;
-    startTime = performance.now();
-    clearTimeout(hintTimer);
-    rafId = requestAnimationFrame(step);
+    holding = true; holdStart = performance.now();
+    rafId = requestAnimationFrame(update);
   }
   function end(){
-    if (!holding || completed) return;
+    if (completed) return;
     holding = false;
-    cancelAnimationFrame(rafId);
-    setP(0);
-    btn.textContent = 'خليكِ ضاغطة شوي 😌';
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(()=>{ if (!completed) btn.textContent = 'اضغطي واستمري'; }, 1200);
+    if (rafId) cancelAnimationFrame(rafId);
+    progress.style.strokeDashoffset = 264;
+    percent.textContent = '0%';
   }
-  btn.addEventListener('pointerdown', start);
-  window.addEventListener('pointerup', end);
-  window.addEventListener('pointercancel', end);
-  btn.addEventListener('keydown', e=>{ if ((e.key===' '||e.key==='Enter') && !holding){ e.preventDefault(); start(e); } });
-  btn.addEventListener('keyup', e=>{ if (e.key===' '||e.key==='Enter'){ e.preventDefault(); end(); } });
-  btn.addEventListener('contextmenu', e=>e.preventDefault());
+  btn.addEventListener('mousedown', start);
+  btn.addEventListener('mouseup', end);
+  btn.addEventListener('mouseleave', end);
+  btn.addEventListener('touchstart', start, {passive:false});
+  btn.addEventListener('touchend', end);
 })();
 
-/* Candle */
-(function initCandle(){
-  const body = $('candleBody'), stage = $('candleStage'),
-        msg = $('candleMessage'), hint = $('candleHint');
-  if (!body || !stage || !msg) return;
-  let lit = false;
-  body.addEventListener('click', ()=>{
-    if (lit) return;
-    lit = true;
-    stage.classList.add('lit');
-    if (hint) hint.textContent = 'شمعة الأمنية ✦';
+/* ===== Candle ===== */
+if ($('candleBody')){
+  $('candleBody').addEventListener('click', () => {
+    $('candleStage').classList.add('lit');
+    $('candleHint').textContent = 'أمنيتكِ أُشعلت ✦';
+    $('candleMessage').classList.add('visible');
     discover('candle');
-    setTimeout(()=>msg.classList.add('visible'), reduced?100:1200);
   });
-})();
+}
 
-/* ===== NEW FEATURE 1: Mood ===== */
-(function initMood(){
-  const DATA = {
-    happy:   { label:'مبسوطة', text:'أجمل خبر سمعته اليوم هو أنكِ مبسوطة. أتمنى تدوم هالضحكة، وتكون سبب سعادة لأيامكِ الجاية.' },
-    tired:   { label:'تعبانة', text:'خذي نفس... ما في شي يستاهل تعبكِ. خلي راحتكِ أولوية، وأنا هنا لو حبيتِ تحكين أو تسكتين.' },
-    sad:     { label:'زعلانة', text:'ما أحب أشوفكِ زعلانة. لو الزعل أكبر من كلامي، تذكري إن فيه شخص يدعي لكِ بالراحة من كل قلبه.' },
-    thinking:{ label:'سرحانة', text:'السرحان أحيانًا يكون بداية فكرة جميلة... أو ذكرى حلوة. أتمنى اللي في بالكِ يكون يفرحكِ.' },
-    excited: { label:'متحمسة', text:'حماسكِ معدٍ! أحب أتخيلكِ متحمسة لشي... لأن الفرح فيكِ يبان من بعيد.' }
-  };
-  const buttons = document.querySelectorAll('.mood-btn');
-  const reveal = $('moodReveal'), label = $('moodRevealLabel'), text = $('moodRevealText');
-  if (!buttons.length || !reveal) return;
-  buttons.forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const d = DATA[btn.dataset.mood];
-      if (!d) return;
-      buttons.forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      if (label) label.textContent = d.label;
-      if (text) text.textContent = d.text;
-      reveal.classList.remove('pop');
-      void reveal.offsetWidth;
-      reveal.classList.add('pop');
-      discover('mood');
-    });
+/* ===== Mood ===== */
+const moodMessages = {
+  happy: {label:'مبسوطة', text:'يسعدني أنكِ مبسوطة... وأتمنى أن يدوم هذا الشعور.'},
+  tired: {label:'تعبانة', text:'خذي وقتكِ... أنتِ تستحقين الراحة. أنا هنا متى احتجتِ.'},
+  sad: {label:'زعلانة', text:'أتمنى أن يزول عنكِ كل ما يحزنكِ... ولا تنسي أنكِ غالية.'},
+  thinking: {label:'سرحانة', text:'أحيانًا الصمت يكون أجمل... وأنا أحب حتى صمتكِ.'},
+  excited: {label:'متحمسة', text:'هذا الحماس جميل! أتمنى أن تستمر هذه الطاقة معكِ.'}
+};
+qsa('.mood-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    qsa('.mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const d = moodMessages[btn.dataset.mood];
+    $('moodRevealLabel').textContent = d.label;
+    $('moodRevealText').textContent = d.text;
+    $('moodReveal').classList.add('pop');
+    setTimeout(() => $('moodReveal').classList.remove('pop'), 500);
+    discover('mood');
   });
-})();
+});
 
-/* ===== NEW FEATURE 2: Jar ===== */
-(function initJar(){
-  const WORDS = [
-    'أنتِ أجمل صدفة... وأجمل اختيار.',
-    'كل مرة أسمع صوتكِ، أرتاح.',
-    'ما أحب شي فيكِ أكثر... لأن كلكِ جميل.',
-    'وجودكِ يجعل اليوم العادي يومًا لا يُنسى.',
-    'أتمنى أكون سبب ابتسامة واحدة من ابتساماتكِ كل يوم.',
-    'أحب طريقتكِ في رؤية الأشياء... فيها هدوء يعجبني.',
-    'لو عاد بي الزمن... اخترتكِ مرة ثانية.',
-    'أنتِ من الأشخاص اللي وجودهم راحة... مو مجاملة.',
-    'كل تفصيلة فيكِ تستاهل الملاحظة.',
-    'اسمكِ صار أحلى من أي اسم سمعته.',
-    'أحب أنكِ لا تتكلفين... لأنكِ كذا أجمل.',
-    'أتمنى أيامكِ كلها تشبه قلبكِ في نقائه.',
-    'أنا ما أبحث عن كمال... أبحث عن راحة، وأنتِ هي.',
-    'أحيانًا أفكر فيكِ وأبتسم بدون سبب.',
-    'شكرًا لأنكِ موجودة... هذي وحدها تكفي.',
-    'ما نسيت يوم عرفتكِ... ولا أريد أنساه.',
-    'أحب تفاصيلكِ الصغيرة أكثر من الكبيرة.',
-    'أمنيتي أن تبقى ابتسامتكِ كما هي.',
-    'لو كلامي كله ما يكفي... فاعلمي أن قلبي يكفي.'
-  ];
-  const btn = $('jarBtn'), stage = $('jarStage'), msg = $('jarMessage'), txt = $('jarMessageText');
-  if (!btn || !stage || !msg || !txt) return;
-  let lastIndex = -1;
-  btn.addEventListener('click', ()=>{
-    let i;
-    do { i = Math.floor(Math.random()*WORDS.length); } while (i === lastIndex && WORDS.length > 1);
-    lastIndex = i;
-    txt.textContent = WORDS[i];
-    msg.classList.remove('pop');
-    void msg.offsetWidth;
-    msg.classList.add('pop');
-    stage.classList.remove('shake');
-    void stage.offsetWidth;
-    stage.classList.add('shake');
+/* ===== Jar ===== */
+const jarWords = [
+  'أحب فيكِ هدوءكِ',
+  'أحب طريقتكِ في رؤية الأشياء',
+  'أحب تفاصيلكِ الصغيرة',
+  'أحب صدقكِ',
+  'أحب أنكِ لا تحاولين تكونين غير نفسكِ',
+  'أحب أنكِ تجعلين اليوم العادي مميزًا',
+  'أحب أنكِ تسمعين أكثر مما تتكلمين',
+  'أحب أنكِ تهتمين بالأشياء التي لا يلاحظها أحد'
+];
+let jarIndex = 0;
+if ($('jarBtn')){
+  $('jarBtn').addEventListener('click', () => {
+    const s = $('jarStage');
+    s.classList.add('shake');
+    setTimeout(() => s.classList.remove('shake'), 500);
+    $('jarMessageText').textContent = jarWords[jarIndex % jarWords.length];
+    jarIndex++;
+    $('jarMessage').classList.add('pop');
+    setTimeout(() => $('jarMessage').classList.remove('pop'), 500);
     discover('jar');
   });
-})();
+}
 
-/* ===== NEW FEATURE 3: Signature ===== */
-(function initSign(){
-  const btn = $('signBtn'), letter = $('signLetter');
-  if (!btn || !letter) return;
-  let opened = false;
-  btn.addEventListener('click', ()=>{
-    if (opened) return;
-    opened = true;
-    letter.classList.add('visible');
-    btn.textContent = 'تم التوقيع ✦';
-    btn.disabled = true;
+/* ===== Sign ===== */
+if ($('signBtn')){
+  $('signBtn').addEventListener('click', () => {
+    $('signLetter').classList.add('visible');
     discover('sign');
   });
-})();
+}
 
-/* ===== NEW FEATURE 4: Clock ===== */
+/* ===== Clock ===== */
 (function initClock(){
-  const hourEl = $('clockHour'), minEl = $('clockMin'), secEl = $('clockSec');
-  const digital = $('clockDigital'), panel = $('clockPanel'), btn = $('clockBtn');
-  if (!hourEl || !minEl || !secEl || !digital) return;
+  const hh = $('clockHour'), mh = $('clockMin'), sh = $('clockSec'), dg = $('clockDigital');
+  if (!hh) return;
   function tick(){
     const now = new Date();
-    const h = now.getHours() % 12, m = now.getMinutes(), s = now.getSeconds();
-    hourEl.style.transform = 'rotate(' + ((h + m/60) * 30) + 'deg)';
-    minEl.style.transform = 'rotate(' + ((m + s/60) * 6) + 'deg)';
-    secEl.style.transform = 'rotate(' + (s * 6) + 'deg)';
-    digital.textContent = pad(now.getHours(),2) + ':' + pad(m,2) + ':' + pad(s,2);
+    const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    hh.style.transform = `rotate(${((h%12) + m/60) * 30}deg)`;
+    mh.style.transform = `rotate(${m * 6}deg)`;
+    sh.style.transform = `rotate(${s * 6}deg)`;
+    dg.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   }
   tick();
   setInterval(tick, 1000);
-  if (btn && panel){
-    btn.addEventListener('click', ()=>{
-      panel.classList.add('revealed');
-      btn.textContent = 'الساعة تشير لكِ ✦';
-      btn.disabled = true;
+  if ($('clockBtn')){
+    $('clockBtn').addEventListener('click', () => {
+      $('clockPanel').classList.add('revealed');
       discover('clock');
     });
   }
 })();
 
-/* ===== NEW FEATURE 5: 12 Doors ===== */
+/* ===== 12 Doors ===== */
+const doorMessages = [
+  'يناير: بداية هادئة...','فبراير: قلب يخفق بهدوء...',
+  'مارس: خطوات جديدة...','أبريل: أيام مليئة بالضحك...',
+  'مايو: تفاصيل صغيرة جميلة...','يونيو: حكايات لم تُروَ بعد...',
+  'يوليو: صيف دافئ كقلبكِ...','أغسطس: ذكرى أول يوم...',
+  'سبتمبر: بدايات جديدة...','أكتوبر: لحظات تستحق الحفظ...',
+  'نوفمبر: أيام أجمل...','ديسمبر: ختام جميل...'
+];
 (function initDoors(){
   const grid = $('doorsGrid');
   if (!grid) return;
-  const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  const WISHES = [
-    'أتمنى أن تكون بدايتكِ لسنة 2027 هادئة.',
-    'أتمنى أن يبقى قلبكِ مطمئنًا.',
-    'أتمنى أن تسمعي أخبارًا تفرحكِ.',
-    'أتمنى أن لا تشتاقي لأحد لا يستحق شوقكِ.',
-    'أتمنى أن تجدي في كل يوم سببًا صغيرًا للابتسام.',
-    'أتمنى أن نكتشف عن بعضنا أشياء تجعلنا أقرب.',
-    'أتمنى أن تبقى صحتكِ وعافيتكِ تاجًا على رأسكِ.',
-    'أتمنى أن تحققي شيئًا صغيرًا كان في بالكِ من زمان.',
-    'أتمنى أن تكون أيامكِ مليئة بالضحكات.',
-    'أتمنى أن تكون راحتكِ أولوية.',
-    'أتمنى أن لا تحتاجي يومًا للبحث عن سبب يجعلكِ بخير.',
-    'أتمنى أن نصل إلى نهاية السنة ونحن أقرب مما بدأنا.'
-  ];
-  MONTHS.forEach((m, i)=>{
+  doorMessages.forEach((msg, i) => {
     const door = document.createElement('div');
     door.className = 'door';
-    door.innerHTML = '<div class="door-inner">' +
-      '<div class="door-face door-front"><span class="door-num">' + (i+1) + '</span><span class="door-label">' + m + '</span></div>' +
-      '<div class="door-face door-back">' + WISHES[i] + '</div>' +
-      '</div>';
-    door.addEventListener('click', ()=>{
+    door.innerHTML = `
+      <div class="door-inner">
+        <div class="door-face door-front">
+          <div class="door-num">${i+1}</div>
+          <div class="door-label">شهر</div>
+        </div>
+        <div class="door-face door-back">${msg}</div>
+      </div>
+    `;
+    door.addEventListener('click', () => {
       door.classList.toggle('flipped');
-      if (door.classList.contains('flipped')) discover('door' + (i+1));
+      discover('door' + (i+1));
     });
     grid.appendChild(door);
   });
 })();
 
-/* ===== NEW FEATURE 6: Unsent ===== */
-(function initUnsent(){
-  document.querySelectorAll('.unsent-card').forEach(card=>{
-    card.addEventListener('click', ()=>{
-      card.classList.toggle('open');
-      if (card.classList.contains('open')) discover('unsent' + card.dataset.unsent);
-    });
+/* ===== Unsent ===== */
+qsa('.unsent-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('open');
+    discover('unsent' + card.dataset.unsent);
   });
-})();
+});
 
-/* ===== NEW FEATURE 7: Compass ===== */
-(function initCompass(){
-  const needle = $('compassNeedle'), msg = $('compassMessage'), btn = $('compassBtn');
-  if (!needle || !msg || !btn) return;
-  let count = 0;
-  const ANGLES = [0, 45, -30, 90, -60, 20, -15, 75];
-  btn.addEventListener('click', ()=>{
-    const a = ANGLES[count % ANGLES.length];
-    count++;
-    needle.style.transform = 'rotate(' + a + 'deg)';
-    msg.textContent = 'البوصلة تشير دائمًا إلى المكان الذي أنتِ فيه... يا هجورتي.';
+/* ===== Compass ===== */
+const compassMessages = [
+  'تشير إلى الشمال... لا، إلى اليمين... لا، إلى قلبكِ.',
+  'تشير دائمًا إلى شيء واحد: أنتِ.',
+  'أينما دُوّرت... تعود لتشير إلى ما أحب.'
+];
+let compassCount = 0;
+if ($('compassBtn')){
+  $('compassBtn').addEventListener('click', () => {
+    const n = $('compassNeedle');
+    const deg = 360 * (compassCount + 1) + Math.random() * 90;
+    n.style.transform = `rotate(${deg}deg)`;
+    $('compassMessage').textContent = compassMessages[compassCount % compassMessages.length];
+    compassCount++;
     discover('compass');
   });
-})();
+}
 
-/* ===== NEW FEATURE 8: Wheel ===== */
-(function initWheel(){
-  const disc = $('wheelDisc'), msg = $('wheelMessage'), btn = $('wheelBtn');
-  if (!disc || !msg || !btn) return;
-  const MESSAGES = [
-    'الحظ اليوم يقول: أنتِ أجمل شي صار هذا العام.',
-    'العجلة اختارت: ابتسامتكِ اليوم سبب سعادتي.',
-    'النتيجة: كلامكِ الصغير له مكان كبير عندي.',
-    'العجلة تقول: لا تحتاري، أنتِ على الطريق الصح.',
-    'الحظ يقول: 2027 جالسة تحضّر لكِ مفاجآت حلوة.',
-    'العجلة اختارت: شخص واحد يفكر فيكِ الآن.'
-  ];
-  let rotation = 0, lastIdx = -1;
-  btn.addEventListener('click', ()=>{
-    let idx;
-    do { idx = Math.floor(Math.random()*MESSAGES.length); } while (idx === lastIdx && MESSAGES.length > 1);
-    lastIdx = idx;
-    rotation += 360 * (3 + Math.floor(Math.random()*3));
-    disc.style.transform = 'rotate(' + rotation + 'deg)';
-    setTimeout(()=>{
-      msg.textContent = MESSAGES[idx];
-      msg.classList.remove('pop');
-      void msg.offsetWidth;
-      msg.classList.add('pop');
-    }, reduced?100:3000);
+/* ===== Wheel ===== */
+const wheelMessages = [
+  'رسالة من القلب ✦','يوم جميل ينتظركِ',
+  'ضحكة إضافية في يومكِ','أمنية تتحقق قريبًا',
+  'لحظة سعادة صغيرة','شيء جميل سيحدث',
+  'شخص يفكر فيكِ الآن','ذكرى جميلة قادمة'
+];
+let wheelRotating = false;
+if ($('wheelBtn')){
+  $('wheelBtn').addEventListener('click', () => {
+    if (wheelRotating) return;
+    wheelRotating = true;
+    const d = $('wheelDisc');
+    const deg = 720 + Math.random() * 720;
+    d.style.transform = `rotate(${deg}deg)`;
+    $('wheelMessage').textContent = 'العجلة تدور...';
+    setTimeout(() => {
+      $('wheelMessage').textContent = wheelMessages[Math.floor(Math.random() * wheelMessages.length)];
+      $('wheelMessage').classList.add('pop');
+      setTimeout(() => $('wheelMessage').classList.remove('pop'), 500);
+      wheelRotating = false;
+    }, 3000);
     discover('wheel');
   });
-})();
+}
 
-/* ===== NEW FEATURE 9: Tree ===== */
-(function initTree(){
-  const leaves = document.querySelectorAll('.tree-leaf');
-  const msg = $('treeMessage');
-  if (!leaves.length || !msg) return;
-  const MESSAGES = [
-    'أتمنى أن يبقى قلبكِ هادئًا في كل عاصفة.',
-    'أتمنى أن تجدي في كل صباح سببًا صغيرًا للابتسام.',
-    'أتمنى أن تكون أيامكِ القادمة مليئة بأخبار تفرحكِ.',
-    'أتمنى أن لا تحتاجي يومًا للشك في نفسكِ.',
-    'أتمنى أن يكون حظكِ في 2027 أجمل من كل ما سبق.',
-    'أتمنى أن نصل إلى نهاية السنة ونحن أقرب مما بدأنا.'
-  ];
-  let count = 0;
-  leaves.forEach((leaf, idx)=>{
-    leaf.addEventListener('click', ()=>{
-      leaf.classList.add('grown');
-      msg.textContent = MESSAGES[idx % MESSAGES.length];
-      msg.classList.remove('pop');
-      void msg.offsetWidth;
-      msg.classList.add('pop');
-      count++;
-      if (count >= 3) discover('tree');
-    });
-  });
-})();
-
-/* ===== NEW FEATURE 10: Name letters ===== */
-(function initNameLetters(){
-  const letters = document.querySelectorAll('.name-letter');
-  const msg = $('nameMessage');
-  if (!letters.length || !msg) return;
-  const WORDS = {
-    '1': 'هـ — من الهُدوء... وهذا شيء أحبّه فيكِ.',
-    '2': 'ج — من الجمال... جمال القلب قبل الوجه.',
-    '3': 'و — من الوداد... وقلبكِ مليء فيه.',
-    '4': 'ر — من الراحة... هذه راحتي كلها فيكِ.',
-    '5': 'ت — من التفاصيل... وأحب تفاصيلكِ الصغيرة.',
-    '6': 'ي — من الياسمين... رائحته تشبه حضوركِ.'
+/* ===== Wish Tree (Chapter 18) ===== */
+(function initWishTree(){
+  const treeMessage = $('treeMessage');
+  if (!treeMessage) return;
+  const defaultMsg = 'أتمنى أن تكون أيامك القادمة مليئة بأخبار تفرحك.';
+  const WISHES = {
+    '1':'أتمنى أن تكون أيامكِ القادمة مليئة بأخبار تفرحكِ، وأن يبقى قلبكِ مطمئنًا دائمًا.',
+    '2':'أتمنى أن تهدأ كل الأشياء الجميلة عندكِ، ولا يغادركِ الفرح أبدًا.',
+    '3':'أتمنى أن تكون خطواتكِ القادمة أخف، وأحلامكِ أقرب، وقلبكِ أدفأ.',
+    '4':'أتمنى أن يبقى لكِ في كل صباح أمل جديد، وفي كل مساء راحة تستحقينها.',
+    '5':'أتمنى أن تعرفي أن هناك من يتمنى لكِ الخير في كل يوم، دون أن تطلبي.',
+    '6':'أتمنى أن تكون السنة القادمة أجمل مما تتخيلين، وأقرب إلى قلبكِ مما تتمنين.'
   };
-  letters.forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const k = btn.dataset.letter;
-      btn.classList.add('open');
-      msg.textContent = WORDS[k] || '';
-      msg.classList.remove('pop');
-      void msg.offsetWidth;
-      msg.classList.add('pop');
-      discover('letter' + k);
+  let currentLeaf = null;
+  function pickLeaf(el){
+    const id = el.dataset.leaf;
+    if (!id || !WISHES[id]) return;
+    if (currentLeaf === el){ unpick(); return; }
+    if (currentLeaf) currentLeaf.classList.remove('picked');
+    currentLeaf = el;
+    el.classList.add('picked');
+    treeMessage.textContent = WISHES[id];
+    treeMessage.classList.add('active');
+    treeMessage.classList.remove('pop');
+    void treeMessage.offsetWidth;
+    treeMessage.classList.add('pop');
+    discover('leaf' + id);
+  }
+  function unpick(){
+    if (currentLeaf){ currentLeaf.classList.remove('picked'); currentLeaf = null; }
+    treeMessage.textContent = defaultMsg;
+    treeMessage.classList.remove('active');
+  }
+  qsa('#chapter18 .leaf-pos.wish').forEach(el => {
+    el.addEventListener('click', () => pickLeaf(el));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickLeaf(el); }
     });
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', 'ورقة أمنية');
+  });
+  treeMessage.addEventListener('click', () => {
+    if (treeMessage.classList.contains('active')) unpick();
   });
 })();
 
-/* ===== Heart trail ===== */
+/* ===== Name Letters ===== */
+const letterMessages = {
+  '1':'هـ: هدوءكِ الذي يجعل كل شيء حولكِ أجمل.',
+  '2':'ج: جمالكِ الداخلي قبل الخارجي.',
+  '3':'و: ودّكِ الصادق الذي لا يُشترى.',
+  '4':'ر: رقتكِ في كل تفصيل صغير.',
+  '5':'ت: تفكيركِ العميق في كل شيء.',
+  '6':'ي: يومكِ الذي أتمنى أن يكون دائمًا جميلًا.'
+};
+qsa('.name-letter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.letter;
+    btn.classList.add('open');
+    $('nameMessage').textContent = letterMessages[id];
+    $('nameMessage').classList.add('pop');
+    setTimeout(() => $('nameMessage').classList.remove('pop'), 500);
+    discover('letter' + id);
+  });
+});
+
+/* ===== Secret Sparks ===== */
+qsa('.secret-spark').forEach(spark => {
+  spark.addEventListener('click', () => {
+    spark.classList.add('found');
+    discover('spark' + spark.dataset.secret);
+    showToast('وجدتِ مفاجأة صغيرة ✦');
+  });
+});
+
+/* ===== Final Section ===== */
+function updateFinalLock(){
+  const c = $('finalLockCount');
+  const lock = $('finalLock');
+  const gf = $('grandFinale');
+  if (!c || !lock) return;
+  const remaining = SURPRISES.length - discovered.size;
+  c.textContent = remaining;
+  if (remaining <= 0){
+    lock.classList.add('hidden');
+    if (gf) gf.classList.add('visible');
+  }
+}
+(function initFinal(){
+  const finalTexts = ['سنة كاملة تنتظرنا...','سنة جديدة... وحكاية جديدة','أتمنى أن تكون بدايتنا فيها جميلة'];
+  let fi = 0;
+  if ($('finalText')){
+    $('finalText').textContent = finalTexts[0];
+  }
+  if ($('finalYear')){
+    $('finalYear').addEventListener('click', () => {
+      fi = (fi + 1) % finalTexts.length;
+      $('finalText').textContent = finalTexts[fi];
+      launchFireworks();
+    });
+  }
+  const canvas = $('fireworksCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let particles = [], animating = false;
+  function resize(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function launchFireworks(){
+    const colors = ['#D4AF75','#E8CDA0','#F4B6C2','#FAD4DC','#FDF0EC','#8E1838'];
+    for (let i = 0; i < 30; i++){
+      const x = canvas.width * (0.15 + Math.random()*0.7);
+      const y = canvas.height * (0.15 + Math.random()*0.4);
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      for (let j = 0; j < 14; j++){
+        const angle = (Math.PI * 2 * j) / 14 + Math.random() * 0.3;
+        const speed = 2 + Math.random() * 3;
+        particles.push({ x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, life:1, color, size:1+Math.random()*2 });
+      }
+    }
+    if (!animating) animate();
+  }
+  window.__launchFireworks = launchFireworks;
+  function animate(){
+    animating = true;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 0.015;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (particles.length > 0) requestAnimationFrame(animate);
+    else { animating = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+  if ($('copyBtn')){
+    $('copyBtn').addEventListener('click', async () => {
+      const text = 'كل سنة وأنتِ أجمل حكاية بدأت، وأجمل حكاية أتمنى ما تنتهي ❤️';
+      try {
+        await navigator.clipboard.writeText(text);
+        $('copyBtn').textContent = '✓ تم النسخ';
+        $('copyBtn').classList.add('copied');
+        setTimeout(() => {
+          $('copyBtn').textContent = '📋 نسخ العبارة';
+          $('copyBtn').classList.remove('copied');
+        }, 2500);
+      } catch(e){
+        showToast('لم يتم النسخ');
+      }
+    });
+  }
+  if ($('openGuideBtn')) $('openGuideBtn').addEventListener('click', openDrawer);
+  if ($('unlockFinalBtn')){
+    $('unlockFinalBtn').addEventListener('click', () => {
+      $('finalLock').classList.add('hidden');
+      $('grandFinale').classList.add('visible');
+      if (window.__launchFireworks) window.__launchFireworks();
+    });
+  }
+  setTimeout(() => { if ($('secretNote')) $('secretNote').classList.add('visible'); }, 18000);
+})();
+
+/* ===== Reset ===== */
+if ($('resetBtn')){
+  $('resetBtn').addEventListener('click', () => {
+    if (confirm('هل تريدين إعادة التجربة من البداية؟')){
+      try { localStorage.removeItem('discovered_surprises'); } catch(e){}
+      location.reload();
+    }
+  });
+}
+
+/* ===== Heart Trail ===== */
 (function initHeartTrail(){
   if (reduced) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'heart-trail-canvas';
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
-  let w, h, dpr;
+  let hearts = [];
   function resize(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
   }
   resize();
   window.addEventListener('resize', resize);
-  const hearts = [];
-  let lastSpawn = 0, running = false;
-  const colors = ['#1E2A44','#A8B8D8','#C9A082','#D4A5B0'];
-  function drawHeart(x, y, size, color, alpha, rot){
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = color;
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.beginPath();
-    ctx.moveTo(0, size);
-    ctx.bezierCurveTo(-size*1.4, size*0.2, -size*1.1, -size*0.9, 0, -size*0.25);
-    ctx.bezierCurveTo(size*1.1, -size*0.9, size*1.4, size*0.2, 0, size);
-    ctx.fill();
-    ctx.restore();
-  }
-  function frame(){
-    if (!running) return;
-    requestAnimationFrame(frame);
-    ctx.clearRect(0, 0, w, h);
-    for (let i = hearts.length-1; i >= 0; i--){
-      const p = hearts[i];
-      p.x += p.vx; p.y += p.vy;
-      p.vy += 0.02; p.rot += p.vrot;
-      p.life -= 0.016;
-      if (p.life <= 0){ hearts.splice(i, 1); continue; }
-      drawHeart(p.x, p.y, p.size, p.color, p.life, p.rot);
-    }
-    if (hearts.length === 0) running = false;
-  }
-  function spawn(x, y){
-    for (let i = 0; i < 2; i++){
-      hearts.push({
-        x: x + (Math.random()-0.5)*16,
-        y: y + (Math.random()-0.5)*16,
-        vx: (Math.random()-0.5)*1.1,
-        vy: -0.4 - Math.random()*0.8,
-        life: 1,
-        size: 4 + Math.random()*4,
-        color: colors[Math.floor(Math.random()*colors.length)],
-        rot: (Math.random()-0.5)*0.6,
-        vrot: (Math.random()-0.5)*0.08
-      });
-    }
-    if (!running){ running = true; requestAnimationFrame(frame); }
-  }
-  window.addEventListener('pointermove', e=>{
-    const now = performance.now();
-    if (now - lastSpawn < 70) return;
-    lastSpawn = now;
-    spawn(e.clientX, e.clientY);
-  }, {passive:true});
-  window.addEventListener('pointerdown', e=>{
-    spawn(e.clientX, e.clientY);
-    spawn(e.clientX, e.clientY);
-  }, {passive:true});
-})();
-
-/* Final text */
-const finalText = $('finalText');
-const FINAL_TEXT = `إلى هجورتي...
-
-عام جديد، وصفحة جديدة، وأمنيات كثيرة...
-
-لا أريد أن تكون هذه مجرد تهنئة تنتهي بقراءة آخر سطر.
-
-أريدها ذكرى جميلة كلما تذكرتِها ابتسمتِ.
-
-كل عام وأنتِ بخير، وكل عام وأنتِ أجمل صدفة بدأت في 17 أغسطس 2026`;
-let finalTyped = false;
-function typeFinal(){
-  if (finalTyped) return;
-  finalTyped = true;
-  finalText.textContent = '';
-  let i = 0;
-  function tick(){
-    if (i < FINAL_TEXT.length){
-      finalText.textContent += FINAL_TEXT[i];
-      i++;
-      if (!reduced) setTimeout(tick, 22);
-      else tick();
-    }
-  }
-  tick();
-}
-const finalSection = $('final');
-if ('IntersectionObserver' in window){
-  const fio = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if (e.isIntersecting){ typeFinal(); fio.unobserve(e.target); }
+  const colors = ['#F4B6C2','#D4AF75','#E8CDA0','#FAD4DC','#E08A9E'];
+  document.addEventListener('mousemove', (e) => {
+    if (Math.random() > 0.35) return;
+    hearts.push({
+      x: e.clientX, y: e.clientY,
+      size: 4 + Math.random()*4,
+      life: 1,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      vx: (Math.random()-0.5)*1.2,
+      vy: -0.6 - Math.random()*1.2
     });
-  }, {threshold:0.25});
-  fio.observe(finalSection);
-} else {
-  typeFinal();
-}
-
-/* Fireworks */
-(function initFireworks(){
-  const canvas = $('fireworksCanvas');
-  if (!canvas || reduced) return;
-  const ctx = canvas.getContext('2d');
-  let running = false, lastSpawn = 0, frameCount = 0;
-  const particles = [];
-  const colors = ['#A8B8D8','#D0D9EB','#C9A082','#E0C4A8','#FBFCFE','#D4A5B0'];
-  function resize(){
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  function spawnBurst(x, y){
-    for (let i = 0; i < 26; i++){
-      const angle = (Math.PI*2*i)/26 + Math.random()*0.6;
-      const speed = 1.2 + Math.random()*2.6;
-      const isHeart = heartMode && Math.random() < 0.48;
-      particles.push({
-        x, y,
-        vx: Math.cos(angle)*speed,
-        vy: Math.sin(angle)*speed - 0.8,
-        life: 1,
-        decay: 0.012 + Math.random()*0.012,
-        color: colors[Math.floor(Math.random()*colors.length)],
-        size: isHeart ? (4+Math.random()*3) : (1.4+Math.random()*1.4),
-        type: isHeart ? 'heart' : 'dot'
-      });
-    }
-  }
+    if (hearts.length > 40) hearts.shift();
+  });
   function drawHeart(x, y, size, color, alpha){
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.fillStyle = color;
+    ctx.translate(x, y);
     ctx.beginPath();
-    ctx.moveTo(x, y + size);
-    ctx.bezierCurveTo(x - size*1.4, y + size*0.2, x - size*1.1, y - size*0.9, x, y - size*0.25);
-    ctx.bezierCurveTo(x + size*1.1, y - size*0.9, x + size*1.4, y + size*0.2, x, y + size);
+    ctx.moveTo(0, size*0.3);
+    ctx.bezierCurveTo(-size, -size*0.5, -size*0.5, -size*1.2, 0, -size*0.6);
+    ctx.bezierCurveTo(size*0.5, -size*1.2, size, -size*0.5, 0, size*0.3);
     ctx.fill();
     ctx.restore();
   }
-  function frame(t){
-    if (!running) return;
-    requestAnimationFrame(frame);
-    frameCount++;
-    if (frameCount % 2 !== 0) return;
-    const rect = canvas.getBoundingClientRect();
-    const w = rect.width, h = rect.height;
-    if (!w || !h) return;
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.16)';
-    ctx.fillRect(0, 0, w, h);
-    if (t - lastSpawn > 1100 && particles.length < 90){
-      lastSpawn = t;
-      spawnBurst(w*(0.15+Math.random()*0.7), h*(0.12+Math.random()*0.35));
-    }
-    ctx.globalCompositeOperation = 'lighter';
-    for (let i = particles.length-1; i >= 0; i--){
-      const p = particles[i];
-      p.x += p.vx; p.y += p.vy;
-      p.vy += 0.045; p.vx *= 0.99; p.vy *= 0.99;
-      p.life -= p.decay;
-      if (p.life <= 0){ particles.splice(i,1); continue; }
-      const alpha = Math.max(0, p.life);
-      if (p.type === 'heart'){
-        drawHeart(p.x, p.y, p.size, p.color, alpha);
-      } else {
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
-        ctx.fill();
-      }
-    }
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-over';
+  function animate(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hearts = hearts.filter(h => h.life > 0);
+    hearts.forEach(h => {
+      h.x += h.vx; h.y += h.vy; h.life -= 0.018;
+      drawHeart(h.x, h.y, h.size, h.color, Math.max(0, h.life));
+    });
+    requestAnimationFrame(animate);
   }
-  if ('IntersectionObserver' in window){
-    const fio = new IntersectionObserver(entries=>{
-      entries.forEach(e=>{
-        if (e.isIntersecting){
-          if (!running){ running = true; requestAnimationFrame(frame); }
-        } else { running = false; }
-      });
-    }, {threshold:0.08});
-    fio.observe(finalSection);
-  }
+  animate();
 })();
 
-/* Triple-click on 2027 */
-const finalYear = $('finalYear'), secretNote = $('secretNote');
-let yearClicks = 0, yearTimer = null;
-finalYear.addEventListener('click', ()=>{
-  yearClicks++;
-  clearTimeout(yearTimer);
-  yearTimer = setTimeout(()=>{ yearClicks = 0; }, 900);
-  if (yearClicks >= 3){
-    secretNote.classList.add('visible');
-    yearClicks = 0;
-    setTimeout(()=>secretNote.classList.remove('visible'), 9000);
-  }
-});
-
-/* Copy button */
-const copyBtn = $('copyBtn');
-const COPY_TEXT = 'وصلتني مفاجأتك يا يونس ❤️';
-copyBtn.addEventListener('click', async ()=>{
-  let ok = false;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(COPY_TEXT);
-      ok = true;
-    }
-  } catch(err){ ok = false; }
-  if (!ok){
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = COPY_TEXT;
-      ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      ok = true;
-    } catch(err){ ok = false; }
-  }
-  copyBtn.textContent = ok ? '✓ تم النسخ' : '⚠ تعذّر النسخ';
-  copyBtn.classList.add('copied');
-  setTimeout(()=>{
-    copyBtn.textContent = '📋 نسخ العبارة';
-    copyBtn.classList.remove('copied');
-  }, 2200);
-});
-
-/* Reset */
-$('resetBtn').addEventListener('click', ()=>{
-  window.scrollTo({top:0, behavior: reduced?'auto':'smooth'});
-  setTimeout(()=>location.reload(), 400);
-});
+/* ===== Init ===== */
+updateDiscoveryUI();
+updateFinalLock();
 
 })();
 </script>
