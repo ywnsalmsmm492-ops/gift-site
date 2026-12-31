@@ -108,7 +108,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 
 /* Chapters */
 .chapter{
-  padding:5rem 1.5rem;max-width:760px;margin:0 auto;position:relative;
+  padding:5rem 1.5rem 3rem;max-width:760px;margin:0 auto;position:relative;
   opacity:0;transform:translateY(40px);
   transition:opacity .9s ease,transform .9s ease;
 }
@@ -121,6 +121,49 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 }
 .chapter-title{font-family:var(--serif);font-size:clamp(1.75rem,5vw,2.5rem);color:var(--burgundy);line-height:1.4}
 .chapter-divider{width:40px;height:1px;background:var(--gold);margin:1.25rem auto 0;opacity:.7}
+
+/* Chapter next navigation */
+.chapter-nav{
+  display:flex;flex-direction:column;align-items:center;
+  gap:.6rem;margin-top:3rem;padding-top:2rem;
+  border-top:1px solid rgba(212,175,117,.22);
+}
+.next-btn{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--sans);font-size:.95rem;font-weight:500;
+  padding:.85rem 2rem;border-radius:999px;
+  background:rgba(255,247,242,.6);color:var(--burgundy);
+  border:1.5px solid rgba(142,24,56,.35);
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+  -webkit-tap-highlight-color:transparent;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.next-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--burgundy),var(--burgundy-deep));
+  opacity:0;transition:opacity .4s ease;z-index:-1;
+}
+.next-btn:hover{
+  color:var(--pearl);border-color:var(--burgundy);
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(142,24,56,.28),0 0 22px rgba(244,182,194,.35);
+}
+.next-btn:hover::before{opacity:1}
+.next-btn:active{transform:translateY(0)}
+.next-btn .next-arrow{
+  display:inline-block;font-size:1.05rem;
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+.next-btn:hover .next-arrow{transform:translateX(-6px)}
+.next-btn .next-sub{
+  font-size:.7rem;letter-spacing:.15em;opacity:.6;
+  font-family:var(--sans);
+}
+.chapter-progress{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;
+  color:var(--text-faint);text-transform:uppercase;
+}
 
 /* Counter */
 .counter-panel{
@@ -245,7 +288,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 }
 .future-letter.active{display:block}
 
-/* Final — dark burgundy scene */
+/* Final */
 .final{
   padding:6rem 1.5rem 4rem;text-align:center;position:relative;
   overflow:hidden;min-height:100vh;display:flex;flex-direction:column;
@@ -364,6 +407,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 
 /* Secret sparkles */
 .secret-spark{
+  position:relative;
   width:40px;height:40px;border-radius:50%;
   background:rgba(255,247,242,.45);border:1px solid rgba(212,175,117,.75);
   color:var(--burgundy);font-family:var(--serif);font-size:1rem;
@@ -384,7 +428,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   font-family:var(--sans);font-size:.58rem;color:var(--burgundy-soft);
   white-space:nowrap;opacity:.85;pointer-events:none;
 }
-.secret-spark{position:relative}
 .secret-spark:hover{transform:scale(1.12);background:rgba(244,182,194,.35)}
 .secret-spark.found{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--burgundy-deep);border-color:var(--gold);animation:none}
 .secret-spark.found::after{content:'✓';color:var(--burgundy-deep);font-size:.65rem}
@@ -472,7 +515,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 .letter-paper p{margin-bottom:1rem}
 .letter-paper p:last-child{margin-bottom:0}
 
-/* Wish stars — dark burgundy sky */
+/* Wish stars */
 .sky-panel{
   position:relative;height:min(360px,60vw);min-height:300px;
   border-radius:22px;overflow:hidden;
@@ -848,7 +891,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   line-height:1.9;margin-top:.75rem;
 }
 
-/* ===== Surprises Drawer / Guide ===== */
+/* Surprises Drawer */
 .drawer-overlay{
   position:fixed;inset:0;background:rgba(31,4,16,.62);
   backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
@@ -936,7 +979,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 .go-btn:hover{background:var(--burgundy);color:var(--pearl)}
 .surprise-item.done .go-btn{display:none}
 
-/* Highlight pulse from guide */
+/* Guide pulse */
 .guide-pulse{
   animation:guidePulse 1.1s ease-in-out 3!important;
   outline:3px solid var(--gold)!important;
@@ -948,9 +991,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   50%{box-shadow:0 0 0 18px rgba(244,182,194,0),0 0 30px rgba(212,175,117,.9)}
 }
 
-/* Mobile */
 @media(max-width:480px){
-  .chapter{padding:3.5rem 1.25rem}
+  .chapter{padding:3.5rem 1.25rem 2.5rem}
   .counter-grid{gap:.5rem}
   .counter-item{padding:.6rem .1rem}
   .final{padding:4rem 1.25rem 3rem}
@@ -966,9 +1008,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   .toast{bottom:5rem;font-size:.9rem}
   .sky-panel{min-height:300px}
   .candle-stage{width:210px;height:220px}
+  .next-btn{width:100%;justify-content:center;padding:.85rem 1.25rem}
 }
 
-/* Reduced motion */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -1037,6 +1079,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   <div class="spark-row">
     <button class="secret-spark" data-secret="2" type="button" aria-label="مفاجأة صغيرة">✦</button>
   </div>
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 1 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter2">
+      <span>ننتقل للفصل الثاني</span>
+      <span class="next-arrow">←</span>
+    </button>
+  </div>
 </section>
 
 <!-- CHAPTER 2 -->
@@ -1075,6 +1124,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   <div class="spark-row">
     <button class="secret-spark" data-secret="3" type="button" aria-label="مفاجأة صغيرة">✦</button>
   </div>
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 2 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter3">
+      <span>ننتقل للفصل الثالث</span>
+      <span class="next-arrow">←</span>
+    </button>
+  </div>
 </section>
 
 <!-- CHAPTER 3 -->
@@ -1110,6 +1166,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   <div class="spark-row">
     <button class="secret-spark" data-secret="4" type="button" aria-label="مفاجأة صغيرة">✦</button>
   </div>
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 3 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter4">
+      <span>ننتقل للفصل الرابع</span>
+      <span class="next-arrow">←</span>
+    </button>
+  </div>
 </section>
 
 <!-- CHAPTER 4 -->
@@ -1130,6 +1193,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   <div class="scratch-extra" id="scratchExtra">
     <p>✦ وهذه ليست المفاجأة الأخيرة... أكمل القراءة ✦</p>
   </div>
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 4 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter5">
+      <span>ننتقل للفصل الخامس</span>
+      <span class="next-arrow">←</span>
+    </button>
+  </div>
 </section>
 
 <!-- CHAPTER 5 -->
@@ -1147,6 +1217,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   </div>
   <div class="spark-row">
     <button class="secret-spark" data-secret="5" type="button" aria-label="مفاجأة صغيرة">✦</button>
+  </div>
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 5 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter6">
+      <span>ننتقل للفصل السادس</span>
+      <span class="next-arrow">←</span>
+    </button>
   </div>
 </section>
 
@@ -1181,6 +1258,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
       </div>
     </div>
   </div>
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 6 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter7">
+      <span>ننتقل للفصل السابع</span>
+      <span class="next-arrow">←</span>
+    </button>
+  </div>
 </section>
 
 <!-- CHAPTER 7 -->
@@ -1207,6 +1291,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
     <p class="sky-message-text" id="skyMessageText">اضغطي على نجمة... وكل نجمة عندها شيء تقوله لكِ.</p>
   </div>
   <p class="sky-progress" id="skyProgress">0 / 6 نجوم</p>
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 7 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter8">
+      <span>ننتقل للفصل الثامن</span>
+      <span class="next-arrow">←</span>
+    </button>
+  </div>
 </section>
 
 <!-- CHAPTER 8 -->
@@ -1255,6 +1346,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
       <p class="heartbeat-text">اسمعي... هذه ليست دقات قلب عادية، هذه كلها تقول اسمكِ بهدوء.</p>
       <p class="heartbeat-sub">ولو سألتِني كم مرة؟ أقول: كل مرة أتذكر فيها أنكِ بخير.</p>
     </div>
+  </div>
+
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 8 من 9</span>
+    <button class="next-btn" type="button" data-next="chapter9">
+      <span>ننتقل للفصل التاسع</span>
+      <span class="next-arrow">←</span>
+    </button>
   </div>
 </section>
 
@@ -1306,6 +1405,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
       <p>شمعة صغيرة... وأمنية كبيرة: أتمنى أن تكون أيامكِ القادمة أهدأ، وقلبكِ مطمئنًا، وأن يبقى لكِ في كل يوم سبب صغير للابتسام يا هجورتي.</p>
     </div>
   </div>
+
+  <div class="chapter-nav">
+    <span class="chapter-progress">الفصل 9 من 9</span>
+    <button class="next-btn" type="button" data-next="final">
+      <span>ننتقل للمشهد الأخير</span>
+      <span class="next-arrow">←</span>
+    </button>
+  </div>
 </section>
 
 <!-- FINAL -->
@@ -1336,18 +1443,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   </div>
 </section>
 
-<!-- Secret note -->
 <div class="secret-note" id="secretNote">
   وإذا وصلتِ إلى هنا... فاعلمي أنني كتبت هذا كله وأنا أبتسم، لأنكِ تستحقين كل هذا وأكثر ✦
 </div>
 
-<!-- Reset -->
 <button class="reset-btn" id="resetBtn" title="إعادة التجربة" aria-label="إعادة التجربة">↺</button>
 
-<!-- Toast -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Surprises Drawer -->
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="surprises-drawer" id="surprisesDrawer" aria-label="دليل المفاجآت" aria-hidden="true">
   <div class="drawer-header">
@@ -1364,7 +1467,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 (function(){
 'use strict';
 
-/* ========== Helpers ========== */
 const $ = id => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1406,7 +1508,7 @@ const SURPRISES = [
   { id:'candle', name:'شمعة الأمنية', hint:'الفصل التاسع — أشعلي الشمعة', target:'#candleBody' }
 ];
 
-const TOTAL_SURPRISES = SURPRISES.length; // 28
+const TOTAL_SURPRISES = SURPRISES.length;
 const discovered = new Set();
 let grandUnlocked = false;
 let heartMode = false;
@@ -1439,9 +1541,7 @@ function unlockGrandFinale(manual){
 function updateDiscovery(){
   if (discoveryCount) discoveryCount.textContent = discovered.size;
   if (finalLockCount) finalLockCount.textContent = Math.max(0, TOTAL_SURPRISES - discovered.size);
-  if (discoveryChip && discovered.size >= TOTAL_SURPRISES){
-    discoveryChip.classList.add('complete');
-  }
+  if (discoveryChip && discovered.size >= TOTAL_SURPRISES) discoveryChip.classList.add('complete');
   if (discovered.size >= TOTAL_SURPRISES) unlockGrandFinale(false);
   renderDrawer();
 }
@@ -1453,7 +1553,7 @@ function discover(key){
   return true;
 }
 
-/* ========== Surprises Drawer ========== */
+/* ========== Drawer ========== */
 const drawer = $('surprisesDrawer');
 const drawerOverlay = $('drawerOverlay');
 const drawerBody = $('drawerBody');
@@ -1501,7 +1601,6 @@ function openDrawer(){
   drawer.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 }
-
 function closeDrawer(){
   if (!drawer || !drawerOverlay) return;
   drawer.classList.remove('open');
@@ -1533,16 +1632,14 @@ function goToSurprise(id){
   const section = el.closest('.chapter, .final, .opening');
   if (section){
     section.classList.add('visible');
-    const io = section._io;
-    if (io) io.unobserve(section);
+    if (section._io) section._io.unobserve(section);
   }
 
   el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
 
   setTimeout(()=>{
-    const pulseTarget = el.classList.contains('secret-spark') ? el : el;
-    pulseTarget.classList.add('guide-pulse');
-    setTimeout(()=>pulseTarget.classList.remove('guide-pulse'), 3600);
+    el.classList.add('guide-pulse');
+    setTimeout(()=>el.classList.remove('guide-pulse'), 3600);
   }, reduced ? 50 : 550);
 }
 
@@ -1576,6 +1673,25 @@ if ('IntersectionObserver' in window){
 } else {
   revealEls.forEach(el=>el.classList.add('visible'));
 }
+
+/* ========== Next Chapter Navigation ========== */
+document.querySelectorAll('[data-next]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const targetId = btn.dataset.next;
+    const target = $(targetId);
+    if (!target) return;
+
+    target.classList.add('visible');
+    if (target._io) target._io.unobserve(target);
+
+    target.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'start'
+    });
+
+    if (targetId === 'final') typeFinal();
+  });
+});
 
 /* ========== Secret Sparkles ========== */
 const SECRET_MESSAGES = {
@@ -1640,7 +1756,7 @@ function updateCounter(){
 updateCounter();
 setInterval(updateCounter, 1000);
 
-/* ========== Flip cards (chapter 2) ========== */
+/* ========== Flip cards ========== */
 document.querySelectorAll('[data-flip]').forEach(card=>{
   card.addEventListener('click', ()=>{
     card.classList.toggle('flipped');
@@ -1650,7 +1766,7 @@ document.querySelectorAll('[data-flip]').forEach(card=>{
   });
 });
 
-/* ========== Wish cards (chapter 3) ========== */
+/* ========== Wish cards ========== */
 const seenWishes = new Set();
 const wishHidden = $('wishHidden');
 document.querySelectorAll('[data-wish]').forEach(card=>{
@@ -1666,7 +1782,7 @@ document.querySelectorAll('[data-wish]').forEach(card=>{
   });
 });
 
-/* ========== Scratch card (chapter 4) ========== */
+/* ========== Scratch ========== */
 (function initScratch(){
   const canvas = $('scratchCanvas');
   const wrap = $('scratchWrap');
@@ -1795,7 +1911,7 @@ document.querySelectorAll('[data-wish]').forEach(card=>{
   });
 })();
 
-/* ========== Future letter (chapter 5) ========== */
+/* ========== Future letter ========== */
 const futureBtn = $('futureBtn');
 const futureLetter = $('futureLetter');
 const FUTURE_TEXT =
@@ -1837,7 +1953,7 @@ futureBtn.addEventListener('click', ()=>{
   discover('future');
 });
 
-/* ========== Envelope (chapter 6) ========== */
+/* ========== Envelope ========== */
 (function initEnvelope(){
   const stage = $('envelopeStage');
   const envelope = $('envelope');
@@ -1866,7 +1982,7 @@ futureBtn.addEventListener('click', ()=>{
   });
 })();
 
-/* ========== Wish stars (chapter 7) ========== */
+/* ========== Wish stars ========== */
 (function initStars(){
   const starButtons = document.querySelectorAll('.wish-star');
   const message = $('skyMessage');
@@ -1908,7 +2024,7 @@ futureBtn.addEventListener('click', ()=>{
   updateSkyProgress();
 })();
 
-/* ========== Hearts (chapter 8) ========== */
+/* ========== Hearts ========== */
 (function initHearts(){
   const HEART_DATA = {
     message: { label:'رسالة', text:'أحب أنكِ تجعلين الأشياء العادية تبدو أجمل، فقط لأنكِ موجودة.' },
@@ -1944,7 +2060,7 @@ futureBtn.addEventListener('click', ()=>{
   });
 })();
 
-/* ========== Don't press button (chapter 8) ========== */
+/* ========== Don't press ========== */
 (function initNoPress(){
   const btn = $('noPressBtn');
   const msg = $('noPressMessage');
@@ -1970,7 +2086,7 @@ futureBtn.addEventListener('click', ()=>{
   });
 })();
 
-/* ========== Heartbeat (chapter 8) ========== */
+/* ========== Heartbeat ========== */
 (function initHeartbeat(){
   const btn = $('heartbeatBtn');
   const stage = $('heartbeatStage');
@@ -1984,7 +2100,7 @@ futureBtn.addEventListener('click', ()=>{
   });
 })();
 
-/* ========== Moments counter (chapter 9) ========== */
+/* ========== Moments ========== */
 (function initMoments(){
   const daysEl = $('momentDays');
   const weeksEl = $('momentWeeks');
@@ -2031,7 +2147,7 @@ futureBtn.addEventListener('click', ()=>{
   setInterval(rotatePhrase, 5000);
 })();
 
-/* ========== Hold surprise (chapter 9) ========== */
+/* ========== Hold surprise ========== */
 (function initHold(){
   const btn = $('holdBtn');
   const panel = $('holdPanel');
@@ -2122,7 +2238,7 @@ futureBtn.addEventListener('click', ()=>{
   btn.addEventListener('contextmenu', (e)=>e.preventDefault());
 })();
 
-/* ========== Candle surprise (chapter 9) ========== */
+/* ========== Candle ========== */
 (function initCandle(){
   const body = $('candleBody');
   const stage = $('candleStage');
@@ -2319,7 +2435,7 @@ if ('IntersectionObserver' in window){
   }
 })();
 
-/* ========== Secret: triple-click on 2027 ========== */
+/* ========== Secret triple-click ========== */
 const finalYear = $('finalYear');
 const secretNote = $('secretNote');
 let yearClicks = 0, yearTimer = null;
