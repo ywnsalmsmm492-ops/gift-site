@@ -42,7 +42,6 @@ body::before{
 .progress-bar{position:fixed;top:0;right:0;left:0;height:3px;background:rgba(142,24,56,.08);z-index:1000}
 .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .1s linear;box-shadow:0 0 10px rgba(244,182,194,.7)}
 
-/* Typography */
 h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 
 /* Buttons */
@@ -56,7 +55,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 .btn-primary{
   background:linear-gradient(135deg,var(--burgundy),var(--burgundy-deep));
   color:var(--pearl);
-  box-shadow:0 6px 20px rgba(142,24,56,.28),0 0 0 rgba(244,182,194,0);
+  box-shadow:0 6px 20px rgba(142,24,56,.28);
 }
 .btn-primary:hover{
   transform:translateY(-2px);
@@ -333,16 +332,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   box-shadow:var(--shadow-sm);
   font-family:var(--sans);font-size:.78rem;color:var(--burgundy);
   letter-spacing:.02em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  transition:all .35s ease;
+  transition:all .35s ease;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
+.discovery-chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .discovery-chip .chip-star{color:var(--gold)}
 .discovery-chip .chip-total{color:var(--text-faint)}
+.discovery-chip .chip-guide{font-size:.68rem;color:var(--burgundy-soft);margin-right:.15rem}
 .discovery-chip.complete{
   border-color:var(--gold);background:var(--burgundy);color:var(--pearl);
   box-shadow:0 6px 20px rgba(142,24,56,.3),0 0 24px rgba(244,182,194,.3);
 }
 .discovery-chip.complete .chip-total,
-.discovery-chip.complete .chip-star{color:var(--gold-light)}
+.discovery-chip.complete .chip-star,
+.discovery-chip.complete .chip-guide{color:var(--gold-light)}
 
 .toast{
   position:fixed;left:50%;bottom:4.5rem;
@@ -361,18 +364,31 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 
 /* Secret sparkles */
 .secret-spark{
-  width:36px;height:36px;border-radius:50%;
-  background:transparent;border:1px solid rgba(212,175,117,.65);
-  color:var(--gold);font-family:var(--serif);font-size:1rem;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,247,242,.45);border:1px solid rgba(212,175,117,.75);
+  color:var(--burgundy);font-family:var(--serif);font-size:1rem;
   display:inline-flex;align-items:center;justify-content:center;
   cursor:pointer;padding:0;line-height:1;
   transition:all .35s ease;
   -webkit-tap-highlight-color:transparent;
-  box-shadow:0 2px 10px rgba(212,175,117,.18);
+  box-shadow:0 0 0 0 rgba(244,182,194,.6),0 2px 10px rgba(212,175,117,.25);
+  animation:sparkPulse 2.4s ease-in-out infinite;
 }
-.secret-spark:hover{transform:scale(1.1);background:rgba(244,182,194,.25)}
-.secret-spark.found{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--burgundy-deep);border-color:var(--gold)}
-.spark-row{display:flex;justify-content:center;margin-top:1.75rem}
+@keyframes sparkPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(244,182,194,.55),0 2px 10px rgba(212,175,117,.25);transform:scale(1)}
+  50%{box-shadow:0 0 0 10px rgba(244,182,194,0),0 0 18px rgba(212,175,117,.65);transform:scale(1.06)}
+}
+.secret-spark::after{
+  content:'اضغطي';
+  position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  font-family:var(--sans);font-size:.58rem;color:var(--burgundy-soft);
+  white-space:nowrap;opacity:.85;pointer-events:none;
+}
+.secret-spark{position:relative}
+.secret-spark:hover{transform:scale(1.12);background:rgba(244,182,194,.35)}
+.secret-spark.found{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--burgundy-deep);border-color:var(--gold);animation:none}
+.secret-spark.found::after{content:'✓';color:var(--burgundy-deep);font-size:.65rem}
+.spark-row{display:flex;justify-content:center;margin-top:2.25rem}
 .spark-float{position:absolute;top:12%;right:12%;z-index:5}
 
 /* Envelope */
@@ -715,7 +731,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
   max-height:200px;opacity:1;margin-top:1.25rem;
 }
 
-/* Candle — replacement for music box */
+/* Candle */
 .candle-panel{text-align:center}
 .candle-hint{
   font-family:var(--serif);font-size:1rem;color:var(--text-faint);
@@ -788,15 +804,33 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 .final-lock{
   width:100%;
   font-family:var(--serif);font-size:1rem;color:var(--text-on-dark-soft);
-  line-height:1.9;padding:1rem 1.25rem;
+  line-height:1.9;padding:1.25rem;
   border:1px dashed rgba(212,175,117,.5);
-  border-radius:14px;background:rgba(255,255,255,.05);
+  border-radius:16px;background:rgba(255,255,255,.05);
+  display:flex;flex-direction:column;align-items:center;gap:.75rem;
 }
 .final-lock.hidden{display:none}
 .final-lock-count{
   font-family:var(--sans);font-size:.85rem;color:var(--gold-light);
-  letter-spacing:.02em;margin-top:.25rem;
+  letter-spacing:.02em;
 }
+.lock-actions{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.lock-btn{
+  font-family:var(--sans);font-size:.8rem;padding:.55rem 1.1rem;
+  border-radius:999px;cursor:pointer;transition:all .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.lock-btn-outline{
+  background:transparent;color:var(--gold-light);
+  border:1px solid rgba(212,175,117,.55);
+}
+.lock-btn-outline:hover{background:rgba(212,175,117,.18);color:var(--pearl)}
+.lock-btn-fill{
+  background:linear-gradient(135deg,var(--pink-light),var(--gold-light));
+  color:var(--burgundy-deep);border:none;font-weight:500;
+}
+.lock-btn-fill:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(244,182,194,.35)}
+
 .grand-finale{
   max-height:0;opacity:0;overflow:hidden;
   transition:max-height .9s cubic-bezier(.4,0,.2,1),opacity .8s ease,margin-top .7s ease;
@@ -812,6 +846,106 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 .grand-sub{
   font-family:var(--serif);font-size:1rem;color:var(--text-on-dark-soft);
   line-height:1.9;margin-top:.75rem;
+}
+
+/* ===== Surprises Drawer / Guide ===== */
+.drawer-overlay{
+  position:fixed;inset:0;background:rgba(31,4,16,.62);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+  z-index:2000;
+}
+.drawer-overlay.visible{opacity:1;pointer-events:auto}
+.surprises-drawer{
+  position:fixed;left:0;right:0;bottom:0;z-index:2001;
+  max-height:82vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--pearl),var(--ivory));
+  border-radius:24px 24px 0 0;
+  border-top:1px solid rgba(212,175,117,.55);
+  box-shadow:0 -18px 50px rgba(31,4,16,.35);
+  transform:translateY(102%);
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
+  max-width:720px;margin:0 auto;
+}
+.surprises-drawer.open{transform:translateY(0)}
+.drawer-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.25rem .9rem;
+  border-bottom:1px solid rgba(212,175,117,.28);
+  flex-shrink:0;
+}
+.drawer-title{
+  font-family:var(--serif);font-size:1.15rem;color:var(--burgundy);
+  font-weight:700;
+}
+.drawer-sub{
+  font-family:var(--sans);font-size:.75rem;color:var(--text-soft);
+  margin-top:.15rem;
+}
+.drawer-close{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,175,117,.45);
+  background:transparent;color:var(--burgundy);font-size:1.1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.drawer-close:hover{background:rgba(244,182,194,.3)}
+.drawer-body{
+  padding:1rem 1.25rem 1.75rem;overflow-y:auto;
+  display:grid;grid-template-columns:1fr;gap:.65rem;
+}
+@media(min-width:560px){
+  .drawer-body{grid-template-columns:repeat(2,1fr)}
+}
+.surprise-item{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.75rem .9rem;border-radius:14px;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(212,175,117,.25);
+  transition:all .25s ease;
+}
+.surprise-item.done{
+  background:linear-gradient(135deg,rgba(212,175,117,.22),rgba(244,182,194,.2));
+  border-color:rgba(212,175,117,.55);
+}
+.surprise-info{display:flex;align-items:center;gap:.6rem;min-width:0}
+.surprise-status{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;
+  background:rgba(142,24,56,.1);color:var(--burgundy);
+  border:1px solid rgba(142,24,56,.25);
+}
+.surprise-item.done .surprise-status{
+  background:var(--burgundy);color:var(--gold-light);border-color:var(--burgundy);
+}
+.surprise-text{min-width:0}
+.surprise-name{
+  font-family:var(--sans);font-size:.85rem;color:var(--burgundy);
+  font-weight:500;line-height:1.4;
+}
+.surprise-item.done .surprise-name{color:var(--burgundy-deep)}
+.surprise-hint{
+  font-family:var(--sans);font-size:.7rem;color:var(--text-soft);
+  line-height:1.4;
+}
+.go-btn{
+  font-family:var(--sans);font-size:.72rem;padding:.4rem .75rem;
+  border-radius:999px;border:1px solid var(--burgundy);
+  background:transparent;color:var(--burgundy);cursor:pointer;
+  white-space:nowrap;flex-shrink:0;transition:all .25s ease;
+}
+.go-btn:hover{background:var(--burgundy);color:var(--pearl)}
+.surprise-item.done .go-btn{display:none}
+
+/* Highlight pulse from guide */
+.guide-pulse{
+  animation:guidePulse 1.1s ease-in-out 3!important;
+  outline:3px solid var(--gold)!important;
+  outline-offset:6px;
+  border-radius:18px;
+}
+@keyframes guidePulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(244,182,194,.85)}
+  50%{box-shadow:0 0 0 18px rgba(244,182,194,0),0 0 30px rgba(212,175,117,.9)}
 }
 
 /* Mobile */
@@ -842,7 +976,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
     transition-duration:.01ms!important;
     scroll-behavior:auto!important;
   }
-  .star-shape,.heartbeat-svg,.pulse-ring,.candle-flame,.sky-heart{animation:none!important}
+  .star-shape,.heartbeat-svg,.pulse-ring,.candle-flame,.sky-heart,.secret-spark,.guide-pulse{animation:none!important}
 }
 </style>
 </head>
@@ -851,11 +985,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
 <!-- Discovery chip -->
-<div class="discovery-chip" id="discoveryChip" aria-live="polite" title="المفاجآت المكتشفة">
+<button class="discovery-chip" id="discoveryChip" type="button" aria-label="صندوق الأسرار ودليل المفاجآت" title="اضغطي لعرض دليل المفاجآت">
   <span class="chip-star">✦</span>
   <span id="discoveryCount">0</span>
   <span class="chip-total">/ 28</span>
-</div>
+  <span class="chip-guide">• الأسرار</span>
+</button>
 
 <!-- OPENING -->
 <section class="opening" id="opening">
@@ -1185,6 +1320,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
     <div class="final-lock" id="finalLock">
       <p>المفاجأة الأخيرة تنتظر اكتمال التفاصيل الصغيرة...</p>
       <p class="final-lock-count">باقي <span id="finalLockCount">28</span> مفاجأة صغيرة ✦</p>
+      <div class="lock-actions">
+        <button class="lock-btn lock-btn-outline" id="openGuideBtn" type="button">أين المفاجآت المتبقية؟</button>
+        <button class="lock-btn lock-btn-fill" id="unlockFinalBtn" type="button">فتح المفاجأة الأخيرة الآن ✦</button>
+      </div>
     </div>
 
     <div class="grand-finale" id="grandFinale" aria-live="polite">
@@ -1208,6 +1347,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 <!-- Toast -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- Surprises Drawer -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="surprises-drawer" id="surprisesDrawer" aria-label="دليل المفاجآت" aria-hidden="true">
+  <div class="drawer-header">
+    <div>
+      <div class="drawer-title">صندوق أسرار هجورتي ✦</div>
+      <div class="drawer-sub" id="drawerSub">اكتشفتِ 0 من 28 مفاجأة</div>
+    </div>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
 <script>
 (function(){
 'use strict';
@@ -1216,8 +1368,45 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3}
 const $ = id => document.getElementById(id);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ========== Discovery System ========== */
-const TOTAL_SURPRISES = 28;
+/* ========== Surprises Master List (28) ========== */
+const SURPRISES = [
+  { id:'spark1', name:'نجمة مخفية في البداية', hint:'في شاشة التقويم الأولى (أعلى اليمين)', target:'.spark-float' },
+  { id:'spark2', name:'نجمة مخفية في الفصل الأول', hint:'تحت عداد الأيام', target:'#chapter1 .secret-spark' },
+  { id:'spark3', name:'نجمة مخفية في الفصل الثاني', hint:'تحت بطاقات التفاصيل', target:'#chapter2 .secret-spark' },
+  { id:'spark4', name:'نجمة مخفية في الفصل الثالث', hint:'تحت بطاقات الأمنيات', target:'#chapter3 .secret-spark' },
+  { id:'spark5', name:'نجمة مخفية في الفصل الخامس', hint:'تحت رسالة المستقبل', target:'#chapter5 .secret-spark' },
+
+  { id:'flip1', name:'بطاقة التفاصيل 01', hint:'الفصل الثاني', target:'#chapter2 [data-flip="1"]' },
+  { id:'flip2', name:'بطاقة التفاصيل 02', hint:'الفصل الثاني', target:'#chapter2 [data-flip="2"]' },
+  { id:'flip3', name:'بطاقة التفاصيل 03', hint:'الفصل الثاني', target:'#chapter2 [data-flip="3"]' },
+  { id:'flip4', name:'بطاقة التفاصيل 04', hint:'الفصل الثاني', target:'#chapter2 [data-flip="4"]' },
+
+  { id:'wish1', name:'بطاقة «أمنية»', hint:'الفصل الثالث', target:'#chapter3 [data-wish="1"]' },
+  { id:'wish2', name:'بطاقة «وعد صغير»', hint:'الفصل الثالث', target:'#chapter3 [data-wish="2"]' },
+  { id:'wish3', name:'بطاقة «دعوة من القلب»', hint:'الفصل الثالث', target:'#chapter3 [data-wish="3"]' },
+
+  { id:'scratch', name:'بطاقة الخدش السرية', hint:'الفصل الرابع — اخدشي بإصبعك', target:'#scratchWrap' },
+  { id:'future', name:'رسالة المستقبل', hint:'الفصل الخامس — اضغطي الزر', target:'#futureBtn' },
+  { id:'envelope', name:'الظرف السري', hint:'الفصل السادس — اضغطي الظرف', target:'#envelopeStage' },
+
+  { id:'star1', name:'نجمة السماء 1', hint:'الفصل السابع — سماء الأمنيات', target:'#chapter7 [data-star="1"]' },
+  { id:'star2', name:'نجمة السماء 2', hint:'الفصل السابع — سماء الأمنيات', target:'#chapter7 [data-star="2"]' },
+  { id:'star3', name:'نجمة السماء 3', hint:'الفصل السابع — سماء الأمنيات', target:'#chapter7 [data-star="3"]' },
+  { id:'star4', name:'نجمة السماء 4', hint:'الفصل السابع — سماء الأمنيات', target:'#chapter7 [data-star="4"]' },
+  { id:'star5', name:'نجمة السماء 5', hint:'الفصل السابع — سماء الأمنيات', target:'#chapter7 [data-star="5"]' },
+  { id:'star6', name:'نجمة السماء 6', hint:'الفصل السابع — سماء الأمنيات', target:'#chapter7 [data-star="6"]' },
+
+  { id:'heart_message', name:'القلب العنابي (رسالة)', hint:'الفصل الثامن — أول قلب', target:'[data-heart="message"]' },
+  { id:'heart_memory', name:'القلب الوردي (ذكرى)', hint:'الفصل الثامن — القلب الأوسط', target:'[data-heart="memory"]' },
+  { id:'heart_promise', name:'القلب الذهبي (وعد)', hint:'الفصل الثامن — آخر قلب', target:'[data-heart="promise"]' },
+
+  { id:'nopress', name:'زر «لا تضغطي هنا»', hint:'الفصل الثامن', target:'#noPressBtn' },
+  { id:'heartbeat', name:'زر «اسمعي قلبي»', hint:'الفصل الثامن', target:'#heartbeatBtn' },
+  { id:'hold', name:'الضغط المستمر حتى 100%', hint:'الفصل التاسع — اضغطي واستمري', target:'#holdBtn' },
+  { id:'candle', name:'شمعة الأمنية', hint:'الفصل التاسع — أشعلي الشمعة', target:'#candleBody' }
+];
+
+const TOTAL_SURPRISES = SURPRISES.length; // 28
 const discovered = new Set();
 let grandUnlocked = false;
 let heartMode = false;
@@ -1238,13 +1427,13 @@ function showToast(text){
   toastTimer = setTimeout(()=>toastEl.classList.remove('visible'), 3200);
 }
 
-function unlockGrandFinale(){
+function unlockGrandFinale(manual){
   if (grandUnlocked) return;
   grandUnlocked = true;
   heartMode = true;
   if (grandFinale) grandFinale.classList.add('visible');
   if (finalLock) finalLock.classList.add('hidden');
-  showToast('اكتملت كل المفاجآت... انزلي إلى المشهد الأخير ✦');
+  showToast(manual ? 'فتحنا لكِ المفاجأة الأخيرة ✦' : 'اكتملت كل المفاجآت... انزلي إلى المشهد الأخير ✦');
 }
 
 function updateDiscovery(){
@@ -1253,7 +1442,8 @@ function updateDiscovery(){
   if (discoveryChip && discovered.size >= TOTAL_SURPRISES){
     discoveryChip.classList.add('complete');
   }
-  if (discovered.size >= TOTAL_SURPRISES) unlockGrandFinale();
+  if (discovered.size >= TOTAL_SURPRISES) unlockGrandFinale(false);
+  renderDrawer();
 }
 
 function discover(key){
@@ -1261,6 +1451,99 @@ function discover(key){
   discovered.add(key);
   updateDiscovery();
   return true;
+}
+
+/* ========== Surprises Drawer ========== */
+const drawer = $('surprisesDrawer');
+const drawerOverlay = $('drawerOverlay');
+const drawerBody = $('drawerBody');
+const drawerSub = $('drawerSub');
+const drawerClose = $('drawerClose');
+const openGuideBtn = $('openGuideBtn');
+
+function renderDrawer(){
+  if (!drawerBody) return;
+  if (drawerSub){
+    drawerSub.textContent = 'اكتشفتِ ' + discovered.size + ' من ' + TOTAL_SURPRISES + ' مفاجأة';
+  }
+  let html = '';
+  SURPRISES.forEach((item, index)=>{
+    const done = discovered.has(item.id);
+    html += `
+      <div class="surprise-item ${done ? 'done' : ''}">
+        <div class="surprise-info">
+          <span class="surprise-status">${done ? '✓' : (index + 1)}</span>
+          <div class="surprise-text">
+            <div class="surprise-name">${item.name}</div>
+            <div class="surprise-hint">${done ? 'تم اكتشافها ✦' : item.hint}</div>
+          </div>
+        </div>
+        ${done ? '' : `<button class="go-btn" type="button" data-go="${item.id}">خذيني لهناك ✦</button>`}
+      </div>
+    `;
+  });
+  drawerBody.innerHTML = html;
+
+  drawerBody.querySelectorAll('.go-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.dataset.go;
+      closeDrawer();
+      setTimeout(()=>goToSurprise(id), 320);
+    });
+  });
+}
+
+function openDrawer(){
+  if (!drawer || !drawerOverlay) return;
+  renderDrawer();
+  drawer.classList.add('open');
+  drawerOverlay.classList.add('visible');
+  drawer.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer(){
+  if (!drawer || !drawerOverlay) return;
+  drawer.classList.remove('open');
+  drawerOverlay.classList.remove('visible');
+  drawer.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (discoveryChip) discoveryChip.addEventListener('click', openDrawer);
+if (openGuideBtn) openGuideBtn.addEventListener('click', openDrawer);
+if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', (e)=>{
+  if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) closeDrawer();
+});
+if ($('unlockFinalBtn')){
+  $('unlockFinalBtn').addEventListener('click', ()=>{
+    unlockGrandFinale(true);
+    $('final').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+  });
+}
+
+function goToSurprise(id){
+  const item = SURPRISES.find(s => s.id === id);
+  if (!item) return;
+  const el = document.querySelector(item.target);
+  if (!el) return;
+
+  const section = el.closest('.chapter, .final, .opening');
+  if (section){
+    section.classList.add('visible');
+    const io = section._io;
+    if (io) io.unobserve(section);
+  }
+
+  el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'});
+
+  setTimeout(()=>{
+    const pulseTarget = el.classList.contains('secret-spark') ? el : el;
+    pulseTarget.classList.add('guide-pulse');
+    setTimeout(()=>pulseTarget.classList.remove('guide-pulse'), 3600);
+  }, reduced ? 50 : 550);
 }
 
 updateDiscovery();
@@ -1286,7 +1569,10 @@ if ('IntersectionObserver' in window){
       }
     });
   }, {threshold:0.12});
-  revealEls.forEach(el=>io.observe(el));
+  revealEls.forEach(el=>{
+    el._io = io;
+    io.observe(el);
+  });
 } else {
   revealEls.forEach(el=>el.classList.add('visible'));
 }
@@ -1976,7 +2262,6 @@ if ('IntersectionObserver' in window){
     const w = rect.width, h = rect.height;
     if (w === 0 || h === 0) return;
 
-    // fade trails toward transparent (keeps dark bg + stars visible)
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = 'rgba(0,0,0,0.16)';
     ctx.fillRect(0, 0, w, h);
